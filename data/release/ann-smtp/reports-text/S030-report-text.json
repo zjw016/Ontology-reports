@@ -1,0 +1,414 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S030",
+  "student_name": "S030",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于 Wireshark 的网络数据流逆向分析实验报告\n姓名         S030\n学号      S030\n2025年6月27日\n基于 Wireshark 的网络数据流逆向分析\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n1 实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n2 实验环境\n本实验用主机配置信息，如图1所示。\n图1 本机配置\n3 实验材料\n数据流文件：潜逃之谜.pcap 文件\n三、实验任务\n（1）利用Wireshark打开“潜逃之谜.pcap文件”；\n（2）分析每个包信息，识别与SMTP协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的eml格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答下列问题。\n1.Ann的电邮地址：<sneakyg33k@aol.com>\n2.Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop\n3.情人的电邮地址：mistersecretx@aol.com\n4.携带的两个东西：fake passport and a bathing suit.\n5.附件名称：secretrendezvous.docx\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n7.约会地点：Playa del Carmen\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面包列表，显示过滤栏（空）和表达式…Clear Apply按钮，包列表显示协议混合（KERN、ARP、NTP、SSDP、Syslog、NBNS）数据。底部显示 Frame 1 及协议树展开内容。\n  Expression…: Clear Apply\n  Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet II Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  Internet Protocol Src: 192.168.1.10 (192.168.1.10)\n  Internet Protocol Dst: 192.168.1.30 (192.168.1.30)\n  User Datagram Protocol Src Port: 52111 (52111)\n  User Datagram Protocol Dst Port: syslog (514)\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2 OUT= MAC=SRC=10.1.1.10 DST=10.1.1.255 LEN=76 TOS=0x00 PREC=0x\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP who has 192.168.1.159? Tell 192.168.1.2\n  > 3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKED IN=eth3 OUT= MAC=SRC=192.168.1.10 DST=192.168.1.255 LEN=76 TOS=0x00 PR\n  > 8 37.995178 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP who has 192.168.1.30? Tell 192.168.1.10\n  > 9 37.995780 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSER Get Backup List Request\n  > 11 49.059280 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=192.168.\n  > 12 49.064004 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > 13 49.065300 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=192.168.\n  > 14 49.810825 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n\n分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n\n[图2 截图] Wireshark 包列表视图，过滤后显示大量 SMTP C: DATA fragment 数据包，源 192.168.1.159 向目的 64.12.102.142 发送。下方协议树显示 Frame 60、SMTP over TCP nsslp->submission(587)。\n  Frame 60: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Internet Protocol Src: 192.168.1.159 (192.168.1.159)\n  Internet Protocol Dst: 64.12.102.142 (64.12.102.142)\n  TCP Src Port: nsslp (1036)\n  TCP Dst Port: submission (587)\n  Protocol: Simple Mail Transfer Protocol\n  SMTP: DATA\n  > 224 243.921283 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 226 243.922033 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 228 243.922802 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 230 243.923450 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 232 243.924037 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 892 bytes\n  > 234 243.924847 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 236 243.925460 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 238 243.925938 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 240 243.926661 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 242 243.927487 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 244 243.928098 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 892 bytes\n  > 246 243.928780 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n\n利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n[图3 截图] Wireshark Follow TCP Stream 弹窗（tcp.stream eq 3），显示从 cia-mc07.mx.aol.com 到 host-69-140-19-190 的完整 SMTP 会话，包含 ESMTP 通告、AUTH LOGIN 认证、Base64 用户名/口令及邮件头 From/To/Subject 等信息。\n  Stream: tcp.stream eq 3\n  Stream Content size: Entire conversation (286285 bytes)\n  Message-ID: <001101ca49ae5e93e45b059f01a8c08@annlaptop>\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Subject: rendezevous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_0000_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 354 START MAIL INPUT, AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图4 截图] Wireshark Follow TCP Stream 窗口放大显示，显示完整 SMTP 会话原文：ESMTP 220 横幅、EHLO annlaptop、AUTH LOGIN 认证、Base64 编码用户名/口令、AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO、DATA 段（From/To/Subject 等邮件头）。\n  Stream Content size: Entire conversation (286285 bytes)\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Subject: rendezevous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_0000_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 250 OK, AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, AUTHENTICATION SUCCESSFUL, DATA, EHLO, MAIL FROM, RCPT TO, STARTTLS\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图5 截图] 邮件客户端/资源管理器列表行，显示一个邮件项目：图标 + 文件名 4shiyan.eml、日期时间 2025/7/8 11:01、类型 E-mail Message。\n  文件名: 4shiyan.eml\n  修改日期: 2025/7/8 11:01\n  类型: E-mail Message\n  文件名: 4shiyan.eml\n  > 4shiyan.eml    2025/7/8 11:01    E-mail Message\n\n利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n[图6 截图] 邮件正文片段，显示 Ann 写给 sweetheart 的私密信件，要求携带假护照和泳衣，提到地址附在附件中，署名 love, Ann。\n  Body text: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n（5）完成邮件信息重建，并回答下列问题。\n\n1.Ann的电邮地址：<sneakyg33k@aol.com>\n\n2.Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop\n\n3.情人的电邮地址：mistersecretx@aol.com\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：Playa del Carmen\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面包列表，显示过滤栏（空）和表达式…Clear Apply按钮，包列表显示协议混合（KERN、ARP、NTP、SSDP、Syslog、NBNS）数据。底部显示 Frame 1 及协议树展开内容。\n  Expression…: Clear Apply\n  Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet II Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  Internet Protocol Src: 192.168.1.10 (192.168.1.10)\n  Internet Protocol Dst: 192.168.1.30 (192.168.1.30)\n  User Datagram Protocol Src Port: 52111 (52111)\n  User Datagram Protocol Dst Port: syslog (514)\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2 OUT= MAC=SRC=10.1.1.10 DST=10.1.1.255 LEN=76 TOS=0x00 PREC=0x\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP who has 192.168.1.159? Tell 192.168.1.2\n  > 3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKED IN=eth3 OUT= MAC=SRC=192.168.1.10 DST=192.168.1.255 LEN=76 TOS=0x00 PR\n  > 8 37.995178 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP who has 192.168.1.30? Tell 192.168.1.10\n  > 9 37.995780 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSER Get Backup List Request\n  > 11 49.059280 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=192.168.\n  > 12 49.064004 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > 13 49.065300 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=192.168.\n  > 14 49.810825 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n\n分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n\n[图2 截图] Wireshark 包列表视图，过滤后显示大量 SMTP C: DATA fragment 数据包，源 192.168.1.159 向目的 64.12.102.142 发送。下方协议树显示 Frame 60、SMTP over TCP nsslp->submission(587)。\n  Frame 60: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Internet Protocol Src: 192.168.1.159 (192.168.1.159)\n  Internet Protocol Dst: 64.12.102.142 (64.12.102.142)\n  TCP Src Port: nsslp (1036)\n  TCP Dst Port: submission (587)\n  Protocol: Simple Mail Transfer Protocol\n  SMTP: DATA\n  > 224 243.921283 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 226 243.922033 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 228 243.922802 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 230 243.923450 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 232 243.924037 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 892 bytes\n  > 234 243.924847 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 236 243.925460 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 238 243.925938 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 240 243.926661 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 242 243.927487 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n  > 244 243.928098 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 892 bytes\n  > 246 243.928780 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes\n\n利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n[图3 截图] Wireshark Follow TCP Stream 弹窗（tcp.stream eq 3），显示从 cia-mc07.mx.aol.com 到 host-69-140-19-190 的完整 SMTP 会话，包含 ESMTP 通告、AUTH LOGIN 认证、Base64 用户名/口令及邮件头 From/To/Subject 等信息。\n  Stream: tcp.stream eq 3\n  Stream Content size: Entire conversation (286285 bytes)\n  Message-ID: <001101ca49ae5e93e45b059f01a8c08@annlaptop>\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Subject: rendezevous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_0000_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 354 START MAIL INPUT, AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图4 截图] Wireshark Follow TCP Stream 窗口放大显示，显示完整 SMTP 会话原文：ESMTP 220 横幅、EHLO annlaptop、AUTH LOGIN 认证、Base64 编码用户名/口令、AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO、DATA 段（From/To/Subject 等邮件头）。\n  Stream Content size: Entire conversation (286285 bytes)\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Subject: rendezevous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_0000_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 250 OK, AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, AUTHENTICATION SUCCESSFUL, DATA, EHLO, MAIL FROM, RCPT TO, STARTTLS\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图5 截图] 邮件客户端/资源管理器列表行，显示一个邮件项目：图标 + 文件名 4shiyan.eml、日期时间 2025/7/8 11:01、类型 E-mail Message。\n  文件名: 4shiyan.eml\n  修改日期: 2025/7/8 11:01\n  类型: E-mail Message\n  文件名: 4shiyan.eml\n  > 4shiyan.eml    2025/7/8 11:01    E-mail Message\n\n利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n[图6 截图] 邮件正文片段，显示 Ann 写给 sweetheart 的私密信件，要求携带假护照和泳衣，提到地址附在附件中，署名 love, Ann。\n  Body text: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n（5）完成邮件信息重建，并回答下列问题。\n\n1.Ann的电邮地址：<sneakyg33k@aol.com>\n\n2.Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop\n\n3.情人的电邮地址：mistersecretx@aol.com\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：Playa del Carmen\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "sneakyg33k@aol.com",
+      "answer_candidates": [
+        "sneakyg33k@aol.com",
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "Ann的电邮地址：<sneakyg33k@aol.com>",
+        "Ann的电邮地址：<sneakyg33k@aol.com>",
+        "1.Ann的电邮地址：<sneakyg33k@aol.com>",
+        "1.Ann的电邮地址：<sneakyg33k@aol.com>"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop",
+      "answer_candidates": [
+        "Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop",
+        "Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop",
+        "Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop",
+        "2.Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop",
+        "2.Ann邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "情人的电邮地址：mistersecretx@aol.com",
+      "answer_candidates": [
+        "情人的电邮地址：mistersecretx@aol.com",
+        "情人的电邮地址：mistersecretx@aol.com",
+        "情人的电邮地址：mistersecretx@aol.com",
+        "3.情人的电邮地址：mistersecretx@aol.com"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "携带的两个东西：fake passport and a bathing suit.",
+      "answer_candidates": [
+        "携带的两个东西：fake passport and a bathing suit.",
+        "携带的两个东西：fake passport and a bathing suit.",
+        "携带的两个东西：fake passport and a bathing suit.",
+        "4.携带的两个东西：fake passport and a bathing suit."
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "附件名称：secretrendezvous.docx",
+      "answer_candidates": [
+        "附件名称：secretrendezvous.docx",
+        "完成邮件信息重建，并回答下列问题。",
+        "附件名称：secretrendezvous.docx",
+        "附件名称：secretrendezvous.docx",
+        "5.附件名称：secretrendezvous.docx"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": [
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "Playa del Carmen",
+      "answer_candidates": [
+        "约会地点：Playa del Carmen",
+        "约会地点：Playa del Carmen",
+        "约会地点：Playa del Carmen",
+        "7.约会地点：Playa del Carmen"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": [
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7"
+      ]
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面包列表，显示过滤栏（空）和表达式…Clear Apply按钮，包列表显示协议混合（KERN、ARP、NTP、SSDP、Syslog、NBNS）数据。底部显示 Frame 1 及协议树展开内容。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": ""
+        },
+        {
+          "name": "Expression…",
+          "value": "Clear Apply"
+        },
+        {
+          "name": "Frame 1",
+          "value": "230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Vmware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "Vmware_c0:89:a6 (00:0c:29:c0:89:a6)"
+        },
+        {
+          "name": "Internet Protocol Src",
+          "value": "192.168.1.10 (192.168.1.10)"
+        },
+        {
+          "name": "Internet Protocol Dst",
+          "value": "192.168.1.30 (192.168.1.30)"
+        },
+        {
+          "name": "User Datagram Protocol Src Port",
+          "value": "52111 (52111)"
+        },
+        {
+          "name": "User Datagram Protocol Dst Port",
+          "value": "syslog (514)"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2 OUT= MAC=SRC=10.1.1.10 DST=10.1.1.255 LEN=76 TOS=0x00 PREC=0x",
+        "2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP who has 192.168.1.159? Tell 192.168.1.2",
+        "3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast",
+        "7 32.996058 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKED IN=eth3 OUT= MAC=SRC=192.168.1.10 DST=192.168.1.255 LEN=76 TOS=0x00 PR",
+        "8 37.995178 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP who has 192.168.1.30? Tell 192.168.1.10",
+        "9 37.995780 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "10 49.058250 192.168.1.159 192.168.1.255 BROWSER Get Backup List Request",
+        "11 49.059280 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=192.168.",
+        "12 49.064004 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>",
+        "13 49.065300 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=192.168.",
+        "14 49.810825 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 包列表视图，过滤后显示大量 SMTP C: DATA fragment 数据包，源 192.168.1.159 向目的 64.12.102.142 发送。下方协议树显示 Frame 60、SMTP over TCP nsslp->submission(587)。",
+      "fields": [
+        {
+          "name": "Frame 60",
+          "value": "66 bytes on wire (528 bits), 66 bytes captured (528 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "Vmware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Internet Protocol Src",
+          "value": "192.168.1.159 (192.168.1.159)"
+        },
+        {
+          "name": "Internet Protocol Dst",
+          "value": "64.12.102.142 (64.12.102.142)"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "nsslp (1036)"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "submission (587)"
+        },
+        {
+          "name": "Protocol",
+          "value": "Simple Mail Transfer Protocol"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "DATA"
+      ],
+      "raw_lines": [
+        "224 243.921283 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "226 243.922033 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "228 243.922802 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "230 243.923450 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "232 243.924037 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 892 bytes",
+        "234 243.924847 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "236 243.925460 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "238 243.925938 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "240 243.926661 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "242 243.927487 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes",
+        "244 243.928098 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 892 bytes",
+        "246 243.928780 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1460 bytes"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 弹窗（tcp.stream eq 3），显示从 cia-mc07.mx.aol.com 到 host-69-140-19-190 的完整 SMTP 会话，包含 ESMTP 通告、AUTH LOGIN 认证、Base64 用户名/口令及邮件头 From/To/Subject 等信息。",
+      "fields": [
+        {
+          "name": "Stream",
+          "value": "tcp.stream eq 3"
+        },
+        {
+          "name": "Stream Content size",
+          "value": "Entire conversation (286285 bytes)"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae5e93e45b059f01a8c08@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezevous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed; boundary=\"----=_NextPart_000_0000_01CA497C.9DEC1E70\""
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "235 AUTHENTICATION SUCCESSFUL",
+        "250 OK",
+        "354 START MAIL INPUT",
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口放大显示，显示完整 SMTP 会话原文：ESMTP 220 横幅、EHLO annlaptop、AUTH LOGIN 认证、Base64 编码用户名/口令、AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO、DATA 段（From/To/Subject 等邮件头）。",
+      "fields": [
+        {
+          "name": "Stream Content size",
+          "value": "Entire conversation (286285 bytes)"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezevous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed; boundary=\"----=_NextPart_000_0000_01CA497C.9DEC1E70\""
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "250 OK",
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "AUTHENTICATION SUCCESSFUL",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_save_eml",
+      "visible_summary": "邮件客户端/资源管理器列表行，显示一个邮件项目：图标 + 文件名 4shiyan.eml、日期时间 2025/7/8 11:01、类型 E-mail Message。",
+      "fields": [
+        {
+          "name": "文件名",
+          "value": "4shiyan.eml"
+        },
+        {
+          "name": "修改日期",
+          "value": "2025/7/8 11:01"
+        },
+        {
+          "name": "类型",
+          "value": "E-mail Message"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "4shiyan.eml"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "4shiyan.eml    2025/7/8 11:01    E-mail Message"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "email_client",
+      "visible_summary": "邮件正文片段，显示 Ann 写给 sweetheart 的私密信件，要求携带假护照和泳衣，提到地址附在附件中，署名 love, Ann。",
+      "fields": [
+        {
+          "name": "Body text",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    }
+  ]
+}

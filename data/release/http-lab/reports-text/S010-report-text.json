@@ -1,0 +1,393 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S010",
+  "student_name": "S010",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP网络数据流逆向分析实验\n一、实验目的\n1.掌握使用 Wireshark 对 明文 HTTP 抓包进行会话定位、对象导出与内容还原的基本方法。\n2.理解钓鱼站点在流量中的典型表现：可疑域名、仿冒登录页、表单凭据外泄、登录后欺诈文案。\n3.学会从 PCAP 中还原 HTML 页面，核对页面标题，并对导出对象计算 MD5，形成可复核的取证结论。\n4.能根据 HTTP 请求／响应与 POST 表单字段，还原用户在钓鱼页上的关键操作链条，并用截图与文字说明支撑结论。\n二、实验要求\n1.独立完成：须基于给定 PCAP 自行分析；禁止直接抄袭他人报告答案而无过程截图。\n2.工具使用：以 Wireshark 为主；可用记事本／浏览器（建议离线/隔离环境）查看导出的 HTML；可用系统自带工具计算 MD5。\n3.安全与伦理：本实验材料为公开教学用模拟流量，含演示用账号密码；不得将导出页面在联网环境打开或访问真实钓鱼域名；报告中的凭证仅用于本实验说明。\n4.报告规范：\n按实验过程各步骤顺序书写，每题须有对应过程截图（过滤条件、跟流、Export Objects、哈希命令、页面内容等）。截图须清晰可读，关键字段可用红框标注。文末单独给出实验结果／答案汇总表。 评分侧重过程分看操作是否可复核（能否看出你如何得到该结论）；答案分看 5 道题结论是否正确、完整。\n围绕以下问题展开调查，提取相关证据\n（1）钓鱼站点的 HTTP Host 域名是什么？\n（2）受害者打开的钓鱼登录页，其 HTML 的 <title>标题是什么？\n（3）可以在PCAP中提取几张PNG的图片？\n（4）受害者提交登录表单时，填写的账号（邮箱）与密码分别是什么？\n（5）登录后账户摘要页向用户展示的“账户受限”相关文案是什么？\n三、实验材料\n案件背景（简述）：某内网主机访问了一个仿冒支付（PayPal 风格）的网站。流量为 HTTP 明文。请你作为取证分析员，从抓包中还原钓鱼域名、登录页信息、用户提交的凭证，以及登录后诱导用户的「账户受限」文案。\n网络数据流文件：Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n实验过程\n在 Wireshark 顶部过滤栏输入 http，过滤出全部 HTTP 流量后，定位到第一个 GET / 请求数据包。在数据包详情中展开 Hypertext Transfer Protocol 层级，查看到 Host 字段值为 www.paypalaccountsloginn.myddns.com。由此确定该钓鱼站点的域名为 www.paypalaccountsloginn.myddns.com。\n（图2）\n针对首页响应包（状态码 200 OK），右键选择 Follow → TCP Stream，并将数据显示方式切换为 HTML。在追踪流窗口中检索 <title> 标签，提取到页面标题内容为 PayPal – Log In。这表明钓鱼页面在视觉上仿冒了 PayPal 的官方登录界面，以此诱骗用户输入凭证。截图（图2）展示了追踪流窗口中的标题提取结果，红框圈出部分即为标题内容。\n通过点击 File → Export Objects → HTTP，打开导出对象列表。按 Content Type 列排序后，统计出 image/png 类型的条目共计2条。随后将全部2个PNG文件保存至本地文件夹\n在过滤栏中输入 http.request.method == \"POST\"，成功定位到登录表单提交的 POST 请求数据包。在下方数据包详情中展开 HTML Form URL Encoded: application/x-www-form-urlencoded 层级，查看到两个关键键值对：login_email 字段值ronald.mcdonald@mcdonalds.com，login_password 字段值为 imahappyclown\n对 POST 请求对应的 HTTP 响应包（状态码 200 OK）执行 Follow → TCP Stream。在追踪流窗口的服务器响应体（HTML 源码）中，通过搜索关键词 limited，定位到一条明确的账户受限提示文案：Your account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds。这表明用户在提交凭证后，钓鱼页面展示了虚假的账户风险警告，用以实施进一步的社会工程学诱导\n实验结果汇总表（须填写）：\n题号\n调查内容\n你的结论\n1\n钓鱼站点域名（Host）\nwww.paypalaccountsloginn.myddns.com\n2\n登录页 HTML 标题\nLog in to your PayPal account\n3\nPNG的图片的数量\n2\n4\n登录账号／密码\n\"login_email\" = ronald.mcdonald@mcdonalds.com\n\"login_password\" = \"imahappyclown\"\n5\n账户受限相关文案\nYour account wiII be Iimited for more than 15 days.\nIt wiII continue to be Iimited and you now do not have the abiIity to withdraw funds",
+  "fused_document_text": "实验过程\n\n[图1 截图] Wireshark packet list filtered with an invalid “httpA” display filter. Frame 6 HTTP request headers and bytes are visible.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Display filter: httpA\n  Selected frame: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Request: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountlogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Full request URI: http://www.paypalaccountlogin.myddns.com/webapps/b68f0/websrc\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Internet Protocol Version 4, Src: 10.6.29.101, Dst: 116.203.71.114\n  > Transmission Control Protocol, Src Port: 49239, Dst Port: 80, Seq: 1, Ack: 1, Len: 298\n  > Hypertext Transfer Protocol\n  > GET /webapps/b68f0/websrc HTTP/1.1\\r\\n\n  > Accept: text/html, application/xhtml+xml, */*\\r\\n\n\n在 Wireshark 顶部过滤栏输入 http，过滤出全部 HTTP 流量后，定位到第一个 GET / 请求数据包。在数据包详情中展开 Hypertext Transfer Protocol 层级，查看到 Host 字段值为 www.paypalaccountsloginn.myddns.com。由此确定该钓鱼站点的域名为 www.paypalaccountsloginn.myddns.com。\n\n[图2 截图] Wireshark TCP stream 0 showing an HTTP request and the HTML response for a PayPal account login page.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Stream filter: tcp.stream eq 0\n  Request: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountlogin.myddns.com\n  Response: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:28 GMT\n  Server: Apache\n  Content-Type: text/html; charset=UTF-8\n  Page title: Log in to your PayPal account\n  Search field: TITLE\n  文件名: app-touch-icon.png, app.css, ie9.css, pp_favicon_x.ico\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Host: www.paypalaccountlogin.myddns.com\n  > Connection: Keep-Alive\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Server: Apache\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <title>Log in to your PayPal account</title>\n\n（图2）\n\n针对首页响应包（状态码 200 OK），右键选择 Follow → TCP Stream，并将数据显示方式切换为 HTML。在追踪流窗口中检索 <title> 标签，提取到页面标题内容为 PayPal – Log In。这表明钓鱼页面在视觉上仿冒了 PayPal 的官方登录界面，以此诱骗用户输入凭证。截图（图2）展示了追踪流窗口中的标题提取结果，红框圈出部分即为标题内容。\n\n[图3 截图] Wireshark Export HTTP Objects list showing HTTP object metadata, content types, sizes, and filenames.\n  Dialog: Wireshark - 导出 - HTTP 对象列表\n  Text filter: [empty]\n  Content Type: All Content-Types\n  文件名: 6ee06, 6ee06/home?cmd=_account-detail, app.css, coreLayout.css, eightball.css, favicon.ico, global.css, jquery.js, jquery.min.js, logo_paypal_106x27.png, myaccount, pp_favicon_x.ico, sprite_ia.png, summary.css, verifychallenge, websrc, websrc?cmd=login-run&dis\n  > 分组 主机名 内容类型 大小 文件名\n  > 185 www.paypalaccountlogin.myddns.com text/html 15 kB websrc\n  > 409 www.paypalaccountlogin.myddns.com text/html 337 bytes verifychallenge\n  > 636 www.paypalaccountlogin.myddns.com text/html 2146 bytes websrc?cmd=login-run&dis\n  > 640 www.paypalaccountlogin.myddns.com text/html 338 bytes pp_favicon_x.ico\n  > 644 www.paypalaccountlogin.myddns.com text/html 328 bytes favicon.ico\n  > 648 www.paypalaccountlogin.myddns.com text/html 261 bytes myaccount\n  > 656 www.paypalaccountlogin.myddns.com text/html 267 bytes 6ee06\n  > 771 www.paypalaccountlogin.myddns.com text/css 1057 bytes coreLayout.css\n  > 803 www.paypalaccountlogin.myddns.com text/css 10 kB eightball.css\n  > 875 www.paypalaccountlogin.myddns.com text/css 86 kB summary.css\n  > 1143 www.paypalaccountlogin.myddns.com text/css 67 kB global.css\n\n通过点击 File → Export Objects → HTTP，打开导出对象列表。按 Content Type 列排序后，统计出 image/png 类型的条目共计2条。随后将全部2个PNG文件保存至本地文件夹\n\n[图4 截图] Wireshark packet list filtered to HTTP POST requests. Frame 627 expands URL-encoded form fields containing login credentials.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Display filter: http.request.method == \"POST\"\n  Selected frame: 627\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Content type: application/x-www-form-urlencoded\n  Form item: _csrf: acSpvH36ccEL4fdJjDUklhvXpr2s1/bdNVo=\n  Form item: locale.x: en_US\n  Form item: processSignin: main\n  Form item: login_email: ronald.mcdonald@mcdonalds.com\n  Key: login_email: ronald.mcdonald@mcdonalds.com\n  Form item: login_password: imhappyclown\n  Form item: btnLogin: login\n  Form item: bp_mid: v=!;a1=l-a2=0-a3=a17840-a4=Mozilla-a5=Netscape-a6=5.0 (Windows NT 6.1); WOW64; Trident/7.0; SLCC2; .NET\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > Frame 627: Packet, 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)\n  > HTTP Form URL Encoded: application/x-www-form-urlencoded\n  > Form item: \"locale.x\" = \"en_US\"\n  > Form item: \"processSignin\" = \"main\"\n  > Form item: \"login_email\" = \"ronald.mcdonald@mcdonalds.com\"\n  > Key: login_email\n  > Value: ronald.mcdonald@mcdonalds.com\n  > Form item: \"login_password\" = \"imhappyclown\"\n  > Form item: \"btnLogin\" = \"login\"\n  > Key (urlencoded-form.key), 11 byte(s)\n\n在过滤栏中输入 http.request.method == \"POST\"，成功定位到登录表单提交的 POST 请求数据包。在下方数据包详情中展开 HTML Form URL Encoded: application/x-www-form-urlencoded 层级，查看到两个关键键值对：login_email 字段值ronald.mcdonald@mcdonalds.com，login_password 字段值为 imahappyclown\n\n[图5 截图] Wireshark TCP stream 20 showing HTML that says a PayPal account will be limited and asks the user to review account information.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Stream filter: tcp.stream eq 20\n  Account status: Your account will be limited\n  Limit duration: more than 15 days\n  Reason date: Jun, 2019\n  Search field: Your account will be limited\n  Display as: UTF-8\n  Time display: No delta times\n  > <div class=\"overDue\"><strong>Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds.</strong></div>\n  > <p><strong>Why is my account access limited</strong></p>\n  > <p>Your account access has been limited for the following reason(s):</p>\n  > <p><strong>Jun, 2019: </strong>We want to check with you to make sure that no one has logged in to your account without your permission.\n  > <br>Please take a look at your account information and recent transactions.\n  > Make sure that your account information (address, phone number, etc.) hasn't changed and that you recognize all of your recent transactions.\n  > <p>Your case ID for this reason is PP&#x2d;0038&#x2d;5238&#x2d;1768&#x2d;805.</p>\n  > 分组 683, 10 客户端分组, 80 服务器分组, 17 turn(s): 点击选项\n  > 整个对话 (118 kB)\n  > 查找: Your account will be limited\n\n对 POST 请求对应的 HTTP 响应包（状态码 200 OK）执行 Follow → TCP Stream。在追踪流窗口的服务器响应体（HTML 源码）中，通过搜索关键词 limited，定位到一条明确的账户受限提示文案：Your account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds。这表明用户在提交凭证后，钓鱼页面展示了虚假的账户风险警告，用以实施进一步的社会工程学诱导\n\n实验结果汇总表（须填写）：\n\n题号\n\n调查内容\n\n你的结论\n\n1\n\n钓鱼站点域名（Host）\n\nwww.paypalaccountsloginn.myddns.com\n\n2\n\n登录页 HTML 标题\n\nLog in to your PayPal account\n\n3\n\nPNG的图片的数量\n\n2\n\n4\n\n登录账号／密码\n\n\"login_email\" = ronald.mcdonald@mcdonalds.com\n\n\"login_password\" = \"imahappyclown\"\n\n5\n\n账户受限相关文案\n\nYour account wiII be Iimited for more than 15 days.\n\nIt wiII continue to be Iimited and you now do not have the abiIity to withdraw funds",
+  "process_section_text": "实验过程\n\n[图1 截图] Wireshark packet list filtered with an invalid “httpA” display filter. Frame 6 HTTP request headers and bytes are visible.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Display filter: httpA\n  Selected frame: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Request: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountlogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Full request URI: http://www.paypalaccountlogin.myddns.com/webapps/b68f0/websrc\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Internet Protocol Version 4, Src: 10.6.29.101, Dst: 116.203.71.114\n  > Transmission Control Protocol, Src Port: 49239, Dst Port: 80, Seq: 1, Ack: 1, Len: 298\n  > Hypertext Transfer Protocol\n  > GET /webapps/b68f0/websrc HTTP/1.1\\r\\n\n  > Accept: text/html, application/xhtml+xml, */*\\r\\n\n\n在 Wireshark 顶部过滤栏输入 http，过滤出全部 HTTP 流量后，定位到第一个 GET / 请求数据包。在数据包详情中展开 Hypertext Transfer Protocol 层级，查看到 Host 字段值为 www.paypalaccountsloginn.myddns.com。由此确定该钓鱼站点的域名为 www.paypalaccountsloginn.myddns.com。\n\n[图2 截图] Wireshark TCP stream 0 showing an HTTP request and the HTML response for a PayPal account login page.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Stream filter: tcp.stream eq 0\n  Request: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountlogin.myddns.com\n  Response: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:28 GMT\n  Server: Apache\n  Content-Type: text/html; charset=UTF-8\n  Page title: Log in to your PayPal account\n  Search field: TITLE\n  文件名: app-touch-icon.png, app.css, ie9.css, pp_favicon_x.ico\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Host: www.paypalaccountlogin.myddns.com\n  > Connection: Keep-Alive\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Server: Apache\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <title>Log in to your PayPal account</title>\n\n（图2）\n\n针对首页响应包（状态码 200 OK），右键选择 Follow → TCP Stream，并将数据显示方式切换为 HTML。在追踪流窗口中检索 <title> 标签，提取到页面标题内容为 PayPal – Log In。这表明钓鱼页面在视觉上仿冒了 PayPal 的官方登录界面，以此诱骗用户输入凭证。截图（图2）展示了追踪流窗口中的标题提取结果，红框圈出部分即为标题内容。\n\n[图3 截图] Wireshark Export HTTP Objects list showing HTTP object metadata, content types, sizes, and filenames.\n  Dialog: Wireshark - 导出 - HTTP 对象列表\n  Text filter: [empty]\n  Content Type: All Content-Types\n  文件名: 6ee06, 6ee06/home?cmd=_account-detail, app.css, coreLayout.css, eightball.css, favicon.ico, global.css, jquery.js, jquery.min.js, logo_paypal_106x27.png, myaccount, pp_favicon_x.ico, sprite_ia.png, summary.css, verifychallenge, websrc, websrc?cmd=login-run&dis\n  > 分组 主机名 内容类型 大小 文件名\n  > 185 www.paypalaccountlogin.myddns.com text/html 15 kB websrc\n  > 409 www.paypalaccountlogin.myddns.com text/html 337 bytes verifychallenge\n  > 636 www.paypalaccountlogin.myddns.com text/html 2146 bytes websrc?cmd=login-run&dis\n  > 640 www.paypalaccountlogin.myddns.com text/html 338 bytes pp_favicon_x.ico\n  > 644 www.paypalaccountlogin.myddns.com text/html 328 bytes favicon.ico\n  > 648 www.paypalaccountlogin.myddns.com text/html 261 bytes myaccount\n  > 656 www.paypalaccountlogin.myddns.com text/html 267 bytes 6ee06\n  > 771 www.paypalaccountlogin.myddns.com text/css 1057 bytes coreLayout.css\n  > 803 www.paypalaccountlogin.myddns.com text/css 10 kB eightball.css\n  > 875 www.paypalaccountlogin.myddns.com text/css 86 kB summary.css\n  > 1143 www.paypalaccountlogin.myddns.com text/css 67 kB global.css\n\n通过点击 File → Export Objects → HTTP，打开导出对象列表。按 Content Type 列排序后，统计出 image/png 类型的条目共计2条。随后将全部2个PNG文件保存至本地文件夹\n\n[图4 截图] Wireshark packet list filtered to HTTP POST requests. Frame 627 expands URL-encoded form fields containing login credentials.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Display filter: http.request.method == \"POST\"\n  Selected frame: 627\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Content type: application/x-www-form-urlencoded\n  Form item: _csrf: acSpvH36ccEL4fdJjDUklhvXpr2s1/bdNVo=\n  Form item: locale.x: en_US\n  Form item: processSignin: main\n  Form item: login_email: ronald.mcdonald@mcdonalds.com\n  Key: login_email: ronald.mcdonald@mcdonalds.com\n  Form item: login_password: imhappyclown\n  Form item: btnLogin: login\n  Form item: bp_mid: v=!;a1=l-a2=0-a3=a17840-a4=Mozilla-a5=Netscape-a6=5.0 (Windows NT 6.1); WOW64; Trident/7.0; SLCC2; .NET\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > Frame 627: Packet, 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)\n  > HTTP Form URL Encoded: application/x-www-form-urlencoded\n  > Form item: \"locale.x\" = \"en_US\"\n  > Form item: \"processSignin\" = \"main\"\n  > Form item: \"login_email\" = \"ronald.mcdonald@mcdonalds.com\"\n  > Key: login_email\n  > Value: ronald.mcdonald@mcdonalds.com\n  > Form item: \"login_password\" = \"imhappyclown\"\n  > Form item: \"btnLogin\" = \"login\"\n  > Key (urlencoded-form.key), 11 byte(s)\n\n在过滤栏中输入 http.request.method == \"POST\"，成功定位到登录表单提交的 POST 请求数据包。在下方数据包详情中展开 HTML Form URL Encoded: application/x-www-form-urlencoded 层级，查看到两个关键键值对：login_email 字段值ronald.mcdonald@mcdonalds.com，login_password 字段值为 imahappyclown\n\n[图5 截图] Wireshark TCP stream 20 showing HTML that says a PayPal account will be limited and asks the user to review account information.\n  Capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Stream filter: tcp.stream eq 20\n  Account status: Your account will be limited\n  Limit duration: more than 15 days\n  Reason date: Jun, 2019\n  Search field: Your account will be limited\n  Display as: UTF-8\n  Time display: No delta times\n  > <div class=\"overDue\"><strong>Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds.</strong></div>\n  > <p><strong>Why is my account access limited</strong></p>\n  > <p>Your account access has been limited for the following reason(s):</p>\n  > <p><strong>Jun, 2019: </strong>We want to check with you to make sure that no one has logged in to your account without your permission.\n  > <br>Please take a look at your account information and recent transactions.\n  > Make sure that your account information (address, phone number, etc.) hasn't changed and that you recognize all of your recent transactions.\n  > <p>Your case ID for this reason is PP&#x2d;0038&#x2d;5238&#x2d;1768&#x2d;805.</p>\n  > 分组 683, 10 客户端分组, 80 服务器分组, 17 turn(s): 点击选项\n  > 整个对话 (118 kB)\n  > 查找: Your account will be limited\n\n对 POST 请求对应的 HTTP 响应包（状态码 200 OK）执行 Follow → TCP Stream。在追踪流窗口的服务器响应体（HTML 源码）中，通过搜索关键词 limited，定位到一条明确的账户受限提示文案：Your account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds。这表明用户在提交凭证后，钓鱼页面展示了虚假的账户风险警告，用以实施进一步的社会工程学诱导",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list filtered with an invalid “httpA” display filter. Frame 6 HTTP request headers and bytes are visible.",
+      "fields": [
+        {
+          "name": "Capture file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Display filter",
+          "value": "httpA"
+        },
+        {
+          "name": "Selected frame",
+          "value": "6"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Request",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountlogin.myddns.com"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountlogin.myddns.com/webapps/b68f0/websrc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)",
+        "409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)",
+        "Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)",
+        "Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)",
+        "Internet Protocol Version 4, Src: 10.6.29.101, Dst: 116.203.71.114",
+        "Transmission Control Protocol, Src Port: 49239, Dst Port: 80, Seq: 1, Ack: 1, Len: 298",
+        "Hypertext Transfer Protocol",
+        "GET /webapps/b68f0/websrc HTTP/1.1\\r\\n",
+        "Accept: text/html, application/xhtml+xml, */*\\r\\n"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark TCP stream 0 showing an HTTP request and the HTML response for a PayPal account login page.",
+      "fields": [
+        {
+          "name": "Capture file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Stream filter",
+          "value": "tcp.stream eq 0"
+        },
+        {
+          "name": "Request",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountlogin.myddns.com"
+        },
+        {
+          "name": "Response",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 29 Jun 2019 00:02:28 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "Page title",
+          "value": "Log in to your PayPal account"
+        },
+        {
+          "name": "Search field",
+          "value": "TITLE"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "app-touch-icon.png",
+        "app.css",
+        "ie9.css",
+        "pp_favicon_x.ico"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "GET /webapps/b68f0/websrc HTTP/1.1",
+        "Accept: text/html, application/xhtml+xml, */*",
+        "Accept-Language: en-US",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Host: www.paypalaccountlogin.myddns.com",
+        "Connection: Keep-Alive",
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:02:28 GMT",
+        "Server: Apache",
+        "Transfer-Encoding: chunked",
+        "Content-Type: text/html; charset=UTF-8",
+        "<title>Log in to your PayPal account</title>"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "document_view",
+      "visible_summary": "Wireshark Export HTTP Objects list showing HTTP object metadata, content types, sizes, and filenames.",
+      "fields": [
+        {
+          "name": "Dialog",
+          "value": "Wireshark - 导出 - HTTP 对象列表"
+        },
+        {
+          "name": "Text filter",
+          "value": "[empty]"
+        },
+        {
+          "name": "Content Type",
+          "value": "All Content-Types"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "6ee06",
+        "6ee06/home?cmd=_account-detail",
+        "app.css",
+        "coreLayout.css",
+        "eightball.css",
+        "favicon.ico",
+        "global.css",
+        "jquery.js",
+        "jquery.min.js",
+        "logo_paypal_106x27.png",
+        "myaccount",
+        "pp_favicon_x.ico",
+        "sprite_ia.png",
+        "summary.css",
+        "verifychallenge",
+        "websrc",
+        "websrc?cmd=login-run&dis"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "分组 主机名 内容类型 大小 文件名",
+        "185 www.paypalaccountlogin.myddns.com text/html 15 kB websrc",
+        "409 www.paypalaccountlogin.myddns.com text/html 337 bytes verifychallenge",
+        "636 www.paypalaccountlogin.myddns.com text/html 2146 bytes websrc?cmd=login-run&dis",
+        "640 www.paypalaccountlogin.myddns.com text/html 338 bytes pp_favicon_x.ico",
+        "644 www.paypalaccountlogin.myddns.com text/html 328 bytes favicon.ico",
+        "648 www.paypalaccountlogin.myddns.com text/html 261 bytes myaccount",
+        "656 www.paypalaccountlogin.myddns.com text/html 267 bytes 6ee06",
+        "771 www.paypalaccountlogin.myddns.com text/css 1057 bytes coreLayout.css",
+        "803 www.paypalaccountlogin.myddns.com text/css 10 kB eightball.css",
+        "875 www.paypalaccountlogin.myddns.com text/css 86 kB summary.css",
+        "1143 www.paypalaccountlogin.myddns.com text/css 67 kB global.css"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list filtered to HTTP POST requests. Frame 627 expands URL-encoded form fields containing login credentials.",
+      "fields": [
+        {
+          "name": "Capture file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Display filter",
+          "value": "http.request.method == \"POST\""
+        },
+        {
+          "name": "Selected frame",
+          "value": "627"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Content type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Form item: _csrf",
+          "value": "acSpvH36ccEL4fdJjDUklhvXpr2s1/bdNVo="
+        },
+        {
+          "name": "Form item: locale.x",
+          "value": "en_US"
+        },
+        {
+          "name": "Form item: processSignin",
+          "value": "main"
+        },
+        {
+          "name": "Form item: login_email",
+          "value": "ronald.mcdonald@mcdonalds.com"
+        },
+        {
+          "name": "Key: login_email",
+          "value": "ronald.mcdonald@mcdonalds.com"
+        },
+        {
+          "name": "Form item: login_password",
+          "value": "imhappyclown"
+        },
+        {
+          "name": "Form item: btnLogin",
+          "value": "login"
+        },
+        {
+          "name": "Form item: bp_mid",
+          "value": "v=!;a1=l-a2=0-a3=a17840-a4=Mozilla-a5=Netscape-a6=5.0 (Windows NT 6.1); WOW64; Trident/7.0; SLCC2; .NET"
+        },
+        {
+          "name": "Form item: bp_mid",
+          "value": ""
+        }
+      ],
+      "emails": [
+        "ronald.mcdonald@mcdonalds.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)",
+        "Frame 627: Packet, 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)",
+        "HTTP Form URL Encoded: application/x-www-form-urlencoded",
+        "Form item: \"locale.x\" = \"en_US\"",
+        "Form item: \"processSignin\" = \"main\"",
+        "Form item: \"login_email\" = \"ronald.mcdonald@mcdonalds.com\"",
+        "Key: login_email",
+        "Value: ronald.mcdonald@mcdonalds.com",
+        "Form item: \"login_password\" = \"imhappyclown\"",
+        "Form item: \"btnLogin\" = \"login\"",
+        "Key (urlencoded-form.key), 11 byte(s)"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark TCP stream 20 showing HTML that says a PayPal account will be limited and asks the user to review account information.",
+      "fields": [
+        {
+          "name": "Capture file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Stream filter",
+          "value": "tcp.stream eq 20"
+        },
+        {
+          "name": "Account status",
+          "value": "Your account will be limited"
+        },
+        {
+          "name": "Limit duration",
+          "value": "more than 15 days"
+        },
+        {
+          "name": "Reason date",
+          "value": "Jun, 2019"
+        },
+        {
+          "name": "Search field",
+          "value": "Your account will be limited"
+        },
+        {
+          "name": "Display as",
+          "value": "UTF-8"
+        },
+        {
+          "name": "Time display",
+          "value": "No delta times"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<div class=\"overDue\"><strong>Your account will be limited for more than 15 days.",
+        "It will continue to be limited and you now do not have the ability to withdraw funds.</strong></div>",
+        "<p><strong>Why is my account access limited</strong></p>",
+        "<p>Your account access has been limited for the following reason(s):</p>",
+        "<p><strong>Jun, 2019: </strong>We want to check with you to make sure that no one has logged in to your account without your permission.",
+        "<br>Please take a look at your account information and recent transactions.",
+        "Make sure that your account information (address, phone number, etc.) hasn't changed and that you recognize all of your recent transactions.",
+        "<p>Your case ID for this reason is PP&#x2d;0038&#x2d;5238&#x2d;1768&#x2d;805.</p>",
+        "分组 683, 10 客户端分组, 80 服务器分组, 17 turn(s): 点击选项",
+        "整个对话 (118 kB)",
+        "查找: Your account will be limited"
+      ]
+    }
+  ]
+}

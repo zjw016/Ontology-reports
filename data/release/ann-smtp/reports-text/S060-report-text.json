@@ -1,0 +1,429 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S060",
+  "student_name": "S060",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n姓名     S060\n学号     S060\n2025年7月7日\n基于Wireshark的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。\n二、实验环境/实验要求\n实验环境：WinHex\n实验要求：分析步骤必须清楚、详细，且有中间过程（截图）\n三、实验任务\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n四、实验过程\n（1）Ann 的电邮地址是什么？\nsneakyg33k@aol.com\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\nmistersecretx@aol.com\n（4）Ann 告诉她爱人携带哪两个东西？\n假护照和游泳衣\n（5）Ann 发送给她爱人的附件名称是什么？\nSecretrendezvous\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n9e423e11db88f01bbff81172839e1923\n（7）他们约会地点在哪个国家、哪个城市？\n墨西哥的普拉亚德尔卡门\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n6265b80fa9f1e5baa71cdcbf8aa756cf",
+  "fused_document_text": "四、实验过程\n\n[图1 截图] Wireshark 包列表单行高亮截图，显示一条 SMTP 客户端发往服务器的 MAIL FROM 命令，记录了包序号、源/目的 IP 和协议信息。\n  包序号: 69\n  Time: 83.465436\n  Source: 192.168.1.159\n  Destination: 64.12.102.142\n  Protocol: SMTP\n  Info: C: MAIL FROM: <sneakyg33k@aol.com>\n  邮箱: sneakyg33k@aol.com\n  SMTP: MAIL FROM\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n\n[图2 截图] 邮件客户端中打开的名为 \"lunch next week\" 的邮件，显示发件人 Ann Dercover、发件邮箱、收件人和邮件正文。\n  邮件标题: lunch next week\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  收件人: sec558@gmail.com\n  日期: 周六 2009/10/10 21:35\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > 答复\n  > 转发\n\nsneakyg33k@aol.com\n\n[图3 截图] 桌面多窗口截图：后台有 Wireshark（过滤器 tcp.stream eq 2）、邮件客户端 'lunch next week'、小熊猫 C++ 2.13 正在运行 kl.cpp（MinGW-w64 GCC 11.2.0 64-bit Debug），终端 C:\\Users\\28327\\Desktop\\kl.exe 输出 \"解码后的明文口令：558r00lz\"。\n  Wireshark Filter: tcp.stream eq 2\n  Destination 列示例: 64.12.102.142 / 192.168.1.159\n  IDE: 小熊猫 C++ 2.13\n  编译器: MinGW-w64 GCC 11.2.0 64-bit Debug\n  源文件: kl.cpp\n  可执行: C:\\Users\\28327\\Desktop\\kl.exe\n  代码片段: if (c4!= -1) { i = ((c3 & 0x03) << 6) | c4; }\n  输出文本: 解码后的明文口令：558r00lz\n  文件名: kl.cpp, kl.exe, sm4.c\n  > File Edit View Go Capture Analyze Statistics Telephony Tools\n  > Filter: tcp.stream eq 2\n  > Destination\n  > .1.159    64.12.102.142\n  > .102.142   192.168.1.159\n  > sktop/kl.cpp - [正在运行] - 小熊猫C++ 2.13\n  > 视图 查找 代码 重构 项目 运行 工具 窗口 帮助\n  > MinGW-w64 GCC 11.2.0 64-bit Debug\n  > sm4.c    kl.cpp\n  > if (c4!= -1) {\n  > i = ((c3 & 0x03) << 6) | c4;\n  > C:\\Users\\28327\\Desktop\\kl.exe\n\nmistersecretx@aol.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n假护照和游泳衣\n\n[图4 截图] 邮件客户端中打开的标题含 'dezvous' 的邮件，发件人为 Ann Dercover，收件人为 mistersecrectx@aol.com，附件为 secretrendezvous.docx（203 KB），正文提及 'fake passport and a bathing suit'。\n  邮件标题: dezvous\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecrectx@aol.com\n  收件人: mistersecrectx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  账户: S060S060 (4) - 兼容性...\n  邮箱: mistersecrectx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > dezvous\n  > S060S060 (4) - 兼容性...\n  > 搜索\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > ndezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecrectx@aol.com\n  > secretrendezvous.docx\n\n[图5 截图] Google Maps 截图，中心位置为 Playa del Carmen（墨西哥），地图比例为 1 km/2000 ft，附带信息气泡显示地址和电话号码，底部有多个字母标记（A~H 等）。\n  地点名称: Playa del Carmen\n  评分: ★★★★☆ 36 reviews · more info\n  地址 1: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  地址 2: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  视图按钮: More... Map Satellite Terrain\n  Get directions: Search nearby\n  Zoom here: Save to My Maps · Send Edit\n  比例尺: 2000 ft / 1 km\n  地图标记: A, B, C, D, E, F, G, H, I\n  > Mision del Carmen\n  > Mundo Habitat\n  > Galaxia del Carmen\n  > More...\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★★☆ 36 reviews · more info\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n\nSecretrendezvous\n\n9e423e11db88f01bbff81172839e1923\n\n[图6 截图] Windows 命令提示符窗口，运行 certutil -hashfile 对 secretrendezvous.docx 计算 MD5，返回哈希值 9e423e11db88f01bbff81172839e1923，命令成功完成。\n  系统版本: Microsoft Windows [版本 10.0.22631.5335]\n  版权: (c) Microsoft Corporation。保留所有权利。\n  用户路径: C:\\Users\\28327\n  命令: certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5\n  MD5 哈希: 9e423e11db88f01bbff81172839e1923\n  结果: CertUtil: -hashfile 命令成功完成。\n  标题栏账户: S060S060 (4) - 兼容性...\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > C:\\WINDOWS\\system32\\cmd.\n  > S060S060 (4) - 兼容性...\n  > 搜索\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\28327>certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\28327\\Desktop\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\28327>\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n墨西哥的普拉亚德尔卡门\n\n6265b80fa9f1e5baa71cdcbf8aa756cf\n\n[图7 截图] Windows CMD 终端运行 certutil -hashfile 命令，对桌面上的\"图片1.png\"文件计算 MD5 哈希值。\n  命令: certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5\n  算法: MD5\n  文件路径: C:\\Users\\28327\\Desktop\\图片1.png\n  用户名: 28327\n  Windows版本: 10.0.22631.5335\n  文件名: 图片1.png\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\28327>certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5\n  > MD5 的 C:\\Users\\28327\\Desktop\\图片1.png 哈希:\n  > 6265b80fa9f1e5baa71cdcb0f8aa756cf\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\28327>",
+  "process_section_text": "四、实验过程\n\n[图1 截图] Wireshark 包列表单行高亮截图，显示一条 SMTP 客户端发往服务器的 MAIL FROM 命令，记录了包序号、源/目的 IP 和协议信息。\n  包序号: 69\n  Time: 83.465436\n  Source: 192.168.1.159\n  Destination: 64.12.102.142\n  Protocol: SMTP\n  Info: C: MAIL FROM: <sneakyg33k@aol.com>\n  邮箱: sneakyg33k@aol.com\n  SMTP: MAIL FROM\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n\n[图2 截图] 邮件客户端中打开的名为 \"lunch next week\" 的邮件，显示发件人 Ann Dercover、发件邮箱、收件人和邮件正文。\n  邮件标题: lunch next week\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  收件人: sec558@gmail.com\n  日期: 周六 2009/10/10 21:35\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > 答复\n  > 转发\n\nsneakyg33k@aol.com\n\n[图3 截图] 桌面多窗口截图：后台有 Wireshark（过滤器 tcp.stream eq 2）、邮件客户端 'lunch next week'、小熊猫 C++ 2.13 正在运行 kl.cpp（MinGW-w64 GCC 11.2.0 64-bit Debug），终端 C:\\Users\\28327\\Desktop\\kl.exe 输出 \"解码后的明文口令：558r00lz\"。\n  Wireshark Filter: tcp.stream eq 2\n  Destination 列示例: 64.12.102.142 / 192.168.1.159\n  IDE: 小熊猫 C++ 2.13\n  编译器: MinGW-w64 GCC 11.2.0 64-bit Debug\n  源文件: kl.cpp\n  可执行: C:\\Users\\28327\\Desktop\\kl.exe\n  代码片段: if (c4!= -1) { i = ((c3 & 0x03) << 6) | c4; }\n  输出文本: 解码后的明文口令：558r00lz\n  文件名: kl.cpp, kl.exe, sm4.c\n  > File Edit View Go Capture Analyze Statistics Telephony Tools\n  > Filter: tcp.stream eq 2\n  > Destination\n  > .1.159    64.12.102.142\n  > .102.142   192.168.1.159\n  > sktop/kl.cpp - [正在运行] - 小熊猫C++ 2.13\n  > 视图 查找 代码 重构 项目 运行 工具 窗口 帮助\n  > MinGW-w64 GCC 11.2.0 64-bit Debug\n  > sm4.c    kl.cpp\n  > if (c4!= -1) {\n  > i = ((c3 & 0x03) << 6) | c4;\n  > C:\\Users\\28327\\Desktop\\kl.exe\n\nmistersecretx@aol.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n假护照和游泳衣\n\n[图4 截图] 邮件客户端中打开的标题含 'dezvous' 的邮件，发件人为 Ann Dercover，收件人为 mistersecrectx@aol.com，附件为 secretrendezvous.docx（203 KB），正文提及 'fake passport and a bathing suit'。\n  邮件标题: dezvous\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecrectx@aol.com\n  收件人: mistersecrectx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  账户: S060S060 (4) - 兼容性...\n  邮箱: mistersecrectx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > dezvous\n  > S060S060 (4) - 兼容性...\n  > 搜索\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > ndezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecrectx@aol.com\n  > secretrendezvous.docx\n\n[图5 截图] Google Maps 截图，中心位置为 Playa del Carmen（墨西哥），地图比例为 1 km/2000 ft，附带信息气泡显示地址和电话号码，底部有多个字母标记（A~H 等）。\n  地点名称: Playa del Carmen\n  评分: ★★★★☆ 36 reviews · more info\n  地址 1: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  地址 2: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  视图按钮: More... Map Satellite Terrain\n  Get directions: Search nearby\n  Zoom here: Save to My Maps · Send Edit\n  比例尺: 2000 ft / 1 km\n  地图标记: A, B, C, D, E, F, G, H, I\n  > Mision del Carmen\n  > Mundo Habitat\n  > Galaxia del Carmen\n  > More...\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★★☆ 36 reviews · more info\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n\nSecretrendezvous\n\n9e423e11db88f01bbff81172839e1923\n\n[图6 截图] Windows 命令提示符窗口，运行 certutil -hashfile 对 secretrendezvous.docx 计算 MD5，返回哈希值 9e423e11db88f01bbff81172839e1923，命令成功完成。\n  系统版本: Microsoft Windows [版本 10.0.22631.5335]\n  版权: (c) Microsoft Corporation。保留所有权利。\n  用户路径: C:\\Users\\28327\n  命令: certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5\n  MD5 哈希: 9e423e11db88f01bbff81172839e1923\n  结果: CertUtil: -hashfile 命令成功完成。\n  标题栏账户: S060S060 (4) - 兼容性...\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > C:\\WINDOWS\\system32\\cmd.\n  > S060S060 (4) - 兼容性...\n  > 搜索\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\28327>certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\28327\\Desktop\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\28327>\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n墨西哥的普拉亚德尔卡门\n\n6265b80fa9f1e5baa71cdcbf8aa756cf\n\n[图7 截图] Windows CMD 终端运行 certutil -hashfile 命令，对桌面上的\"图片1.png\"文件计算 MD5 哈希值。\n  命令: certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5\n  算法: MD5\n  文件路径: C:\\Users\\28327\\Desktop\\图片1.png\n  用户名: 28327\n  Windows版本: 10.0.22631.5335\n  文件名: 图片1.png\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\28327>certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5\n  > MD5 的 C:\\Users\\28327\\Desktop\\图片1.png 哈希:\n  > 6265b80fa9f1e5baa71cdcb0f8aa756cf\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\28327>",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "6265b80fa9f1e5baa71cdcbf8aa756cf",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "墨西哥",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {
+    "4": "（4）Ann 告诉她爱人携带哪两个东西？\n\n假护照和游泳衣\n\n[图4 截图] 邮件客户端中打开的标题含 'dezvous' 的邮件，发件人为 Ann Dercover，收件人为 mistersecrectx@aol.com，附件为 secretrendezvous.docx（203 KB），正文提及 'fake passport and a bathing suit'。\n  邮件标题: dezvous\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecrectx@aol.com\n  收件人: mistersecrectx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  账户: S060S060 (4) - 兼容性...\n  邮箱: mistersecrectx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > dezvous\n  > S060S060 (4) - 兼容性...\n  > 搜索\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > ndezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecrectx@aol.com\n  > secretrendezvous.docx\n\n[图5 截图] Google Maps 截图，中心位置为 Playa del Carmen（墨西哥），地图比例为 1 km/2000 ft，附带信息气泡显示地址和电话号码，底部有多个字母标记（A~H 等）。\n  地点名称: Playa del Carmen\n  评分: ★★★★☆ 36 reviews · more info\n  地址 1: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  地址 2: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  视图按钮: More... Map Satellite Terrain\n  Get directions: Search nearby\n  Zoom here: Save to My Maps · Send Edit\n  比例尺: 2000 ft / 1 km\n  地图标记: A, B, C, D, E, F, G, H, I\n  > Mision del Carmen\n  > Mundo Habitat\n  > Galaxia del Carmen\n  > More...\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★★☆ 36 reviews · more info\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n\nSecretrendezvous\n\n9e423e11db88f01bbff81172839e1923\n\n[图6 截图] Windows 命令提示符窗口，运行 certutil -hashfile 对 secretrendezvous.docx 计算 MD5，返回哈希值 9e423e11db88f01bbff81172839e1923，命令成功完成。\n  系统版本: Microsoft Windows [版本 10.0.22631.5335]\n  版权: (c) Microsoft Corporation。保留所有权利。\n  用户路径: C:\\Users\\28327\n  命令: certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5\n  MD5 哈希: 9e423e11db88f01bbff81172839e1923\n  结果: CertUtil: -hashfile 命令成功完成。\n  标题栏账户: S060S060 (4) - 兼容性...\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > C:\\WINDOWS\\system32\\cmd.\n  > S060S060 (4) - 兼容性...\n  > 搜索\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\28327>certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\28327\\Desktop\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\28327>",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\n墨西哥的普拉亚德尔卡门\n\n6265b80fa9f1e5baa71cdcbf8aa756cf\n\n[图7 截图] Windows CMD 终端运行 certutil -hashfile 命令，对桌面上的\"图片1.png\"文件计算 MD5 哈希值。\n  命令: certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5\n  算法: MD5\n  文件路径: C:\\Users\\28327\\Desktop\\图片1.png\n  用户名: 28327\n  Windows版本: 10.0.22631.5335\n  文件名: 图片1.png\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\28327>certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5\n  > MD5 的 C:\\Users\\28327\\Desktop\\图片1.png 哈希:\n  > 6265b80fa9f1e5baa71cdcb0f8aa756cf\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\28327>"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 包列表单行高亮截图，显示一条 SMTP 客户端发往服务器的 MAIL FROM 命令，记录了包序号、源/目的 IP 和协议信息。",
+      "fields": [
+        {
+          "name": "包序号",
+          "value": "69"
+        },
+        {
+          "name": "Time",
+          "value": "83.465436"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "Destination",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        },
+        {
+          "name": "Info",
+          "value": "C: MAIL FROM: <sneakyg33k@aol.com>"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "MAIL FROM"
+      ],
+      "raw_lines": [
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端中打开的名为 \"lunch next week\" 的邮件，显示发件人 Ann Dercover、发件邮箱、收件人和邮件正文。",
+      "fields": [
+        {
+          "name": "邮件标题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009/10/10 21:35"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "lunch next week",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: sec558@gmail.com",
+        "周六 2009/10/10 21:35",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "复制到",
+        "全部答复",
+        "缩放",
+        "打印",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "桌面多窗口截图：后台有 Wireshark（过滤器 tcp.stream eq 2）、邮件客户端 'lunch next week'、小熊猫 C++ 2.13 正在运行 kl.cpp（MinGW-w64 GCC 11.2.0 64-bit Debug），终端 C:\\Users\\28327\\Desktop\\kl.exe 输出 \"解码后的明文口令：558r00lz\"。",
+      "fields": [
+        {
+          "name": "Wireshark Filter",
+          "value": "tcp.stream eq 2"
+        },
+        {
+          "name": "Destination 列示例",
+          "value": "64.12.102.142 / 192.168.1.159"
+        },
+        {
+          "name": "IDE",
+          "value": "小熊猫 C++ 2.13"
+        },
+        {
+          "name": "编译器",
+          "value": "MinGW-w64 GCC 11.2.0 64-bit Debug"
+        },
+        {
+          "name": "源文件",
+          "value": "kl.cpp"
+        },
+        {
+          "name": "可执行",
+          "value": "C:\\Users\\28327\\Desktop\\kl.exe"
+        },
+        {
+          "name": "代码片段",
+          "value": "if (c4!= -1) { i = ((c3 & 0x03) << 6) | c4; }"
+        },
+        {
+          "name": "输出文本",
+          "value": "解码后的明文口令：558r00lz"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "kl.cpp",
+        "kl.exe",
+        "sm4.c"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "File Edit View Go Capture Analyze Statistics Telephony Tools",
+        "Filter: tcp.stream eq 2",
+        "Destination",
+        ".1.159    64.12.102.142",
+        ".102.142   192.168.1.159",
+        "sktop/kl.cpp - [正在运行] - 小熊猫C++ 2.13",
+        "视图 查找 代码 重构 项目 运行 工具 窗口 帮助",
+        "MinGW-w64 GCC 11.2.0 64-bit Debug",
+        "sm4.c    kl.cpp",
+        "if (c4!= -1) {",
+        "i = ((c3 & 0x03) << 6) | c4;",
+        "C:\\Users\\28327\\Desktop\\kl.exe"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端中打开的标题含 'dezvous' 的邮件，发件人为 Ann Dercover，收件人为 mistersecrectx@aol.com，附件为 secretrendezvous.docx（203 KB），正文提及 'fake passport and a bathing suit'。",
+      "fields": [
+        {
+          "name": "邮件标题",
+          "value": "dezvous"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "mistersecrectx@aol.com"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecrectx@aol.com"
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        },
+        {
+          "name": "账户",
+          "value": "S060S060 (4) - 兼容性..."
+        }
+      ],
+      "emails": [
+        "mistersecrectx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "dezvous",
+        "S060S060 (4) - 兼容性...",
+        "搜索",
+        "复制到",
+        "全部答复",
+        "缩放",
+        "打印",
+        "ndezvous",
+        "secretr....docx",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: mistersecrectx@aol.com",
+        "secretrendezvous.docx"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "map",
+      "visible_summary": "Google Maps 截图，中心位置为 Playa del Carmen（墨西哥），地图比例为 1 km/2000 ft，附带信息气泡显示地址和电话号码，底部有多个字母标记（A~H 等）。",
+      "fields": [
+        {
+          "name": "地点名称",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★★★☆ 36 reviews · more info"
+        },
+        {
+          "name": "地址 1",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida"
+        },
+        {
+          "name": "地址 2",
+          "value": "Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "视图按钮",
+          "value": "More... Map Satellite Terrain"
+        },
+        {
+          "name": "Get directions",
+          "value": "Search nearby"
+        },
+        {
+          "name": "Zoom here",
+          "value": "Save to My Maps · Send Edit"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "地图标记",
+          "value": "A, B, C, D, E, F, G, H, I"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Mision del Carmen",
+        "Mundo Habitat",
+        "Galaxia del Carmen",
+        "More...",
+        "Map",
+        "Satellite",
+        "Terrain",
+        "Playa del Carmen",
+        "★★★★☆ 36 reviews · more info",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "md5_tool",
+      "visible_summary": "Windows 命令提示符窗口，运行 certutil -hashfile 对 secretrendezvous.docx 计算 MD5，返回哈希值 9e423e11db88f01bbff81172839e1923，命令成功完成。",
+      "fields": [
+        {
+          "name": "系统版本",
+          "value": "Microsoft Windows [版本 10.0.22631.5335]"
+        },
+        {
+          "name": "版权",
+          "value": "(c) Microsoft Corporation。保留所有权利。"
+        },
+        {
+          "name": "用户路径",
+          "value": "C:\\Users\\28327"
+        },
+        {
+          "name": "命令",
+          "value": "certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5"
+        },
+        {
+          "name": "MD5 哈希",
+          "value": "9e423e11db88f01bbff81172839e1923"
+        },
+        {
+          "name": "结果",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        },
+        {
+          "name": "标题栏账户",
+          "value": "S060S060 (4) - 兼容性..."
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "C:\\WINDOWS\\system32\\cmd.",
+        "S060S060 (4) - 兼容性...",
+        "搜索",
+        "Microsoft Windows [版本 10.0.22631.5335]",
+        "(c) Microsoft Corporation。保留所有权利。",
+        "C:\\Users\\28327>certutil -hashfile C:\\Users\\28327\\Desktop\\secretrendezvous.docx MD5",
+        "MD5 的 C:\\Users\\28327\\Desktop\\secretrendezvous.docx 哈希:",
+        "9e423e11db88f01bbff81172839e1923",
+        "CertUtil: -hashfile 命令成功完成。",
+        "C:\\Users\\28327>"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "md5_tool",
+      "visible_summary": "Windows CMD 终端运行 certutil -hashfile 命令，对桌面上的\"图片1.png\"文件计算 MD5 哈希值。",
+      "fields": [
+        {
+          "name": "命令",
+          "value": "certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5"
+        },
+        {
+          "name": "算法",
+          "value": "MD5"
+        },
+        {
+          "name": "文件路径",
+          "value": "C:\\Users\\28327\\Desktop\\图片1.png"
+        },
+        {
+          "name": "用户名",
+          "value": "28327"
+        },
+        {
+          "name": "Windows版本",
+          "value": "10.0.22631.5335"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "图片1.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Microsoft Windows [版本 10.0.22631.5335]",
+        "(c) Microsoft Corporation。保留所有权利。",
+        "C:\\Users\\28327>certutil -hashfile \"C:\\Users\\28327\\Desktop\\图片1.png\" MD5",
+        "MD5 的 C:\\Users\\28327\\Desktop\\图片1.png 哈希:",
+        "6265b80fa9f1e5baa71cdcb0f8aa756cf",
+        "CertUtil: -hashfile 命令成功完成。",
+        "C:\\Users\\28327>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "n_students": 74,
+  "n_text_reports": 74,
+  "n_fused_evals": 74,
+  "text_only": true,
+  "in_place": {
+    "reports": 74,
+    "evals": 74,
+    "transcripts": 74
+  },
+  "private_map": "data/private/student_name_map.json",
+  "release_dir": "data/release/ann-smtp",
+  "cases_copied": []
+}

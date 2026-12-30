@@ -1,0 +1,460 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S026",
+  "student_name": "S026",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析报告\n姓名      S026\n学号      S026\n2025年7月7日\n基于Wireshark的网络数据流逆向分析\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n（一）实验环境\n网络数据流文件：潜逃之谜.pcap 文件。\n（二）实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记 录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n用wireshark打开文件\n过滤出SMTP协议的数据报\n跟踪数据流（TCP）\n第一个邮件：\n提取出信息为：\n用户名字段的Base64编码 c25lYWt5ZzMza0Bhb2wuY29t 解码后同为 sneakyg33k@aol.com；\n密码字段为Base64编码 NTU4cjAwbHo=，解码后得到 558r00lz；\n<sec558@gmail.com> 表明邮件接收者为该地址；\n邮件内容：\nSorry-- I can't do lunch next week after all. Heading out of town. Another time!\n更换跟踪的SMTP数据报\n以下是提取出来的HTML文件\n第二个邮件：\n提取出的信息为：\n用户名Base64解码c25lYWt5ZzMza0Bhb2wuY29t → sneakyg33k@aol.com；\n密码Base64解码NTU4cjAwbHo= → 558r00lz；\n第二封邮件收件人地址：mistersecretx@aol.com；\n第二封邮件正文内容：\"Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. Love, Ann\"\n知道要带的两个东西是：假护照和泳衣\n附件头信息：\nContent-Type: application/octet-stream;\nname=\"secretrendezvous.docx\"\n知道附件是 secretrendezvous.docx\n地址是Playa del Carmen，77780，Mexico，即墨西哥普拉亚德尔卡门\n文件的哈希值是9e423e11db88f01bbff81172839e1923\n图片的哈希值是2deda162e18acc15fb9be01f012559d5\n以下是提取出来的HTML文件和secretrendezvous.docx文件\n以下是提取出来的所有的文件",
+  "fused_document_text": "四、实验过程\n\n用wireshark打开文件\n\n[图1 截图] Wireshark 包列表顶部区域，列号 1-15；显示 192.168.1.10 与 192.168.1.30 之间的 Syslog 防火墙告警，混杂 ARP、NTP 广播、NBNS 名字查询以及 BROWSER Get Backup List Request 包。\n  列名: No. | Time | Source | Destination | Protocol | Length | Info\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:B\n  > 2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 VMware_c0:89:a6 VMware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP Version 4, broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:B\n  > 8 37.995178 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 13 49.065300 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:B\n  > 14 49.810825 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n\n过滤出SMTP协议的数据报\n\n[图2 截图] Wireshark 包列表，筛选 SMTP 流；显示 192.168.1.159 与 64.12.102.142（cia-mc06.mx.aol.com）之间的 SMTP 会话，包括 EHLO、AUTH LOGIN、用户名/口令 Base64、MAIL FROM/RCPT TO/DATA 阶段。\n  SMTP Server: cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1\n  Client host: annlaptop / 192.168.1.159\n  Banner timestamp: Sat, 10 Oct 2009 15:3…\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:3\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c25lYWt5ZzMza0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4cJAwbHo=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n  > 77 83.808024 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n跟踪数据流（TCP）\n\n第一个邮件：\n\n[图3 截图] Wireshark Follow TCP Stream 视图（红色为客户端 C、蓝色为服务器 S）；完整 SMTP 会话文本，含服务器 220 banner、EHLO、AUTH LOGIN、Base64 凭据、邮件头部（From/To/Subject/Date/MIME/X-Mailer）。\n  Server greeting: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  EHLO domain: annlaptop\n  ESMTP capabilities: AUTH=LOGIN PLAIN XAOL-UAS-MB, AUTH LOGIN PLAIN XAOL-UAS-MB, STARTTLS, CHUNKING, BINARYMIME, X-AOL-FWD-BY-REF, X-AOL-DIV_TAG, X-AOL-OUTBOX-COPY, HELP\n  Challenge 1: 334 VXNlcm5hbWU6\n  Username (Base64): c25lYWt5ZzMza0Bhb2wuY29t\n  Challenge 2: 334 UGFzc3dvcmQ6\n  Password (Base64): NTU4cJAwbHo=\n  Auth result: 235 AUTHENTICATION SUCCESSFUL\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  From (header): \"Ann Dercover\" <sneakyg33k@aol.com>\n  To (header): <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/alternative; boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n提取出信息为：\n\n用户名字段的Base64编码 c25lYWt5ZzMza0Bhb2wuY29t 解码后同为 sneakyg33k@aol.com；\n\n密码字段为Base64编码 NTU4cjAwbHo=，解码后得到 558r00lz；\n\n<sec558@gmail.com> 表明邮件接收者为该地址；\n\n邮件内容：\n\nSorry-- I can't do lunch next week after all. Heading out of town. Another time!\n\n更换跟踪的SMTP数据报\n\n以下是提取出来的HTML文件\n\n[图4 截图] 邮件正文片段（纯文本），单行回复：Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n第二个邮件：\n\n[图5 截图] Wireshark Follow TCP Stream 第二段 SMTP 会话（cia-mc07.mx.aol.com）；同样经过 AUTH LOGIN Base64 认证，发件人 sneakyg33k@aol.com，收件人 mistersecretx@aol.com，主题 rendezvous，正文含 multipart/mixed 附件。\n  Server greeting: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  EHLO domain: annlaptop\n  ESMTP capabilities: AUTH=LOGIN PLAIN XAOL-UAS-MB, AUTH LOGIN PLAIN XAOL-UAS-MB, STARTTLS, CHUNKING, BINARYMIME, X-AOL-FWD-BY-REF, X-AOL-DIV_TAG, X-AOL-OUTBOX-COPY, HELP\n  Challenge 1: 334 VXNlcm5hbWU6\n  Username (Base64): c25lYWt5ZzMza0Bhb2wuY29t\n  Challenge 2: 334 UGFzc3dvcmQ6\n  Password (Base64): NTU4cJAwbHo=\n  Auth result: 235 AUTHENTICATION SUCCESSFUL\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  From (header): \"Ann Dercover\" <sneakyg33k@aol.com>\n  To (header): <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n提取出的信息为：\n\n用户名Base64解码c25lYWt5ZzMza0Bhb2wuY29t → sneakyg33k@aol.com；\n\n密码Base64解码NTU4cjAwbHo= → 558r00lz；\n\n第二封邮件收件人地址：mistersecretx@aol.com；\n\n第二封邮件正文内容：\"Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. Love, Ann\"\n\n知道要带的两个东西是：假护照和泳衣\n\n附件头信息：\n\nContent-Type: application/octet-stream;\n\nname=\"secretrendezvous.docx\"\n\n知道附件是 secretrendezvous.docx\n\n地址是Playa del Carmen，77780，Mexico，即墨西哥普拉亚德尔卡门\n\n文件的哈希值是9e423e11db88f01bbff81172839e1923\n\n图片的哈希值是2deda162e18acc15fb9be01f012559d5\n\n以下是提取出来的HTML文件和secretrendezvous.docx文件\n\n[图6 截图] 邮件正文片段（纯文本），单行内容：Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n[图7 截图] Google 地图截图，显示 Playa del Carmen（墨西哥）一处地点的信息气泡；上方为邮件正文文字，提及 fountain 与 rendezvous point。地图包含 Map/Satellite/Terrain 切换、海岸线、街道及多个红色标注点 (A–J)。\n  页面文字: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地点名称: Playa del Carmen\n  评分: ★★☆☆☆\n  评论数: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编/国家: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图控件: More... | Map | Satellite | Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  标注点: A, B, C, D, E, F, G, H, I, J\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★☆☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send · Edit\n  > More... | Map | Satellite | Terrain\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Hábitat\n\n以下是提取出来的所有的文件\n\n[图8 截图] 邮件客户端附件/文件列表视图，多个 .eml/.html/.docx 附件及其修改日期；其中 secretrendezvous.docx 被高亮选中。\n  选中项: secretrendezvous.docx\n  修改日期: 2009/10/10 21:38\n  文件名: lunchnextw.eml, lunchnextw.html, rendezvous.eml, rendezvous.html, secretrendezvous.docx\n  > 石松    修改日期\n  > lunchnextw.eml    2025/7/7 11:23\n  > lunchnextw.html    2009/10/10 21:35\n  > rendezvous.eml    2009/10/10 21:38\n  > rendezvous.html    2009/10/10 21:38\n  > secretrendezvous.docx    2009/10/10 21:38",
+  "process_section_text": "四、实验过程\n\n用wireshark打开文件\n\n[图1 截图] Wireshark 包列表顶部区域，列号 1-15；显示 192.168.1.10 与 192.168.1.30 之间的 Syslog 防火墙告警，混杂 ARP、NTP 广播、NBNS 名字查询以及 BROWSER Get Backup List Request 包。\n  列名: No. | Time | Source | Destination | Protocol | Length | Info\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:B\n  > 2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 VMware_c0:89:a6 VMware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP Version 4, broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:B\n  > 8 37.995178 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 13 49.065300 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:B\n  > 14 49.810825 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n\n过滤出SMTP协议的数据报\n\n[图2 截图] Wireshark 包列表，筛选 SMTP 流；显示 192.168.1.159 与 64.12.102.142（cia-mc06.mx.aol.com）之间的 SMTP 会话，包括 EHLO、AUTH LOGIN、用户名/口令 Base64、MAIL FROM/RCPT TO/DATA 阶段。\n  SMTP Server: cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1\n  Client host: annlaptop / 192.168.1.159\n  Banner timestamp: Sat, 10 Oct 2009 15:3…\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:3\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c25lYWt5ZzMza0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4cJAwbHo=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n  > 77 83.808024 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n跟踪数据流（TCP）\n\n第一个邮件：\n\n[图3 截图] Wireshark Follow TCP Stream 视图（红色为客户端 C、蓝色为服务器 S）；完整 SMTP 会话文本，含服务器 220 banner、EHLO、AUTH LOGIN、Base64 凭据、邮件头部（From/To/Subject/Date/MIME/X-Mailer）。\n  Server greeting: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  EHLO domain: annlaptop\n  ESMTP capabilities: AUTH=LOGIN PLAIN XAOL-UAS-MB, AUTH LOGIN PLAIN XAOL-UAS-MB, STARTTLS, CHUNKING, BINARYMIME, X-AOL-FWD-BY-REF, X-AOL-DIV_TAG, X-AOL-OUTBOX-COPY, HELP\n  Challenge 1: 334 VXNlcm5hbWU6\n  Username (Base64): c25lYWt5ZzMza0Bhb2wuY29t\n  Challenge 2: 334 UGFzc3dvcmQ6\n  Password (Base64): NTU4cJAwbHo=\n  Auth result: 235 AUTHENTICATION SUCCESSFUL\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  From (header): \"Ann Dercover\" <sneakyg33k@aol.com>\n  To (header): <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/alternative; boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n提取出信息为：\n\n用户名字段的Base64编码 c25lYWt5ZzMza0Bhb2wuY29t 解码后同为 sneakyg33k@aol.com；\n\n密码字段为Base64编码 NTU4cjAwbHo=，解码后得到 558r00lz；\n\n<sec558@gmail.com> 表明邮件接收者为该地址；\n\n邮件内容：\n\nSorry-- I can't do lunch next week after all. Heading out of town. Another time!\n\n更换跟踪的SMTP数据报\n\n以下是提取出来的HTML文件\n\n[图4 截图] 邮件正文片段（纯文本），单行回复：Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n第二个邮件：\n\n[图5 截图] Wireshark Follow TCP Stream 第二段 SMTP 会话（cia-mc07.mx.aol.com）；同样经过 AUTH LOGIN Base64 认证，发件人 sneakyg33k@aol.com，收件人 mistersecretx@aol.com，主题 rendezvous，正文含 multipart/mixed 附件。\n  Server greeting: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  EHLO domain: annlaptop\n  ESMTP capabilities: AUTH=LOGIN PLAIN XAOL-UAS-MB, AUTH LOGIN PLAIN XAOL-UAS-MB, STARTTLS, CHUNKING, BINARYMIME, X-AOL-FWD-BY-REF, X-AOL-DIV_TAG, X-AOL-OUTBOX-COPY, HELP\n  Challenge 1: 334 VXNlcm5hbWU6\n  Username (Base64): c25lYWt5ZzMza0Bhb2wuY29t\n  Challenge 2: 334 UGFzc3dvcmQ6\n  Password (Base64): NTU4cJAwbHo=\n  Auth result: 235 AUTHENTICATION SUCCESSFUL\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  From (header): \"Ann Dercover\" <sneakyg33k@aol.com>\n  To (header): <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n提取出的信息为：\n\n用户名Base64解码c25lYWt5ZzMza0Bhb2wuY29t → sneakyg33k@aol.com；\n\n密码Base64解码NTU4cjAwbHo= → 558r00lz；\n\n第二封邮件收件人地址：mistersecretx@aol.com；\n\n第二封邮件正文内容：\"Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. Love, Ann\"\n\n知道要带的两个东西是：假护照和泳衣\n\n附件头信息：\n\nContent-Type: application/octet-stream;\n\nname=\"secretrendezvous.docx\"\n\n知道附件是 secretrendezvous.docx\n\n地址是Playa del Carmen，77780，Mexico，即墨西哥普拉亚德尔卡门\n\n文件的哈希值是9e423e11db88f01bbff81172839e1923\n\n图片的哈希值是2deda162e18acc15fb9be01f012559d5\n\n以下是提取出来的HTML文件和secretrendezvous.docx文件\n\n[图6 截图] 邮件正文片段（纯文本），单行内容：Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n[图7 截图] Google 地图截图，显示 Playa del Carmen（墨西哥）一处地点的信息气泡；上方为邮件正文文字，提及 fountain 与 rendezvous point。地图包含 Map/Satellite/Terrain 切换、海岸线、街道及多个红色标注点 (A–J)。\n  页面文字: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地点名称: Playa del Carmen\n  评分: ★★☆☆☆\n  评论数: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编/国家: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图控件: More... | Map | Satellite | Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  标注点: A, B, C, D, E, F, G, H, I, J\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★☆☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send · Edit\n  > More... | Map | Satellite | Terrain\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Hábitat\n\n以下是提取出来的所有的文件\n\n[图8 截图] 邮件客户端附件/文件列表视图，多个 .eml/.html/.docx 附件及其修改日期；其中 secretrendezvous.docx 被高亮选中。\n  选中项: secretrendezvous.docx\n  修改日期: 2009/10/10 21:38\n  文件名: lunchnextw.eml, lunchnextw.html, rendezvous.eml, rendezvous.html, secretrendezvous.docx\n  > 石松    修改日期\n  > lunchnextw.eml    2025/7/7 11:23\n  > lunchnextw.html    2009/10/10 21:35\n  > rendezvous.eml    2009/10/10 21:38\n  > rendezvous.html    2009/10/10 21:38\n  > secretrendezvous.docx    2009/10/10 21:38",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 包列表顶部区域，列号 1-15；显示 192.168.1.10 与 192.168.1.30 之间的 Syslog 防火墙告警，混杂 ARP、NTP 广播、NBNS 名字查询以及 BROWSER Get Backup List Request 包。",
+      "fields": [
+        {
+          "name": "列名",
+          "value": "No. | Time | Source | Destination | Protocol | Length | Info"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:B",
+        "2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 Who has 192.168.1.159? Tell 192.168.1.2",
+        "3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409 VMware_c0:89:a6 VMware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP Version 4, broadcast",
+        "7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:B",
+        "8 37.995178 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10",
+        "10 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request",
+        "12 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>",
+        "13 49.065300 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:B",
+        "14 49.810825 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 包列表，筛选 SMTP 流；显示 192.168.1.159 与 64.12.102.142（cia-mc06.mx.aol.com）之间的 SMTP 会话，包括 EHLO、AUTH LOGIN、用户名/口令 Base64、MAIL FROM/RCPT TO/DATA 阶段。",
+      "fields": [
+        {
+          "name": "SMTP Server",
+          "value": "cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1"
+        },
+        {
+          "name": "Client host",
+          "value": "annlaptop / 192.168.1.159"
+        },
+        {
+          "name": "Banner timestamp",
+          "value": "Sat, 10 Oct 2009 15:3…"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:3",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "62 83.220242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c25lYWt5ZzMza0Bhb2wuY29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4cJAwbHo=",
+        "68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>",
+        "77 83.808024 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 视图（红色为客户端 C、蓝色为服务器 S）；完整 SMTP 会话文本，含服务器 220 banner、EHLO、AUTH LOGIN、Base64 凭据、邮件头部（From/To/Subject/Date/MIME/X-Mailer）。",
+      "fields": [
+        {
+          "name": "Server greeting",
+          "value": "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400"
+        },
+        {
+          "name": "EHLO domain",
+          "value": "annlaptop"
+        },
+        {
+          "name": "ESMTP capabilities",
+          "value": "AUTH=LOGIN PLAIN XAOL-UAS-MB, AUTH LOGIN PLAIN XAOL-UAS-MB, STARTTLS, CHUNKING, BINARYMIME, X-AOL-FWD-BY-REF, X-AOL-DIV_TAG, X-AOL-OUTBOX-COPY, HELP"
+        },
+        {
+          "name": "Challenge 1",
+          "value": "334 VXNlcm5hbWU6"
+        },
+        {
+          "name": "Username (Base64)",
+          "value": "c25lYWt5ZzMza0Bhb2wuY29t"
+        },
+        {
+          "name": "Challenge 2",
+          "value": "334 UGFzc3dvcmQ6"
+        },
+        {
+          "name": "Password (Base64)",
+          "value": "NTU4cJAwbHo="
+        },
+        {
+          "name": "Auth result",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<000901ca49ae$89d698c0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From (header)",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To (header)",
+          "value": "<sec558@gmail.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "lunch next week"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:35:30 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\""
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "QUIT",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "email_client",
+      "visible_summary": "邮件正文片段（纯文本），单行回复：Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 第二段 SMTP 会话（cia-mc07.mx.aol.com）；同样经过 AUTH LOGIN Base64 认证，发件人 sneakyg33k@aol.com，收件人 mistersecretx@aol.com，主题 rendezvous，正文含 multipart/mixed 附件。",
+      "fields": [
+        {
+          "name": "Server greeting",
+          "value": "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400"
+        },
+        {
+          "name": "EHLO domain",
+          "value": "annlaptop"
+        },
+        {
+          "name": "ESMTP capabilities",
+          "value": "AUTH=LOGIN PLAIN XAOL-UAS-MB, AUTH LOGIN PLAIN XAOL-UAS-MB, STARTTLS, CHUNKING, BINARYMIME, X-AOL-FWD-BY-REF, X-AOL-DIV_TAG, X-AOL-OUTBOX-COPY, HELP"
+        },
+        {
+          "name": "Challenge 1",
+          "value": "334 VXNlcm5hbWU6"
+        },
+        {
+          "name": "Username (Base64)",
+          "value": "c25lYWt5ZzMza0Bhb2wuY29t"
+        },
+        {
+          "name": "Challenge 2",
+          "value": "334 UGFzc3dvcmQ6"
+        },
+        {
+          "name": "Password (Base64)",
+          "value": "NTU4cJAwbHo="
+        },
+        {
+          "name": "Auth result",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae$e93e45b0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From (header)",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To (header)",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\""
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "email_client",
+      "visible_summary": "邮件正文片段（纯文本），单行内容：Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "map",
+      "visible_summary": "Google 地图截图，显示 Playa del Carmen（墨西哥）一处地点的信息气泡；上方为邮件正文文字，提及 fountain 与 rendezvous point。地图包含 Map/Satellite/Terrain 切换、海岸线、街道及多个红色标注点 (A–J)。",
+      "fields": [
+        {
+          "name": "页面文字",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "地点名称",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★☆☆☆"
+        },
+        {
+          "name": "评论数",
+          "value": "36 reviews"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida"
+        },
+        {
+          "name": "城市/邮编/国家",
+          "value": "Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "地图控件",
+          "value": "More... | Map | Satellite | Terrain"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        },
+        {
+          "name": "链接",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit"
+        },
+        {
+          "name": "标注点",
+          "value": "A, B, C, D, E, F, G, H, I, J"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "★★☆☆☆ 36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send · Edit",
+        "More... | Map | Satellite | Terrain",
+        "Galaxia del Carmen",
+        "Misión del Carmen",
+        "Mundo Hábitat"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端附件/文件列表视图，多个 .eml/.html/.docx 附件及其修改日期；其中 secretrendezvous.docx 被高亮选中。",
+      "fields": [
+        {
+          "name": "选中项",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "修改日期",
+          "value": "2009/10/10 21:38"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "lunchnextw.eml",
+        "lunchnextw.html",
+        "rendezvous.eml",
+        "rendezvous.html",
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "石松    修改日期",
+        "lunchnextw.eml    2025/7/7 11:23",
+        "lunchnextw.html    2009/10/10 21:35",
+        "rendezvous.eml    2009/10/10 21:38",
+        "rendezvous.html    2009/10/10 21:38",
+        "secretrendezvous.docx    2009/10/10 21:38"
+      ]
+    }
+  ]
+}

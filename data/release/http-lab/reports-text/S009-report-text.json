@@ -1,0 +1,473 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S009",
+  "student_name": "S009",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP网络数据流逆向分析实验\n一、实验目的\n1.掌握使用Wireshark对明文HTTP抓包进行会话定位、对象导出与内容还原的基本方法。\n2.理解钓鱼站点在流量中的典型表现：可疑域名、仿冒登录页、表单凭据外泄、登录后欺诈文案。\n3.学会从PCAP中还原HTML页面，核对页面标题，并对导出对象计算MD5，形成可复核的取证结论。\n4.能根据HTTP请求／响应与POST表单字段，还原用户在钓鱼页上的关键操作链条，并用截图与文字说明支撑结论。\n二、实验要求\n1.独立完成：须基于给定PCAP自行分析；禁止直接抄袭他人报告答案而无过程截图。\n2.工具使用：以Wireshark为主；可用记事本／浏览器（建议离线/隔离环境）查看导出的HTML；可用系统自带工具计算MD5。\n3.安全与伦理：本实验材料为公开教学用模拟流量，含演示用账号密码；不得将导出页面在联网环境打开或访问真实钓鱼域名；报告中的凭证仅用于本实验说明。\n4.报告规范：\n按实验过程各步骤顺序书写，每题须有对应过程截图（过滤条件、跟流、Export Objects、哈希命令、页面内容等）。截图须清晰可读，关键字段可用红框标注。文末单独给出实验结果／答案汇总表。 评分侧重过程分看操作是否可复核（能否看出你如何得到该结论）；答案分看 5 道题结论是否正确、完整。\n围绕以下问题展开调查，提取相关证据\n（1）钓鱼站点的 HTTP Host 域名是什么？\n（2）受害者打开的钓鱼登录页，其 HTML 的 <title>标题是什么？\n（3）可以在PCAP中提取几张PNG的图片？\n（4）受害者提交登录表单时，填写的账号（邮箱）与密码分别是什么？\n（5）登录后账户摘要页向用户展示的“账户受限”相关文案是什么？\n三、实验材料\n网络数据流文件：Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n实验过程\n图一：钓鱼站点的域名\n图二：钓鱼网站\n图三：网站的标题\n图四：找到带PNG格式的数据流\n图五：提取的图片1\n图六：提取的图片2\n图七：账号和密码\n图八：登录后账户摘要页\n实验结果汇总表（须填写）：\n题号\n调查内容\n你的结论\n1\n钓鱼站点域名（Host）\nHost: www.paypalaccountsloginn.myddns.com\\r\\n\n2\n登录页 HTML 标题\nLog in to your PayPal account\n3\nPNG的图片的数量\n2\n4\n登录账号／密码\nronald.mcdonald@mcdonalds.com/imahappyclown\n5\n账户受限相关文案\nYour account wiII be Iimited for more than 15 days.\nIt wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "fused_document_text": "实验过程\n\n[图1 截图] Wireshark displays an HTTP TCP stream in a Follow TCP Stream window, including the request, response headers, and HTML source.\n  Filter: http\n  Stream filter: GET /webapps/b68f0/webapp HTTP/1.1\n  Selected source: 10.6.29.101\n  Selected destination: 116.203.71.114\n  Protocol: HTTP\n  Response: HTTP/1.1 200 OK\n  Content-Type: text/html; charset=UTF-8\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountslogin.mydns.com\n  > GET /webapps/b68f0/webapp HTTP/1.1\n  > Accept: text/html,application/xhtml+xml, */*\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountslogin.mydns.com\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Server: Apache\n  > Content-Type: text/html; charset=UTF-8\n  > <title>Log in to your PayPal account</title>\n\n图一：钓鱼站点的域名\n\n[图2 截图] A PayPal login page shows email and password fields, a Log In button, a login-help link, and a Sign Up button.\n  Brand: PayPal\n  Email field: Email\n  Password field: Password\n  Primary button: Log In\n  Help link: Having trouble logging in?\n  Secondary button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n图二：钓鱼网站\n\n[图3 截图] Wireshark Follow TCP Stream window displays an HTTP response and PayPal HTML page source, with the page title highlighted.\n  Stream selection: Entire conversation (17453 bytes)\n  Display format: Raw\n  HTTP status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:28 GMT\n  Server: Apache\n  Content-Type: text/html; charset=UTF-8\n  HTML title: Log in to your PayPal account\n  application-name: PayPal\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Server: Apache\n  > Keep-Alive: timeout=5, max=100\n  > Connection: Keep-Alive\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <title>Log in to your PayPal account</title>\n  > Entire conversation (17453 bytes)\n  > ASCII\n  > EBCDIC\n  > Hex Dump\n\n图三：网站的标题\n\n[图4 截图] Wireshark packet list and HTTP detail pane show a reassembled HTTP response from a PayPal-related request.\n  Display filter: tcp.stream eq 24\n  Selected packet: 964\n  Selected source: 116.203.71.114\n  Selected destination: 10.6.29.101\n  Protocol: HTTP\n  Length: 18\n  Info: HTTP/1.1 200 OK (PNG)\n  HTTP status: HTTP/1.1 200 OK\n  Content-Type: image/png\n  > 679 35.802065 10.6.29.101 116.203.71.114 TCP 66 49266 > [SYN] Seq=0 Win=8192 Len=0 MSS=1460 WS=256 SACK_PERM=1\n  > 713 35.955937 10.6.29.101 116.203.71.114 TCP 58 49266 > [ACK] Seq=1 Ack=49267 Len=0 Win=8192 Len=0\n  > 713 35.955937 10.6.29.101 116.203.71.114 HTTP 1227 GET /myaccount/cgi-bin/webscr?cmd=_account HTTP/1.1\n  > 964 36.264585 116.203.71.114 10.6.29.101 HTTP 18 HTTP/1.1 200 OK (PNG)\n  > 965 36.264582 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13831 Win=6240 Len=0\n  > 1342 41.281537 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13832 Win=6240 Len=0\n  > 1345 41.281748 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13832 Win=6240 Len=0\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:04 GMT\n  > Server: Apache\n  > Last-Modified: Tue, 30 Dec 2014 21:46:48 GMT\n  > Accept-Ranges: bytes\n\n图四：找到带PNG格式的数据流\n\n[图5 截图] A cropped PayPal logo is visible, showing the brand mark and PayPal wordmark.\n  Brand: PayPal\n  > PayPal\n\n图五：提取的图片1\n\n[图6 截图] A cropped web interface shows language flag icons, dropdown arrows, search and account icons, and a BETA corner tab.\n  Visible flag 1: United States\n  Visible flag 2: Canada\n  Visible flag 3: Mexico\n  Visible flag 4: United Kingdom\n  Visible flag 5: Australia\n  Corner tab: BETA\n  > United States flag\n  > Canada flag\n  > Mexico flag\n  > United Kingdom flag\n  > Australia flag\n  > BETA\n\n图六：提取的图片2\n\n[图7 截图] Wireshark Follow TCP Stream 窗口显示客户端到服务器的 HTTP POST 请求及响应头，支持检查网页请求内容。\n  Display filter: tcp.stream eq 20\n  Stream Content: entire conversation (11809 bytes)\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountslogin.myddns.com\n  Content-Length: 1205\n  Connection: keep-alive\n  Cache-Control: no-cache\n  Pragma: no-cache\n  Referer: http://www.paypalaccountslogin.myddns.com/[unclear]\n  Date: Sat, 29 Jun 2019 00:02:59 GMT\n  Server: Apache\n  Keep-Alive: timeout=5, max=100\n  Transfer-Encoding: chunked\n  > Follow TCP Stream\n  > Stream Content\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountslogin.myddns.com\n  > Content-Length: 1205\n  > Connection: keep-alive\n  > Cache-Control: no-cache\n  > Pragma: no-cache\n  > Referer: http://www.paypalaccountslogin.myddns.com/[unclear]\n  > Date: Sat, 29 Jun 2019 00:02:59 GMT\n\n图七：账号和密码\n\n[图8 截图] Microsoft Edge 本地打开 PayPal 账户受限通知网页，显示限制原因、案例编号及恢复访问说明。\n  Browser tab: PayPal: Summary Limited\n  File: C:/Users/Accelerator/Desktop/新建文件夹/3.html\n  Page title: Account Limited\n  Case ID: PP-003-523-176-805\n  Reason date: Jun, 2019\n  文件名: 3.html\n  > PayPal: Summary Limited\n  > 文件 C:/Users/Accelerator/Desktop/新建文件夹/3.html\n  > Account Limited\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  > Why is my account access limited?\n  > Your account access has been limited for the following reason(s):\n  > Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  > Please take a look at your account information and recent transactions.\n  > (Your case ID for this reason is PP-003-523-176-805.)\n  > How can I get my account access restored?\n  > To help us with this and to find out what you can and can't do with your account until the issue is resolved, go to the Resolution Center.\n\n图八：登录后账户摘要页\n\n实验结果汇总表（须填写）：\n\n题号\n\n调查内容\n\n你的结论\n\n1\n\n钓鱼站点域名（Host）\n\nHost: www.paypalaccountsloginn.myddns.com\\r\\n\n\n2\n\n登录页 HTML 标题\n\nLog in to your PayPal account\n\n3\n\nPNG的图片的数量\n\n2\n\n4\n\n登录账号／密码\n\nronald.mcdonald@mcdonalds.com/imahappyclown\n\n5\n\n账户受限相关文案\n\nYour account wiII be Iimited for more than 15 days.\n\nIt wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "process_section_text": "实验过程\n\n[图1 截图] Wireshark displays an HTTP TCP stream in a Follow TCP Stream window, including the request, response headers, and HTML source.\n  Filter: http\n  Stream filter: GET /webapps/b68f0/webapp HTTP/1.1\n  Selected source: 10.6.29.101\n  Selected destination: 116.203.71.114\n  Protocol: HTTP\n  Response: HTTP/1.1 200 OK\n  Content-Type: text/html; charset=UTF-8\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountslogin.mydns.com\n  > GET /webapps/b68f0/webapp HTTP/1.1\n  > Accept: text/html,application/xhtml+xml, */*\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountslogin.mydns.com\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Server: Apache\n  > Content-Type: text/html; charset=UTF-8\n  > <title>Log in to your PayPal account</title>\n\n图一：钓鱼站点的域名\n\n[图2 截图] A PayPal login page shows email and password fields, a Log In button, a login-help link, and a Sign Up button.\n  Brand: PayPal\n  Email field: Email\n  Password field: Password\n  Primary button: Log In\n  Help link: Having trouble logging in?\n  Secondary button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n图二：钓鱼网站\n\n[图3 截图] Wireshark Follow TCP Stream window displays an HTTP response and PayPal HTML page source, with the page title highlighted.\n  Stream selection: Entire conversation (17453 bytes)\n  Display format: Raw\n  HTTP status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:28 GMT\n  Server: Apache\n  Content-Type: text/html; charset=UTF-8\n  HTML title: Log in to your PayPal account\n  application-name: PayPal\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Server: Apache\n  > Keep-Alive: timeout=5, max=100\n  > Connection: Keep-Alive\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <title>Log in to your PayPal account</title>\n  > Entire conversation (17453 bytes)\n  > ASCII\n  > EBCDIC\n  > Hex Dump\n\n图三：网站的标题\n\n[图4 截图] Wireshark packet list and HTTP detail pane show a reassembled HTTP response from a PayPal-related request.\n  Display filter: tcp.stream eq 24\n  Selected packet: 964\n  Selected source: 116.203.71.114\n  Selected destination: 10.6.29.101\n  Protocol: HTTP\n  Length: 18\n  Info: HTTP/1.1 200 OK (PNG)\n  HTTP status: HTTP/1.1 200 OK\n  Content-Type: image/png\n  > 679 35.802065 10.6.29.101 116.203.71.114 TCP 66 49266 > [SYN] Seq=0 Win=8192 Len=0 MSS=1460 WS=256 SACK_PERM=1\n  > 713 35.955937 10.6.29.101 116.203.71.114 TCP 58 49266 > [ACK] Seq=1 Ack=49267 Len=0 Win=8192 Len=0\n  > 713 35.955937 10.6.29.101 116.203.71.114 HTTP 1227 GET /myaccount/cgi-bin/webscr?cmd=_account HTTP/1.1\n  > 964 36.264585 116.203.71.114 10.6.29.101 HTTP 18 HTTP/1.1 200 OK (PNG)\n  > 965 36.264582 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13831 Win=6240 Len=0\n  > 1342 41.281537 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13832 Win=6240 Len=0\n  > 1345 41.281748 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13832 Win=6240 Len=0\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:04 GMT\n  > Server: Apache\n  > Last-Modified: Tue, 30 Dec 2014 21:46:48 GMT\n  > Accept-Ranges: bytes\n\n图四：找到带PNG格式的数据流\n\n[图5 截图] A cropped PayPal logo is visible, showing the brand mark and PayPal wordmark.\n  Brand: PayPal\n  > PayPal\n\n图五：提取的图片1\n\n[图6 截图] A cropped web interface shows language flag icons, dropdown arrows, search and account icons, and a BETA corner tab.\n  Visible flag 1: United States\n  Visible flag 2: Canada\n  Visible flag 3: Mexico\n  Visible flag 4: United Kingdom\n  Visible flag 5: Australia\n  Corner tab: BETA\n  > United States flag\n  > Canada flag\n  > Mexico flag\n  > United Kingdom flag\n  > Australia flag\n  > BETA\n\n图六：提取的图片2\n\n[图7 截图] Wireshark Follow TCP Stream 窗口显示客户端到服务器的 HTTP POST 请求及响应头，支持检查网页请求内容。\n  Display filter: tcp.stream eq 20\n  Stream Content: entire conversation (11809 bytes)\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountslogin.myddns.com\n  Content-Length: 1205\n  Connection: keep-alive\n  Cache-Control: no-cache\n  Pragma: no-cache\n  Referer: http://www.paypalaccountslogin.myddns.com/[unclear]\n  Date: Sat, 29 Jun 2019 00:02:59 GMT\n  Server: Apache\n  Keep-Alive: timeout=5, max=100\n  Transfer-Encoding: chunked\n  > Follow TCP Stream\n  > Stream Content\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountslogin.myddns.com\n  > Content-Length: 1205\n  > Connection: keep-alive\n  > Cache-Control: no-cache\n  > Pragma: no-cache\n  > Referer: http://www.paypalaccountslogin.myddns.com/[unclear]\n  > Date: Sat, 29 Jun 2019 00:02:59 GMT\n\n图七：账号和密码\n\n[图8 截图] Microsoft Edge 本地打开 PayPal 账户受限通知网页，显示限制原因、案例编号及恢复访问说明。\n  Browser tab: PayPal: Summary Limited\n  File: C:/Users/Accelerator/Desktop/新建文件夹/3.html\n  Page title: Account Limited\n  Case ID: PP-003-523-176-805\n  Reason date: Jun, 2019\n  文件名: 3.html\n  > PayPal: Summary Limited\n  > 文件 C:/Users/Accelerator/Desktop/新建文件夹/3.html\n  > Account Limited\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  > Why is my account access limited?\n  > Your account access has been limited for the following reason(s):\n  > Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  > Please take a look at your account information and recent transactions.\n  > (Your case ID for this reason is PP-003-523-176-805.)\n  > How can I get my account access restored?\n  > To help us with this and to find out what you can and can't do with your account until the issue is resolved, go to the Resolution Center.\n\n图八：登录后账户摘要页",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark displays an HTTP TCP stream in a Follow TCP Stream window, including the request, response headers, and HTML source.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Stream filter",
+          "value": "GET /webapps/b68f0/webapp HTTP/1.1"
+        },
+        {
+          "name": "Selected source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Selected destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Response",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountslogin.mydns.com"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "GET /webapps/b68f0/webapp HTTP/1.1",
+        "Accept: text/html,application/xhtml+xml, */*",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountslogin.mydns.com",
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:02:28 GMT",
+        "Server: Apache",
+        "Content-Type: text/html; charset=UTF-8",
+        "<title>Log in to your PayPal account</title>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "other",
+      "visible_summary": "A PayPal login page shows email and password fields, a Log In button, a login-help link, and a Sign Up button.",
+      "fields": [
+        {
+          "name": "Brand",
+          "value": "PayPal"
+        },
+        {
+          "name": "Email field",
+          "value": "Email"
+        },
+        {
+          "name": "Password field",
+          "value": "Password"
+        },
+        {
+          "name": "Primary button",
+          "value": "Log In"
+        },
+        {
+          "name": "Help link",
+          "value": "Having trouble logging in?"
+        },
+        {
+          "name": "Secondary button",
+          "value": "Sign Up"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal",
+        "Email",
+        "Password",
+        "Log In",
+        "Having trouble logging in?",
+        "Sign Up"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark Follow TCP Stream window displays an HTTP response and PayPal HTML page source, with the page title highlighted.",
+      "fields": [
+        {
+          "name": "Stream selection",
+          "value": "Entire conversation (17453 bytes)"
+        },
+        {
+          "name": "Display format",
+          "value": "Raw"
+        },
+        {
+          "name": "HTTP status",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 29 Jun 2019 00:02:28 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "HTML title",
+          "value": "Log in to your PayPal account"
+        },
+        {
+          "name": "application-name",
+          "value": "PayPal"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:02:28 GMT",
+        "Server: Apache",
+        "Keep-Alive: timeout=5, max=100",
+        "Connection: Keep-Alive",
+        "Transfer-Encoding: chunked",
+        "Content-Type: text/html; charset=UTF-8",
+        "<title>Log in to your PayPal account</title>",
+        "Entire conversation (17453 bytes)",
+        "ASCII",
+        "EBCDIC",
+        "Hex Dump"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list and HTTP detail pane show a reassembled HTTP response from a PayPal-related request.",
+      "fields": [
+        {
+          "name": "Display filter",
+          "value": "tcp.stream eq 24"
+        },
+        {
+          "name": "Selected packet",
+          "value": "964"
+        },
+        {
+          "name": "Selected source",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Selected destination",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "18"
+        },
+        {
+          "name": "Info",
+          "value": "HTTP/1.1 200 OK (PNG)"
+        },
+        {
+          "name": "HTTP status",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Content-Type",
+          "value": "image/png"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "679 35.802065 10.6.29.101 116.203.71.114 TCP 66 49266 > [SYN] Seq=0 Win=8192 Len=0 MSS=1460 WS=256 SACK_PERM=1",
+        "713 35.955937 10.6.29.101 116.203.71.114 TCP 58 49266 > [ACK] Seq=1 Ack=49267 Len=0 Win=8192 Len=0",
+        "713 35.955937 10.6.29.101 116.203.71.114 HTTP 1227 GET /myaccount/cgi-bin/webscr?cmd=_account HTTP/1.1",
+        "964 36.264585 116.203.71.114 10.6.29.101 HTTP 18 HTTP/1.1 200 OK (PNG)",
+        "965 36.264582 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13831 Win=6240 Len=0",
+        "1342 41.281537 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13832 Win=6240 Len=0",
+        "1345 41.281748 10.6.29.101 116.203.71.114 TCP 54 49266 > http [ACK] Seq=2394 Ack=13832 Win=6240 Len=0",
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:03:04 GMT",
+        "Server: Apache",
+        "Last-Modified: Tue, 30 Dec 2014 21:46:48 GMT",
+        "Accept-Ranges: bytes"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "other",
+      "visible_summary": "A cropped PayPal logo is visible, showing the brand mark and PayPal wordmark.",
+      "fields": [
+        {
+          "name": "Brand",
+          "value": "PayPal"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "other",
+      "visible_summary": "A cropped web interface shows language flag icons, dropdown arrows, search and account icons, and a BETA corner tab.",
+      "fields": [
+        {
+          "name": "Visible flag 1",
+          "value": "United States"
+        },
+        {
+          "name": "Visible flag 2",
+          "value": "Canada"
+        },
+        {
+          "name": "Visible flag 3",
+          "value": "Mexico"
+        },
+        {
+          "name": "Visible flag 4",
+          "value": "United Kingdom"
+        },
+        {
+          "name": "Visible flag 5",
+          "value": "Australia"
+        },
+        {
+          "name": "Corner tab",
+          "value": "BETA"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "United States flag",
+        "Canada flag",
+        "Mexico flag",
+        "United Kingdom flag",
+        "Australia flag",
+        "BETA"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口显示客户端到服务器的 HTTP POST 请求及响应头，支持检查网页请求内容。",
+      "fields": [
+        {
+          "name": "Display filter",
+          "value": "tcp.stream eq 20"
+        },
+        {
+          "name": "Stream Content",
+          "value": "entire conversation (11809 bytes)"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountslogin.myddns.com"
+        },
+        {
+          "name": "Content-Length",
+          "value": "1205"
+        },
+        {
+          "name": "Connection",
+          "value": "keep-alive"
+        },
+        {
+          "name": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "name": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "name": "Referer",
+          "value": "http://www.paypalaccountslogin.myddns.com/[unclear]"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 29 Jun 2019 00:02:59 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Keep-Alive",
+          "value": "timeout=5, max=100"
+        },
+        {
+          "name": "Transfer-Encoding",
+          "value": "chunked"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Follow TCP Stream",
+        "Stream Content",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Content-Type: application/x-www-form-urlencoded",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountslogin.myddns.com",
+        "Content-Length: 1205",
+        "Connection: keep-alive",
+        "Cache-Control: no-cache",
+        "Pragma: no-cache",
+        "Referer: http://www.paypalaccountslogin.myddns.com/[unclear]",
+        "Date: Sat, 29 Jun 2019 00:02:59 GMT"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "document_view",
+      "visible_summary": "Microsoft Edge 本地打开 PayPal 账户受限通知网页，显示限制原因、案例编号及恢复访问说明。",
+      "fields": [
+        {
+          "name": "Browser tab",
+          "value": "PayPal: Summary Limited"
+        },
+        {
+          "name": "File",
+          "value": "C:/Users/Accelerator/Desktop/新建文件夹/3.html"
+        },
+        {
+          "name": "Page title",
+          "value": "Account Limited"
+        },
+        {
+          "name": "Case ID",
+          "value": "PP-003-523-176-805"
+        },
+        {
+          "name": "Reason date",
+          "value": "Jun, 2019"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "3.html"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal: Summary Limited",
+        "文件 C:/Users/Accelerator/Desktop/新建文件夹/3.html",
+        "Account Limited",
+        "PayPal is constantly working to ensure security by regularly screening the accounts in our system.",
+        "Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.",
+        "Why is my account access limited?",
+        "Your account access has been limited for the following reason(s):",
+        "Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.",
+        "Please take a look at your account information and recent transactions.",
+        "(Your case ID for this reason is PP-003-523-176-805.)",
+        "How can I get my account access restored?",
+        "To help us with this and to find out what you can and can't do with your account until the issue is resolved, go to the Resolution Center."
+      ]
+    }
+  ]
+}

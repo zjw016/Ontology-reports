@@ -1,0 +1,492 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S007",
+  "student_name": "S007",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析实验报告\n姓名          S007\n学号       S007\n2025年7月7日\n基于Wireshark的网络数据流逆向分析\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，提取相关证据。\n二、实验环境/实验要求\n1.实验环境：Win10主机，Wireshark\n2.实验要求：\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n3.实验材料：\n网络数据流文件：潜逃之谜.pcap 文件\n三、实验任务\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n四、实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n筛选SMTP相关数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n右键点击一个SMTP→数据包选择\"Follow\" → \"TCP Stream\"→查看完整的SMTP会话内容\n发送方邮箱MAIL FROM: <sneakyg33k@aol.com>\n接收方邮箱RCPT TO: <sec558@gmail.com>\n邮件内容：\n认证信息AUTH LOGIN：334 VXNlcm5hbWU6\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n同样的方式分析其他SMTP包：\n（5）完成邮件信息重建，并回答上述问题。\n（1）Ann 的电邮地址是什么？\n<sneakyg33k@aol.com>\n（2）Ann 邮箱口令是什么？\n<000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n（3）Ann 秘密爱人的电邮地址是什么？\nmistersecretx@aol.com\n（4）Ann 告诉她爱人携带哪两个东西？\n假护照（fake passport）\n泳衣（bathing suit）\n（5）Ann 发送给她爱人的附件名称是什么？\nsecretrendezvous.docx\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n9e423e11db88f01bbff81172839e1923\n（7）他们约会地点在哪个国家、哪个城市？\nPlaya del Carmen\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\naadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 1.8.4 主界面，弹出「Open Capture File」文件选择对话框，定位在「数字取证技术」文件夹下，选中并预览「逃逸事件.pcap」文件。\n  标题栏: The Wireshark Network Analyzer [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  对话框标题: Wireshark: Open Capture File\n  查找范围: 数字取证技术\n  文件名: 逃逸事件.pcap\n  文件类型: All Files (*.*)\n  Filename: 逃逸事件.pcap\n  Format: Wireshark/tcpdump/... - libpcap\n  Size: 335144 bytes\n  Packets: 572\n  First Packet: 2009-10-10 21:34:08\n  Elapsed: 00:04:14\n  MAC name resolution: 勾选\n  Network name resolution: 未勾选\n  Transport name resolution: 勾选\n  文件名: 1、专题二 磁盘取证.pdf, WinHex19.rar, 专题一概述.pdf, 专题三 网络取证.pdf, 实验1 磁盘分区逆向重建实验.pdf, 实验2 文件系统数据逆向重建.pdf, 实验4 基于Wireshark的网络数据流逆向分析实验....pdf, 逃逸事件.pcap\n  > 数字取证技术\n  > 实验3\n  > 实验报告\n  > 1、专题二 磁盘取证.pdf  2025/6/10 22:49\n  > WinHex19.rar  2025/6/10 22:57\n  > 实验1 磁盘分区逆向重建实验.pdf  2025/6/25 14:34\n  > 实验2 文件系统数据逆向重建.pdf  2025/6/30 14:31\n  > 实验4 基于Wireshark的网络数据流逆向分析实验....  2025/7/7 14:33\n  > 逃逸事件.pcap  2025/7/7 14:33\n  > 专题三 网络取证.pdf  2025/6/23 9:07\n  > 专题一概述.pdf  2025/6/10 22:49\n  > Filename: 逃逸事件.pcap   Size: 335144 bytes   Packets: 572   First Packet: 2009-10-10 21:34:08\n\n[图2 截图] Wireshark 已加载「逃逸事件.pcap」后显示的初始抓包列表，Filter 栏为空，可见 ARP、NTP、BROWSF、NBNS、Syslog 等多种协议，状态栏显示 572 packets。\n  标题栏: 逃逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  Filter: (空)\n  列表列: No. / Time / Source / Destination / Protocol / Length / Info\n  状态栏 File: G:\\资料\\数字取证技术\\逃逸事件.pca...\n  状态栏 Packets: 572 Displayed: 572 Marked: 0 Load time: 0:00.184\n  Profile: Default\n  文件名: 逃逸事件.pcap\n  > 1 0.000000  VMware_c0:00:02  Broadcast     ARP  60 who has 192.168.1.10? Tell 192.168.1.30\n  > 2 3.494968  Vmware_c0:00:02  Dell_4d:4f:ae  ARP  42 who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261  Dell_4d:4f:ae  Vmware_c0:00:02  ARP  42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170  Vmware_9b:ee:14  Vmware_c0:89:a6  ARP  42 who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409  Vmware_c0:89:a6  Vmware_9b:ee:14  ARP  42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335  192.168.1.10  192.168.1.255  NTP  90 NTP Version 4, broadcast\n  > 7 32.996058  192.168.1.10  192.168.1.30  Syslog  236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768,856594] FIREWALL:BLOCKED IN=eth3 OUT= MAC=SRC=192.168.1.10 DST=192.168.1.255 LEN=76 TOS=0x...\n  > 8 37.995178  Vmware_9b:ee:14  Vmware_c0:89:a6  ARP  42 who has 192.168.1.30? Tell 192.168.1.10\n  > 10 49.058250  192.168.1.159  192.168.1.255  BROWSF  216 Get Backup List Request\n  > 11 49.059280  192.168.1.10  192.168.1.30  Syslog  280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784,911050] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=1...\n  > 12 49.064404  192.168.1.159  192.168.1.255  NBNS  92 Name query NB WORKGROUP<1b>\n  > 14 49.810823  192.168.1.159  192.168.1.255  NBNS  92 Name query NB WORKGROUP<1b>\n\n筛选SMTP相关数据包；\n\n[图3 截图] Wireshark 应用过滤器「smtp」后的包列表，显示 SMTP 会话全过程：含 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA、QUIT 等命令，状态栏显示 247 displayed。\n  标题栏: 逃逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  Filter: smtp\n  列表列: No. / Time / Source / Destination / Protocol / Length / Info\n  状态栏 File: \"G:\\资料\\数字取证技术\\逃逸事件.pca...\n  状态栏 Packets: 572 Displayed: 247 Marked: 0 Load time: 0:00.009\n  邮箱: ann dercover <sneakyg33k@aol.com>, mistersecretx@aol.com, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: 334 UGFzc3dvcmQ6, 334 VXNlcm5hbWU6, AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM: <sneakyg33k@aol.com>, NTU4c)AwbHo=, QUIT, RCPT TO: <mistersecretx@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 56 82.988997 64.12.102.142  192.168.1.159  SMTP  134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159  64.12.102.142  SMTP  70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142  192.168.1.159  SMTP  305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN XAOL-UAS-MB | 250-AUTH LOGIN PLAIN XAOL-UAS-MB | 250\n  > 60 83.109678 192.168.1.159  64.12.102.142  SMTP  66 C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142  192.168.1.159  SMTP  72 S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159  64.12.102.142  SMTP  80 C: c251Ywt5zZmZa0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142  192.168.1.159  SMTP  72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159  64.12.102.142  SMTP  68 C: NTU4c)AwbHo=\n  > 68 83.462637 64.12.102.142  192.168.1.159  SMTP  85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159  64.12.102.142  SMTP  87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 192.168.1.159  64.12.102.142  SMTP  83 C: RCPT TO: <sec558@gmail.com>\n  > 77 83.808024 64.12.102.142  192.168.1.159  SMTP  110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n右键点击一个SMTP→数据包选择\"Follow\" → \"TCP Stream\"→查看完整的SMTP会话内容\n\n[图4 截图] Wireshark 主窗口在左侧，使用过滤器 tcp.stream eq 0；右侧「Follow TCP Stream」窗口显示 TCP 流 0 的完整 ASCII 原文，呈现 SMTP 会话与邮件正文（multipart/alternative HTML 邮件）。\n  Filter: tcp.stream eq 0\n  Follow TCP Stream: Entire conversation (2002 bytes)\n  编码选择: ASCII / EBCDIC / Hex Dump / C Arrays / Raw\n  状态栏: Packets: 572 Displayed: 71 Marked: 0 Load time: 0:00.058\n  邮箱: ann dercover <sneakyg33k@aol.com>, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM: <sneakyg33k@aol.com>, QUIT, RCPT TO: <sec558@gmail.com>\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 334 VXNlcm5hbWU6\n  > c251Ywt5zZmZa0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4c)AwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > RCPT TO: <sec558@gmail.com>\n\n发送方邮箱MAIL FROM: <sneakyg33k@aol.com>\n\n接收方邮箱RCPT TO: <sec558@gmail.com>\n\n邮件内容：\n\n[图5 截图] Follow TCP Stream 中邮件 DATA 段的纯文本视图，显示 multipart/alternative 邮件的明文正本与 HTML 副本，内容为取消午餐邀请。\n  Message-ID: <000901ca49ae89d698c059f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/alternative; boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  X-Priority: 3\n  X-MSMail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  text/plain charset: iso-8859-1\n  text/html charset: iso-8859-1\n  邮箱: ann dercover <sneakyg33k@aol.com>, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: DATA\n  > DATA\\\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <000901ca49ae89d698c059f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  > To: <sec558@gmail.com>\n  > Subject: lunch next week\n  > Date: Sat, 10 Oct 2009 07:35:30 -0600\n  > MIME-Version: 1.0\n  > Content-Type: multipart/alternative;\n  > boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  > X-Priority: 3\n  > X-MSMail-Priority: Normal\n\n认证信息AUTH LOGIN：334 VXNlcm5hbWU6\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n同样的方式分析其他SMTP包：\n\n[图6 截图] Wireshark Follow TCP Stream 窗口，显示一封主题为「rendezvous」、从 sneakyg33k@aol.com 发往 mistersecretx@aol.com 的 SMTP 会话，附件名为 secretrendezvous.docx，Body 部分 Base64 编码。\n  标题栏: Follow TCP Stream\n  Server greeting: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  Message-ID: <001101ca4aaefe91e4b69f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  Filter Out This Stream: Close\n  Entire conversation: (286285 bytes)\n  邮箱: ann dercover <sneakyg33k@aol.com>, mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <mistersecretx@aol.com>\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV-TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n（5）完成邮件信息重建，并回答上述问题。\n\n<sneakyg33k@aol.com>\n\n<000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n\nmistersecretx@aol.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n假护照（fake passport）\n\n泳衣（bathing suit）\n\nsecretrendezvous.docx\n\n9e423e11db88f01bbff81172839e1923\n\n（7）他们约会地点在哪个国家、哪个城市？\n\nPlaya del Carmen\n\naadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 1.8.4 主界面，弹出「Open Capture File」文件选择对话框，定位在「数字取证技术」文件夹下，选中并预览「逃逸事件.pcap」文件。\n  标题栏: The Wireshark Network Analyzer [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  对话框标题: Wireshark: Open Capture File\n  查找范围: 数字取证技术\n  文件名: 逃逸事件.pcap\n  文件类型: All Files (*.*)\n  Filename: 逃逸事件.pcap\n  Format: Wireshark/tcpdump/... - libpcap\n  Size: 335144 bytes\n  Packets: 572\n  First Packet: 2009-10-10 21:34:08\n  Elapsed: 00:04:14\n  MAC name resolution: 勾选\n  Network name resolution: 未勾选\n  Transport name resolution: 勾选\n  文件名: 1、专题二 磁盘取证.pdf, WinHex19.rar, 专题一概述.pdf, 专题三 网络取证.pdf, 实验1 磁盘分区逆向重建实验.pdf, 实验2 文件系统数据逆向重建.pdf, 实验4 基于Wireshark的网络数据流逆向分析实验....pdf, 逃逸事件.pcap\n  > 数字取证技术\n  > 实验3\n  > 实验报告\n  > 1、专题二 磁盘取证.pdf  2025/6/10 22:49\n  > WinHex19.rar  2025/6/10 22:57\n  > 实验1 磁盘分区逆向重建实验.pdf  2025/6/25 14:34\n  > 实验2 文件系统数据逆向重建.pdf  2025/6/30 14:31\n  > 实验4 基于Wireshark的网络数据流逆向分析实验....  2025/7/7 14:33\n  > 逃逸事件.pcap  2025/7/7 14:33\n  > 专题三 网络取证.pdf  2025/6/23 9:07\n  > 专题一概述.pdf  2025/6/10 22:49\n  > Filename: 逃逸事件.pcap   Size: 335144 bytes   Packets: 572   First Packet: 2009-10-10 21:34:08\n\n[图2 截图] Wireshark 已加载「逃逸事件.pcap」后显示的初始抓包列表，Filter 栏为空，可见 ARP、NTP、BROWSF、NBNS、Syslog 等多种协议，状态栏显示 572 packets。\n  标题栏: 逃逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  Filter: (空)\n  列表列: No. / Time / Source / Destination / Protocol / Length / Info\n  状态栏 File: G:\\资料\\数字取证技术\\逃逸事件.pca...\n  状态栏 Packets: 572 Displayed: 572 Marked: 0 Load time: 0:00.184\n  Profile: Default\n  文件名: 逃逸事件.pcap\n  > 1 0.000000  VMware_c0:00:02  Broadcast     ARP  60 who has 192.168.1.10? Tell 192.168.1.30\n  > 2 3.494968  Vmware_c0:00:02  Dell_4d:4f:ae  ARP  42 who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261  Dell_4d:4f:ae  Vmware_c0:00:02  ARP  42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170  Vmware_9b:ee:14  Vmware_c0:89:a6  ARP  42 who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409  Vmware_c0:89:a6  Vmware_9b:ee:14  ARP  42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335  192.168.1.10  192.168.1.255  NTP  90 NTP Version 4, broadcast\n  > 7 32.996058  192.168.1.10  192.168.1.30  Syslog  236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768,856594] FIREWALL:BLOCKED IN=eth3 OUT= MAC=SRC=192.168.1.10 DST=192.168.1.255 LEN=76 TOS=0x...\n  > 8 37.995178  Vmware_9b:ee:14  Vmware_c0:89:a6  ARP  42 who has 192.168.1.30? Tell 192.168.1.10\n  > 10 49.058250  192.168.1.159  192.168.1.255  BROWSF  216 Get Backup List Request\n  > 11 49.059280  192.168.1.10  192.168.1.30  Syslog  280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784,911050] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=1...\n  > 12 49.064404  192.168.1.159  192.168.1.255  NBNS  92 Name query NB WORKGROUP<1b>\n  > 14 49.810823  192.168.1.159  192.168.1.255  NBNS  92 Name query NB WORKGROUP<1b>\n\n筛选SMTP相关数据包；\n\n[图3 截图] Wireshark 应用过滤器「smtp」后的包列表，显示 SMTP 会话全过程：含 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA、QUIT 等命令，状态栏显示 247 displayed。\n  标题栏: 逃逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  Filter: smtp\n  列表列: No. / Time / Source / Destination / Protocol / Length / Info\n  状态栏 File: \"G:\\资料\\数字取证技术\\逃逸事件.pca...\n  状态栏 Packets: 572 Displayed: 247 Marked: 0 Load time: 0:00.009\n  邮箱: ann dercover <sneakyg33k@aol.com>, mistersecretx@aol.com, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: 334 UGFzc3dvcmQ6, 334 VXNlcm5hbWU6, AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM: <sneakyg33k@aol.com>, NTU4c)AwbHo=, QUIT, RCPT TO: <mistersecretx@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 56 82.988997 64.12.102.142  192.168.1.159  SMTP  134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159  64.12.102.142  SMTP  70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142  192.168.1.159  SMTP  305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN XAOL-UAS-MB | 250-AUTH LOGIN PLAIN XAOL-UAS-MB | 250\n  > 60 83.109678 192.168.1.159  64.12.102.142  SMTP  66 C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142  192.168.1.159  SMTP  72 S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159  64.12.102.142  SMTP  80 C: c251Ywt5zZmZa0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142  192.168.1.159  SMTP  72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159  64.12.102.142  SMTP  68 C: NTU4c)AwbHo=\n  > 68 83.462637 64.12.102.142  192.168.1.159  SMTP  85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159  64.12.102.142  SMTP  87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 192.168.1.159  64.12.102.142  SMTP  83 C: RCPT TO: <sec558@gmail.com>\n  > 77 83.808024 64.12.102.142  192.168.1.159  SMTP  110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n右键点击一个SMTP→数据包选择\"Follow\" → \"TCP Stream\"→查看完整的SMTP会话内容\n\n[图4 截图] Wireshark 主窗口在左侧，使用过滤器 tcp.stream eq 0；右侧「Follow TCP Stream」窗口显示 TCP 流 0 的完整 ASCII 原文，呈现 SMTP 会话与邮件正文（multipart/alternative HTML 邮件）。\n  Filter: tcp.stream eq 0\n  Follow TCP Stream: Entire conversation (2002 bytes)\n  编码选择: ASCII / EBCDIC / Hex Dump / C Arrays / Raw\n  状态栏: Packets: 572 Displayed: 71 Marked: 0 Load time: 0:00.058\n  邮箱: ann dercover <sneakyg33k@aol.com>, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM: <sneakyg33k@aol.com>, QUIT, RCPT TO: <sec558@gmail.com>\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 334 VXNlcm5hbWU6\n  > c251Ywt5zZmZa0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4c)AwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > RCPT TO: <sec558@gmail.com>\n\n发送方邮箱MAIL FROM: <sneakyg33k@aol.com>\n\n接收方邮箱RCPT TO: <sec558@gmail.com>\n\n邮件内容：\n\n[图5 截图] Follow TCP Stream 中邮件 DATA 段的纯文本视图，显示 multipart/alternative 邮件的明文正本与 HTML 副本，内容为取消午餐邀请。\n  Message-ID: <000901ca49ae89d698c059f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/alternative; boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  X-Priority: 3\n  X-MSMail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  text/plain charset: iso-8859-1\n  text/html charset: iso-8859-1\n  邮箱: ann dercover <sneakyg33k@aol.com>, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: DATA\n  > DATA\\\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <000901ca49ae89d698c059f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  > To: <sec558@gmail.com>\n  > Subject: lunch next week\n  > Date: Sat, 10 Oct 2009 07:35:30 -0600\n  > MIME-Version: 1.0\n  > Content-Type: multipart/alternative;\n  > boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  > X-Priority: 3\n  > X-MSMail-Priority: Normal\n\n认证信息AUTH LOGIN：334 VXNlcm5hbWU6\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n同样的方式分析其他SMTP包：\n\n[图6 截图] Wireshark Follow TCP Stream 窗口，显示一封主题为「rendezvous」、从 sneakyg33k@aol.com 发往 mistersecretx@aol.com 的 SMTP 会话，附件名为 secretrendezvous.docx，Body 部分 Base64 编码。\n  标题栏: Follow TCP Stream\n  Server greeting: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  Message-ID: <001101ca4aaefe91e4b69f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  Filter Out This Stream: Close\n  Entire conversation: (286285 bytes)\n  邮箱: ann dercover <sneakyg33k@aol.com>, mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <mistersecretx@aol.com>\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV-TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n（5）完成邮件信息重建，并回答上述问题。\n\n<sneakyg33k@aol.com>\n\n<000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n\nmistersecretx@aol.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n假护照（fake passport）\n\n泳衣（bathing suit）\n\nsecretrendezvous.docx\n\n9e423e11db88f01bbff81172839e1923\n\n（7）他们约会地点在哪个国家、哪个城市？\n\nPlaya del Carmen\n\naadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+      "answer_candidates": [
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右",
+      "answer_candidates": [
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；",
+      "answer_candidates": [
+        "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": [
+        "完成邮件信息重建，并回答上述问题。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "Playa del Carmen",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {
+    "4": "（4）Ann 告诉她爱人携带哪两个东西？\n\n假护照（fake passport）\n\n泳衣（bathing suit）\n\nsecretrendezvous.docx\n\n9e423e11db88f01bbff81172839e1923",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\nPlaya del Carmen\n\naadeace50997b1ba24b09ac2ef1940b7"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "other",
+      "visible_summary": "Wireshark 1.8.4 主界面，弹出「Open Capture File」文件选择对话框，定位在「数字取证技术」文件夹下，选中并预览「逃逸事件.pcap」文件。",
+      "fields": [
+        {
+          "name": "标题栏",
+          "value": "The Wireshark Network Analyzer [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]"
+        },
+        {
+          "name": "对话框标题",
+          "value": "Wireshark: Open Capture File"
+        },
+        {
+          "name": "查找范围",
+          "value": "数字取证技术"
+        },
+        {
+          "name": "文件名",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "文件类型",
+          "value": "All Files (*.*)"
+        },
+        {
+          "name": "Filename",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "Format",
+          "value": "Wireshark/tcpdump/... - libpcap"
+        },
+        {
+          "name": "Size",
+          "value": "335144 bytes"
+        },
+        {
+          "name": "Packets",
+          "value": "572"
+        },
+        {
+          "name": "First Packet",
+          "value": "2009-10-10 21:34:08"
+        },
+        {
+          "name": "Elapsed",
+          "value": "00:04:14"
+        },
+        {
+          "name": "MAC name resolution",
+          "value": "勾选"
+        },
+        {
+          "name": "Network name resolution",
+          "value": "未勾选"
+        },
+        {
+          "name": "Transport name resolution",
+          "value": "勾选"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "1、专题二 磁盘取证.pdf",
+        "WinHex19.rar",
+        "专题一概述.pdf",
+        "专题三 网络取证.pdf",
+        "实验1 磁盘分区逆向重建实验.pdf",
+        "实验2 文件系统数据逆向重建.pdf",
+        "实验4 基于Wireshark的网络数据流逆向分析实验....pdf",
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "数字取证技术",
+        "实验3",
+        "实验报告",
+        "1、专题二 磁盘取证.pdf  2025/6/10 22:49",
+        "WinHex19.rar  2025/6/10 22:57",
+        "实验1 磁盘分区逆向重建实验.pdf  2025/6/25 14:34",
+        "实验2 文件系统数据逆向重建.pdf  2025/6/30 14:31",
+        "实验4 基于Wireshark的网络数据流逆向分析实验....  2025/7/7 14:33",
+        "逃逸事件.pcap  2025/7/7 14:33",
+        "专题三 网络取证.pdf  2025/6/23 9:07",
+        "专题一概述.pdf  2025/6/10 22:49",
+        "Filename: 逃逸事件.pcap   Size: 335144 bytes   Packets: 572   First Packet: 2009-10-10 21:34:08"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 已加载「逃逸事件.pcap」后显示的初始抓包列表，Filter 栏为空，可见 ARP、NTP、BROWSF、NBNS、Syslog 等多种协议，状态栏显示 572 packets。",
+      "fields": [
+        {
+          "name": "标题栏",
+          "value": "逃逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]"
+        },
+        {
+          "name": "Filter",
+          "value": "(空)"
+        },
+        {
+          "name": "列表列",
+          "value": "No. / Time / Source / Destination / Protocol / Length / Info"
+        },
+        {
+          "name": "状态栏 File",
+          "value": "G:\\资料\\数字取证技术\\逃逸事件.pca..."
+        },
+        {
+          "name": "状态栏 Packets",
+          "value": "572 Displayed: 572 Marked: 0 Load time: 0:00.184"
+        },
+        {
+          "name": "Profile",
+          "value": "Default"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000  VMware_c0:00:02  Broadcast     ARP  60 who has 192.168.1.10? Tell 192.168.1.30",
+        "2 3.494968  Vmware_c0:00:02  Dell_4d:4f:ae  ARP  42 who has 192.168.1.159? Tell 192.168.1.2",
+        "3 3.495261  Dell_4d:4f:ae  Vmware_c0:00:02  ARP  42 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170  Vmware_9b:ee:14  Vmware_c0:89:a6  ARP  42 who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409  Vmware_c0:89:a6  Vmware_9b:ee:14  ARP  42 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335  192.168.1.10  192.168.1.255  NTP  90 NTP Version 4, broadcast",
+        "7 32.996058  192.168.1.10  192.168.1.30  Syslog  236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768,856594] FIREWALL:BLOCKED IN=eth3 OUT= MAC=SRC=192.168.1.10 DST=192.168.1.255 LEN=76 TOS=0x...",
+        "8 37.995178  Vmware_9b:ee:14  Vmware_c0:89:a6  ARP  42 who has 192.168.1.30? Tell 192.168.1.10",
+        "10 49.058250  192.168.1.159  192.168.1.255  BROWSF  216 Get Backup List Request",
+        "11 49.059280  192.168.1.10  192.168.1.30  Syslog  280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784,911050] FIREWALL:BLOCKED IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:08:00 SRC=1...",
+        "12 49.064404  192.168.1.159  192.168.1.255  NBNS  92 Name query NB WORKGROUP<1b>",
+        "14 49.810823  192.168.1.159  192.168.1.255  NBNS  92 Name query NB WORKGROUP<1b>"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 应用过滤器「smtp」后的包列表，显示 SMTP 会话全过程：含 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA、QUIT 等命令，状态栏显示 247 displayed。",
+      "fields": [
+        {
+          "name": "标题栏",
+          "value": "逃逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]"
+        },
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "列表列",
+          "value": "No. / Time / Source / Destination / Protocol / Length / Info"
+        },
+        {
+          "name": "状态栏 File",
+          "value": "\"G:\\资料\\数字取证技术\\逃逸事件.pca..."
+        },
+        {
+          "name": "状态栏 Packets",
+          "value": "572 Displayed: 247 Marked: 0 Load time: 0:00.009"
+        }
+      ],
+      "emails": [
+        "ann dercover <sneakyg33k@aol.com>",
+        "mistersecretx@aol.com",
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "334 UGFzc3dvcmQ6",
+        "334 VXNlcm5hbWU6",
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "NTU4c)AwbHo=",
+        "QUIT",
+        "RCPT TO: <mistersecretx@aol.com>",
+        "RCPT TO: <sec558@gmail.com>"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142  192.168.1.159  SMTP  134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159  64.12.102.142  SMTP  70 C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142  192.168.1.159  SMTP  305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN XAOL-UAS-MB | 250-AUTH LOGIN PLAIN XAOL-UAS-MB | 250",
+        "60 83.109678 192.168.1.159  64.12.102.142  SMTP  66 C: AUTH LOGIN",
+        "62 83.220242 64.12.102.142  192.168.1.159  SMTP  72 S: 334 VXNlcm5hbWU6",
+        "63 83.221008 192.168.1.159  64.12.102.142  SMTP  80 C: c251Ywt5zZmZa0Bhb2wuY29t",
+        "65 83.331342 64.12.102.142  192.168.1.159  SMTP  72 S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159  64.12.102.142  SMTP  68 C: NTU4c)AwbHo=",
+        "68 83.462637 64.12.102.142  192.168.1.159  SMTP  85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159  64.12.102.142  SMTP  87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 83.579698 192.168.1.159  64.12.102.142  SMTP  83 C: RCPT TO: <sec558@gmail.com>",
+        "77 83.808024 64.12.102.142  192.168.1.159  SMTP  110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主窗口在左侧，使用过滤器 tcp.stream eq 0；右侧「Follow TCP Stream」窗口显示 TCP 流 0 的完整 ASCII 原文，呈现 SMTP 会话与邮件正文（multipart/alternative HTML 邮件）。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "tcp.stream eq 0"
+        },
+        {
+          "name": "Follow TCP Stream",
+          "value": "Entire conversation (2002 bytes)"
+        },
+        {
+          "name": "编码选择",
+          "value": "ASCII / EBCDIC / Hex Dump / C Arrays / Raw"
+        },
+        {
+          "name": "状态栏",
+          "value": "Packets: 572 Displayed: 71 Marked: 0 Load time: 0:00.058"
+        }
+      ],
+      "emails": [
+        "ann dercover <sneakyg33k@aol.com>",
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "QUIT",
+        "RCPT TO: <sec558@gmail.com>"
+      ],
+      "raw_lines": [
+        "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "334 VXNlcm5hbWU6",
+        "c251Ywt5zZmZa0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4c)AwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "RCPT TO: <sec558@gmail.com>"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_follow",
+      "visible_summary": "Follow TCP Stream 中邮件 DATA 段的纯文本视图，显示 multipart/alternative 邮件的明文正本与 HTML 副本，内容为取消午餐邀请。",
+      "fields": [
+        {
+          "name": "Message-ID",
+          "value": "<000901ca49ae89d698c059f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<sec558@gmail.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "lunch next week"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:35:30 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\""
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        },
+        {
+          "name": "X-MSMail-Priority",
+          "value": "Normal"
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        },
+        {
+          "name": "X-MimeOLE",
+          "value": "Produced By Microsoft MimeOLE V6.00.2900.2180"
+        },
+        {
+          "name": "text/plain charset",
+          "value": "iso-8859-1"
+        },
+        {
+          "name": "text/html charset",
+          "value": "iso-8859-1"
+        }
+      ],
+      "emails": [
+        "ann dercover <sneakyg33k@aol.com>",
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "DATA"
+      ],
+      "raw_lines": [
+        "DATA\\",
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "Message-ID: <000901ca49ae89d698c059f01a8c0@annlaptop>",
+        "From: \"Ann Dercover\" <sneakyg33k@aol.com>",
+        "To: <sec558@gmail.com>",
+        "Subject: lunch next week",
+        "Date: Sat, 10 Oct 2009 07:35:30 -0600",
+        "MIME-Version: 1.0",
+        "Content-Type: multipart/alternative;",
+        "boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"",
+        "X-Priority: 3",
+        "X-MSMail-Priority: Normal"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口，显示一封主题为「rendezvous」、从 sneakyg33k@aol.com 发往 mistersecretx@aol.com 的 SMTP 会话，附件名为 secretrendezvous.docx，Body 部分 Base64 编码。",
+      "fields": [
+        {
+          "name": "标题栏",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "Server greeting",
+          "value": "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca4aaefe91e4b69f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\""
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        },
+        {
+          "name": "Filter Out This Stream",
+          "value": "Close"
+        },
+        {
+          "name": "Entire conversation",
+          "value": "(286285 bytes)"
+        }
+      ],
+      "emails": [
+        "ann dercover <sneakyg33k@aol.com>",
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "RCPT TO: <mistersecretx@aol.com>"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV-TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    }
+  ]
+}

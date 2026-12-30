@@ -1,0 +1,919 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S051",
+  "student_name": "S051",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于 Wireshark 的网络数据流逆向分析实验报告\n姓名    S051\n学号   S051\n2025年7月7日\n基于 Wireshark 的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark\n分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n1. 打开数据包文件\n启动 Wireshark → 打开 潜逃之谜.pcap 文件。\n2. 过滤 SMTP 协议包\n在过滤栏输入 smtp，筛选 SMTP 协议数据包。\n（1）查找 AUTH LOGIN 命令包（用于邮箱认证）。\n（2）追踪 MAIL FROM（发件人）和 RCPT TO（收件人）命令。\nMAIL FROM的：\nRCPT TO的：\n还找到了第二个RCPT TO：\n3. 提取邮箱地址和口令\nAnn 的邮箱地址：\n查找 MAIL FROM 命令后的地址。\nMAIL FROM: <sneakyg33k@aol.com>\nAnn 的邮箱口令：\n定位 AUTH LOGIN 后的 Base64 字符串（通常是两个连续数据包）。\nUsername_base64 = “c25lYWt5ZzMza0Bhb2wuY29t”\nPassword_base64 = “NTU4cjAwbHo=”\nUsername = sneakyg33k@aol.com\nPassword = 558r00lz\nAnn在第一份邮件是迷惑性通信（讨论午餐）\nAnn秘密爱人的电邮地址:\nRCPT TO: < mistersecretx@aol.com >  → mistersecretx@aol.com\n4. 重建邮件流\n操作步骤：\n右键点击 SMTP 协议的 DATA 命令包 → 选择 追踪流 → TCP 流。\n在弹出窗口中，将显示格式改为 ASCII（完整邮件内容）。\n点击 另存为 → 保存为 .eml 文件（如 email1.eml）。\n第一封邮件的内容：\n第二份邮件的内容：\n综上Ann的电邮地址\n1. MAIL FROM: <sneakyg33k@aol.com>\n→ sneakyg33k@aol.com\n2. Ann邮箱口令\nBase64密码字段：NTU4cjAwbHo=\n→ 558r00lz\n3. Ann秘密爱人的电邮地址\nRCPT TO: <mistersecretx@aol.com>\n→ mistersecretx@aol.com\n4. Ann要求携带的物品\n邮件正文明确说明：\n\"Bring your fake passport and a bathing suit\"\n→ 假护照和泳衣\n5. 附件名称\nfilename=\"secretrendezvous.docx\"\n→ secretrendezvous.docx\n6. Ann 发送给她爱人的附件的 md5 哈希值是：\n4b0045def1afbf208c7cbac5d723bfa7\n7. 他们约会地点在：\nPlaya del Carmen, Mexico\n普拉亚德尔卡门，墨西哥\n（8）嵌入在文档中的图片的 md5 哈希值是：\n6d3c6ed7cb0a49ede228fd045efb3792",
+  "fused_document_text": "四、实验过程\n\n1. 打开数据包文件\n\n启动 Wireshark → 打开 潜逃之谜.pcap 文件。\n\n[图1 截图] Wireshark 主界面，应用了显示过滤器 smtp，展示 ARP/DNS/TCP 握手及 SMTP 220 握手、EHLO、含 AUTH LOGIN 的 SMTP 命令等包列表；下方为 Frame 56 的协议详情与十六进制视图。\n  Display Filter: smtp\n  Frame: 56\n  Length: 134 bytes on wire (1072 bits), 134 bytes captured\n  Ethernet II Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  IPv4 Src: 64.12.102.142\n  IPv4 Dst: 192.168.1.159\n  TCP Src Port: 587\n  TCP Dst Port: 1036\n  Protocol: Simple Mail Transfer Protocol\n  文件名: 迹象事件.pcap\n  SMTP: 220 cia-mc06.mx.aol.com ESMTP mail.cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400, AUTH LOGIN, EHLO annlaptop\n  > 迹象事件.pcap\n  > 应用显示过滤器 ... <Ctrl-/\n  > 分组列表  显示器器  smtp  查找  取消\n  > Options: 宽窄 区分大小写 Backwards Multiple occurrences\n  > 51 82.407260 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 192.168.1.10 is at 00:0c:29:9b:ee:14\n  > 52 82.670216 10.1.1.20 192.168.1.159 DNS 299 Standard query response 0xeca9 A smtp.aol.com CNAME smtp.cs.aol.com A 64.12.102.142 A 64.12.194.119 A 205.188.159.148 A 205.188.\n  > 53 82.707578 192.168.1.159 64.12.102.142 TCP 62 1036 → 587 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM\n  > 54 82.817457 64.12.102.142 192.168.1.159 TCP 58 587 → 1036 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460\n  > 55 82.822388 192.168.1.159 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail.cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 58 82.998926 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=81 Ack=17 Win=64240 Len=0\n\n2. 过滤 SMTP 协议包\n\n在过滤栏输入 smtp，筛选 SMTP 协议数据包。\n\n（1）查找 AUTH LOGIN 命令包（用于邮箱认证）。\n\n[图2 截图] Wireshark 包列表局部（行 60–65），显示 SMTP AUTH LOGIN 流程：客户端发 AUTH LOGIN、服务端返回 Base64 挑战 VXNlcm5hbWU6、客户端提交 Username Base64 数据；选中行 60，详情为 Frame 60 协议栈与十六进制。\n  Selected Frame: 60\n  Length: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 17, Ack: 332, Len: 12\n  SMTP: 334 VXNlcm5hbWU6, AUTH LOGIN, User: c251YWt5ZzMza0Bhb2wuY29t\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 61 83.110259 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=332 Ack=29 Win=64240 Len=0\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5ZzMza0Bhb2wuY29t\n  > 64 83.221698 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > Frame 60: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 17, Ack: 332, Len: 12\n  > > Simple Mail Transfer Protocol\n\n（2）追踪 MAIL FROM（发件人）和 RCPT TO（收件人）命令。\n\nMAIL FROM的：\n\n[图3 截图] Wireshark 包列表局部（行 69–74），显示客户端发出 MAIL FROM:<sneakyg33k@aol.com>，服务端应答 250 OK，随后 RCPT TO:<sec558@gmail.com>；选中行 69，详情及十六进制可见 SMTP 命令原文。\n  Selected Frame: 69\n  Length: 87 bytes on wire (696 bits), 87 bytes captured (696 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 69, Ack: 399, Len: 33\n  邮箱: sneakyg33k@aol.com\n  SMTP: 250 OK, MAIL FROM: <sneakyg33k@aol.com>\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 70 83.466089 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=399 Ack=102 Win=64240 Len=0\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n  > 73 83.580124 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=407 Ack=131 Win=64240 Len=0\n  > 74 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > Frame 69: 87 bytes on wire (696 bits), 87 bytes captured (696 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 69, Ack: 399, Len: 33\n  > > Simple Mail Transfer Protocol\n\nRCPT TO的：\n\n[图4 截图] Wireshark 包列表局部（行 72–75），选中 Frame 72 为 RCPT TO:<sec558@gmail.com>，详情面板展示协议栈与十六进制，十六进制侧可见 “RC PT TO: < sec558@g mail.com >..”。\n  Selected Frame: 72\n  Length: 83 bytes on wire (664 bits), 83 bytes captured (664 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 102, Ack: 407, Len: 29\n  邮箱: sec558@gmail.com\n  SMTP: 250 OK, DATA, RCPT TO: <sec558@gmail.com>\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n  > 73 83.580124 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=407 Ack=131 Win=64240 Len=0\n  > 74 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 75 83.698197 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > Frame 72: 83 bytes on wire (664 bits), 83 bytes captured (664 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 102, Ack: 407, Len: 29\n  > > Simple Mail Transfer Protocol\n\n还找到了第二个RCPT TO：\n\n[图5 截图] Wireshark 包列表局部（行 132–140），选中 Frame 132 为 RCPT TO:<mistersecretx@aol.com>；随后服务端 354 启动邮件输入，客户端开始 DATA 片段传输，详情面板显示协议栈与十六进制。\n  Selected Frame: 132\n  Length: 88 bytes on wire (704 bits), 88 bytes captured (704 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1038\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 102, Ack: 407, Len: 34\n  邮箱: mistersecretx@aol.com\n  SMTP: 250 OK, 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, DATA, RCPT TO: <mistersecretx@aol.com>\n  > 132 243.658756 192.168.1.159 64.12.102.142 SMTP 88 C: RCPT TO: <mistersecretx@aol.com>\n  > 133 243.659288 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=407 Ack=136 Win=64240 Len=0\n  > 134 243.773394 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 135 243.775217 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > 136 243.775681 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=415 Ack=142 Win=64240 Len=0\n  > 137 243.884497 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 138 243.886726 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > 139 243.887297 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=471 Ack=1602 Win=64240 Len=0\n  > 140 243.887693 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > Frame 132: 88 bytes on wire (704 bits), 88 bytes captured (704 bits)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1038, Dst Port: 587, Seq: 102, Ack: 407, Len: 34\n\n3. 提取邮箱地址和口令\n\nAnn 的邮箱地址：\n\n查找 MAIL FROM 命令后的地址。\n\nMAIL FROM: <sneakyg33k@aol.com>\n\nAnn 的邮箱口令：\n\n定位 AUTH LOGIN 后的 Base64 字符串（通常是两个连续数据包）。\n\nUsername_base64 = “c25lYWt5ZzMza0Bhb2wuY29t”\n\nPassword_base64 = “NTU4cjAwbHo=”\n\nUsername = sneakyg33k@aol.com\n\nPassword = 558r00lz\n\nAnn在第一份邮件是迷惑性通信（讨论午餐）\n\nAnn秘密爱人的电邮地址:\n\nRCPT TO: < mistersecretx@aol.com >  → mistersecretx@aol.com\n\n[图6 截图] Wireshark 包列表局部（行 63–66），展示了 SMTP AUTH LOGIN 用户名与口令的 Base64 交互：User: c251YWt5ZzMza0Bhb2wuY29t、Pass: NTU4cjAwbHo=；选中 Frame 63，详情展开 Simple Mail Transfer Protocol，Username 字段值为上述 Base64 串。\n  Selected Frame: 63\n  Length: 80 bytes on wire (640 bits), 80 bytes captured (640 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 29, Ack: 350, Len: 26\n  SMTP Username: c251YWt5ZzMza0Bhb2wuY29t\n  SMTP: Pass: NTU4cjAwbHo=, User: c251YWt5ZzMza0Bhb2wuY29t\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5ZzMza0Bhb2wuY29t\n  > 64 83.221698 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4cjAwbHo=\n  > Frame 63: 80 bytes on wire (640 bits), 80 bytes captured (640 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 29, Ack: 350, Len: 26\n  > Simple Mail Transfer Protocol\n  > Username: c251YWt5ZzMza0Bhb2wuY29t\n\n[图7 截图] Wireshark 主界面，显示包列表第 135-140 行（已选中 Frame 135 为 SMTP DATA 起始包），下方协议树显示 Frame/Ethernet/IPv4/TCP/SMTP 分层，最底部为十六进制字节视图，DATA 命令开始传输邮件正文。\n  Frame: Frame 135: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)\n  Ethernet Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1038\n  TCP Dst Port: 587\n  TCP Seq: 136\n  TCP Ack: 415\n  TCP Len: 6\n  Protocol: Simple Mail Transfer Protocol\n  SMTP: DATA\n  > 135 243.775217 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > 136 243.775681 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=415 Ack=142 Win=64240 Len=0\n  > 137 243.884497 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 138 243.886726 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > 139 243.887297 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=471 Ack=1602 Win=64240 Len=0\n  > 140 243.887693 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > > Frame 135: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)\n  > > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > > Transmission Control Protocol, Src Port: 1038, Dst Port: 587, Seq: 136, Ack: 415, Len: 6\n  > > Simple Mail Transfer Protocol\n  > 0000  00 0c 29 9b ee 14 00 21  70 4d 4f ae 08 00 45 00   ..)...! pMO...E.\n\n4. 重建邮件流\n\n操作步骤：\n\n右键点击 SMTP 协议的 DATA 命令包 → 选择 追踪流 → TCP 流。\n\n在弹出窗口中，将显示格式改为 ASCII（完整邮件内容）。\n\n点击 另存为 → 保存为 .eml 文件（如 email1.eml）。\n\n第一封邮件的内容：\n\n[图8 截图] 记事本中 DATA1.eml 标签页高亮，显示 SMTP 会话末尾：一封主题为「Sorry-- I can't do lunch next week」的邮件正文（纯文本 + HTML 两个 part），末尾出现 \".\"、250 OK、QUIT、221 SERVICE CLOSING CHANNEL。\n  NextPart boundary 1: ------=_NextPart_000_0006_01CA497C.3E4B6020\n  Content-Type (HTML): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (HTML): quoted-printable\n  DOCTYPE: HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\"\n  META GENERATOR: MSHTML 6.00.2900.2853\n  BODY bgColor: #ffffff\n  FONT: Arial size=2\n  SMTP Response: 250 OK\n  SMTP Client: QUIT\n  SMTP Response: 221 SERVICE CLOSING CHANNEL\n  Editor status bar - line: 行 60，列 69\n  Editor status bar - chars: 68 个字符，共 1,951 个\n  Editor status bar - format: 纯文本\n  Editor status bar - encoding: UTF-8 / Unix (LF)\n  文件名: DATA1.eml, DATA2.eml, DATA3.txt\n  SMTP: QUIT\n  > Sorry-- I can't do lunch next week after all. Heading out of town. =\n  > Another time! -Ann\n  > ------=_NextPart_000_0006_01CA497C.3E4B6020\n  > Content-Type: text/html;\n  > charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n  > <DIV><FONT face=3DArial size=3D2>Sorry-- I can't do lunch next week =after all.=20\n  > Heading out of town. Another time! -Ann</FONT></DIV></BODY></HTML>\n  > .\n  > 250 OK\n\n第二份邮件的内容：\n\n[图9 截图] 记事本 DATA2.eml 标签页，显示 SMTP DATA 阶段原文：邮件明文正文（Ann 的约会邀请：携带假护照与泳装），随后是一段 HTML 版本以及附件 secretrendezvous.docx（application/octet-stream，base64 编码）的 MIME 头。\n  Email plaintext: Hi sweetheart! Bring your fake passport and a bathing suit. Address =attached. love, Ann\n  NextPart boundary 1: ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  Content-Type (HTML): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (HTML): quoted-printable\n  DOCTYPE: HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\"\n  META GENERATOR: MSHTML 6.00.2900.2853\n  BODY bgColor: #ffffff\n  FONT: Arial size=2\n  NextPart boundary 2 (attachment): ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  Content-Type (attachment): application/octet-stream; name=\"secretrendezvous.docx\"\n  Content-Transfer-Encoding (attachment): base64\n  Content-Disposition: attachment; filename=\"secretrendezvous.docx\"\n  Editor status bar - line: 行 91，列 34\n  Editor status bar - chars: 282,584 个字符\n  Editor status bar - encoding: 纯文本 100% Unix (LF) UTF-8\n  文件名: DATA1.eml, DATA2.eml, DATA3.txt, secretrendezvous.docx\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address =\n  > attached. love, Ann\n  > ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/html;\n  > charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n  > <DIV><FONT face=3DArial size=3D2>Hi sweetheart! Bring your fake passport =and a=20\n  > bathing suit. Address attached. love, Ann</FONT></DIV></BODY></HTML>\n  > ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  > Content-Type: application/octet-stream;\n  > name=\"secretrendezvous.docx\"\n\n[图10 截图] Windows 命令行中运行的 Python 交互式解释器：上方先因 PermissionError 写入 secretrendezvous.docx 失败，随后切换到 base64 解码脚本，读取 D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt，提取 [file content begin]/[file content end] 之间 b\n  Warning 1: <python-input-0>:4: SyntaxWarning: invalid escape sequence '\\D'\n  Traceback file: <python-input-0>, line 16, in <module>\n  Traceback line: with open('secretrendezvous.docx','wb') as f:\n  Exception: PermissionError: [Errno 13] Permission denied: 'secretrendezvous.docx'\n  Import: import base64\n  Source file path: D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt\n  Source mode: 'r'\n  start_marker: \"[file content begin]\"\n  end_marker: \"[file content end]\"\n  Decode function: base64.b64decode(base64_data)\n  Output file path: D:\\Digital forensics technology\\取证实验材料\\实验4\\secretrendezvous.docx\n  Output mode: 'wb'\n  Result message: 文件已保存为：secretrendezvous.docx\n  Warning 2: <python-input-1>:4: SyntaxWarning: invalid escape sequence '\\D'\n  Warning 3: <python-input-1>:16: SyntaxWarning: invalid escape sequence '\\D'\n  文件名: DATA2.txt, secretrendezvous.docx\n  > <python-input-0>:4: SyntaxWarning: invalid escape sequence '\\D'\n  > Traceback (most recent call last):\n  > File \"<python-input-0>\", line 16, in <module>\n  > with open('secretrendezvous.docx','wb') as f:\n  > PermissionError: [Errno 13] Permission denied: 'secretrendezvous.docx'\n  > >>> import base64\n  > ... # 从文件读取Base64内容（或直接复制到变量）\n  > ... with open('D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt', 'r') as f:\n  > ...     content = f.read()\n  > ... # 提取 Base64 部分（标记之间的内容）\n  > ... start_marker = \"[file content begin]\"\n  > ... base64_data = content[start_idx:end_idx].strip()\n\n[图11 截图] Google Maps 截图：上方文字\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"；地图聚焦墨西哥 Playa del Carmen，信息气泡显示 Playa del Carmen 地址 (1 Av. Constituyentes 1 Calle 10 x\n  Header text: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  Map view modes: Map | Satellite | Terrain\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Street address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  City/Postal: Playa del Carmen, 77780, Mexico\n  Phone: 01 984 873 4000\n  Bubble links: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  Visible streets: 115 Av. Nte, 22 Nte, Constituyentes, 26 Nte, 85 Av. Nte, Benito Juárez, 20 Avenida Norte\n  Map labels: Misión del Carmen, Mundo Hábitat, Galaxia del Carmen, Sac Pacal, Tonokú/Zazil-ha, Ejidal\n  Scale: 2000 ft / 1 km\n  Attribution: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...   Map   Satellite   Terrain\n  > Playa del Carmen\n  > ★★★☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send · Edit\n  > 115 Av. Nte   22 Nte   26 Nte   Constituyentes   85 Av. Nte\n  > 2000 ft\n  > 1 km\n\n综上Ann的电邮地址\n\n1. MAIL FROM: <sneakyg33k@aol.com>\n\n→ sneakyg33k@aol.com\n\n2. Ann邮箱口令\n\nBase64密码字段：NTU4cjAwbHo=\n\n→ 558r00lz\n\n3. Ann秘密爱人的电邮地址\n\nRCPT TO: <mistersecretx@aol.com>\n\n→ mistersecretx@aol.com\n\n4. Ann要求携带的物品\n\n邮件正文明确说明：\n\n\"Bring your fake passport and a bathing suit\"\n\n→ 假护照和泳衣\n\n5. 附件名称\n\nfilename=\"secretrendezvous.docx\"\n\n→ secretrendezvous.docx\n\n6. Ann 发送给她爱人的附件的 md5 哈希值是：\n\n4b0045def1afbf208c7cbac5d723bfa7\n\n7. 他们约会地点在：\n\nPlaya del Carmen, Mexico\n\n普拉亚德尔卡门，墨西哥\n\n（8）嵌入在文档中的图片的 md5 哈希值是：\n\n6d3c6ed7cb0a49ede228fd045efb3792",
+  "process_section_text": "四、实验过程\n\n1. 打开数据包文件\n\n启动 Wireshark → 打开 潜逃之谜.pcap 文件。\n\n[图1 截图] Wireshark 主界面，应用了显示过滤器 smtp，展示 ARP/DNS/TCP 握手及 SMTP 220 握手、EHLO、含 AUTH LOGIN 的 SMTP 命令等包列表；下方为 Frame 56 的协议详情与十六进制视图。\n  Display Filter: smtp\n  Frame: 56\n  Length: 134 bytes on wire (1072 bits), 134 bytes captured\n  Ethernet II Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  IPv4 Src: 64.12.102.142\n  IPv4 Dst: 192.168.1.159\n  TCP Src Port: 587\n  TCP Dst Port: 1036\n  Protocol: Simple Mail Transfer Protocol\n  文件名: 迹象事件.pcap\n  SMTP: 220 cia-mc06.mx.aol.com ESMTP mail.cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400, AUTH LOGIN, EHLO annlaptop\n  > 迹象事件.pcap\n  > 应用显示过滤器 ... <Ctrl-/\n  > 分组列表  显示器器  smtp  查找  取消\n  > Options: 宽窄 区分大小写 Backwards Multiple occurrences\n  > 51 82.407260 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 192.168.1.10 is at 00:0c:29:9b:ee:14\n  > 52 82.670216 10.1.1.20 192.168.1.159 DNS 299 Standard query response 0xeca9 A smtp.aol.com CNAME smtp.cs.aol.com A 64.12.102.142 A 64.12.194.119 A 205.188.159.148 A 205.188.\n  > 53 82.707578 192.168.1.159 64.12.102.142 TCP 62 1036 → 587 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM\n  > 54 82.817457 64.12.102.142 192.168.1.159 TCP 58 587 → 1036 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460\n  > 55 82.822388 192.168.1.159 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail.cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 58 82.998926 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=81 Ack=17 Win=64240 Len=0\n\n2. 过滤 SMTP 协议包\n\n在过滤栏输入 smtp，筛选 SMTP 协议数据包。\n\n（1）查找 AUTH LOGIN 命令包（用于邮箱认证）。\n\n[图2 截图] Wireshark 包列表局部（行 60–65），显示 SMTP AUTH LOGIN 流程：客户端发 AUTH LOGIN、服务端返回 Base64 挑战 VXNlcm5hbWU6、客户端提交 Username Base64 数据；选中行 60，详情为 Frame 60 协议栈与十六进制。\n  Selected Frame: 60\n  Length: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 17, Ack: 332, Len: 12\n  SMTP: 334 VXNlcm5hbWU6, AUTH LOGIN, User: c251YWt5ZzMza0Bhb2wuY29t\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 61 83.110259 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=332 Ack=29 Win=64240 Len=0\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5ZzMza0Bhb2wuY29t\n  > 64 83.221698 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > Frame 60: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 17, Ack: 332, Len: 12\n  > > Simple Mail Transfer Protocol\n\n（2）追踪 MAIL FROM（发件人）和 RCPT TO（收件人）命令。\n\nMAIL FROM的：\n\n[图3 截图] Wireshark 包列表局部（行 69–74），显示客户端发出 MAIL FROM:<sneakyg33k@aol.com>，服务端应答 250 OK，随后 RCPT TO:<sec558@gmail.com>；选中行 69，详情及十六进制可见 SMTP 命令原文。\n  Selected Frame: 69\n  Length: 87 bytes on wire (696 bits), 87 bytes captured (696 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 69, Ack: 399, Len: 33\n  邮箱: sneakyg33k@aol.com\n  SMTP: 250 OK, MAIL FROM: <sneakyg33k@aol.com>\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 70 83.466089 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=399 Ack=102 Win=64240 Len=0\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n  > 73 83.580124 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=407 Ack=131 Win=64240 Len=0\n  > 74 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > Frame 69: 87 bytes on wire (696 bits), 87 bytes captured (696 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 69, Ack: 399, Len: 33\n  > > Simple Mail Transfer Protocol\n\nRCPT TO的：\n\n[图4 截图] Wireshark 包列表局部（行 72–75），选中 Frame 72 为 RCPT TO:<sec558@gmail.com>，详情面板展示协议栈与十六进制，十六进制侧可见 “RC PT TO: < sec558@g mail.com >..”。\n  Selected Frame: 72\n  Length: 83 bytes on wire (664 bits), 83 bytes captured (664 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 102, Ack: 407, Len: 29\n  邮箱: sec558@gmail.com\n  SMTP: 250 OK, DATA, RCPT TO: <sec558@gmail.com>\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n  > 73 83.580124 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=407 Ack=131 Win=64240 Len=0\n  > 74 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 75 83.698197 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > Frame 72: 83 bytes on wire (664 bits), 83 bytes captured (664 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 102, Ack: 407, Len: 29\n  > > Simple Mail Transfer Protocol\n\n还找到了第二个RCPT TO：\n\n[图5 截图] Wireshark 包列表局部（行 132–140），选中 Frame 132 为 RCPT TO:<mistersecretx@aol.com>；随后服务端 354 启动邮件输入，客户端开始 DATA 片段传输，详情面板显示协议栈与十六进制。\n  Selected Frame: 132\n  Length: 88 bytes on wire (704 bits), 88 bytes captured (704 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1038\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 102, Ack: 407, Len: 34\n  邮箱: mistersecretx@aol.com\n  SMTP: 250 OK, 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, DATA, RCPT TO: <mistersecretx@aol.com>\n  > 132 243.658756 192.168.1.159 64.12.102.142 SMTP 88 C: RCPT TO: <mistersecretx@aol.com>\n  > 133 243.659288 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=407 Ack=136 Win=64240 Len=0\n  > 134 243.773394 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 135 243.775217 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > 136 243.775681 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=415 Ack=142 Win=64240 Len=0\n  > 137 243.884497 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 138 243.886726 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > 139 243.887297 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=471 Ack=1602 Win=64240 Len=0\n  > 140 243.887693 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > Frame 132: 88 bytes on wire (704 bits), 88 bytes captured (704 bits)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1038, Dst Port: 587, Seq: 102, Ack: 407, Len: 34\n\n3. 提取邮箱地址和口令\n\nAnn 的邮箱地址：\n\n查找 MAIL FROM 命令后的地址。\n\nMAIL FROM: <sneakyg33k@aol.com>\n\nAnn 的邮箱口令：\n\n定位 AUTH LOGIN 后的 Base64 字符串（通常是两个连续数据包）。\n\nUsername_base64 = “c25lYWt5ZzMza0Bhb2wuY29t”\n\nPassword_base64 = “NTU4cjAwbHo=”\n\nUsername = sneakyg33k@aol.com\n\nPassword = 558r00lz\n\nAnn在第一份邮件是迷惑性通信（讨论午餐）\n\nAnn秘密爱人的电邮地址:\n\nRCPT TO: < mistersecretx@aol.com >  → mistersecretx@aol.com\n\n[图6 截图] Wireshark 包列表局部（行 63–66），展示了 SMTP AUTH LOGIN 用户名与口令的 Base64 交互：User: c251YWt5ZzMza0Bhb2wuY29t、Pass: NTU4cjAwbHo=；选中 Frame 63，详情展开 Simple Mail Transfer Protocol，Username 字段值为上述 Base64 串。\n  Selected Frame: 63\n  Length: 80 bytes on wire (640 bits), 80 bytes captured (640 bits)\n  Ethernet II Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet II Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1036\n  TCP Dst Port: 587\n  TCP Seq/Ack/Len: Seq: 29, Ack: 350, Len: 26\n  SMTP Username: c251YWt5ZzMza0Bhb2wuY29t\n  SMTP: Pass: NTU4cjAwbHo=, User: c251YWt5ZzMza0Bhb2wuY29t\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5ZzMza0Bhb2wuY29t\n  > 64 83.221698 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4cjAwbHo=\n  > Frame 63: 80 bytes on wire (640 bits), 80 bytes captured (640 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 29, Ack: 350, Len: 26\n  > Simple Mail Transfer Protocol\n  > Username: c251YWt5ZzMza0Bhb2wuY29t\n\n[图7 截图] Wireshark 主界面，显示包列表第 135-140 行（已选中 Frame 135 为 SMTP DATA 起始包），下方协议树显示 Frame/Ethernet/IPv4/TCP/SMTP 分层，最底部为十六进制字节视图，DATA 命令开始传输邮件正文。\n  Frame: Frame 135: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)\n  Ethernet Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  IPv4 Src: 192.168.1.159\n  IPv4 Dst: 64.12.102.142\n  TCP Src Port: 1038\n  TCP Dst Port: 587\n  TCP Seq: 136\n  TCP Ack: 415\n  TCP Len: 6\n  Protocol: Simple Mail Transfer Protocol\n  SMTP: DATA\n  > 135 243.775217 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > 136 243.775681 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=415 Ack=142 Win=64240 Len=0\n  > 137 243.884497 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 138 243.886726 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > 139 243.887297 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=471 Ack=1602 Win=64240 Len=0\n  > 140 243.887693 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes\n  > > Frame 135: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)\n  > > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > > Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142\n  > > Transmission Control Protocol, Src Port: 1038, Dst Port: 587, Seq: 136, Ack: 415, Len: 6\n  > > Simple Mail Transfer Protocol\n  > 0000  00 0c 29 9b ee 14 00 21  70 4d 4f ae 08 00 45 00   ..)...! pMO...E.\n\n4. 重建邮件流\n\n操作步骤：\n\n右键点击 SMTP 协议的 DATA 命令包 → 选择 追踪流 → TCP 流。\n\n在弹出窗口中，将显示格式改为 ASCII（完整邮件内容）。\n\n点击 另存为 → 保存为 .eml 文件（如 email1.eml）。\n\n第一封邮件的内容：\n\n[图8 截图] 记事本中 DATA1.eml 标签页高亮，显示 SMTP 会话末尾：一封主题为「Sorry-- I can't do lunch next week」的邮件正文（纯文本 + HTML 两个 part），末尾出现 \".\"、250 OK、QUIT、221 SERVICE CLOSING CHANNEL。\n  NextPart boundary 1: ------=_NextPart_000_0006_01CA497C.3E4B6020\n  Content-Type (HTML): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (HTML): quoted-printable\n  DOCTYPE: HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\"\n  META GENERATOR: MSHTML 6.00.2900.2853\n  BODY bgColor: #ffffff\n  FONT: Arial size=2\n  SMTP Response: 250 OK\n  SMTP Client: QUIT\n  SMTP Response: 221 SERVICE CLOSING CHANNEL\n  Editor status bar - line: 行 60，列 69\n  Editor status bar - chars: 68 个字符，共 1,951 个\n  Editor status bar - format: 纯文本\n  Editor status bar - encoding: UTF-8 / Unix (LF)\n  文件名: DATA1.eml, DATA2.eml, DATA3.txt\n  SMTP: QUIT\n  > Sorry-- I can't do lunch next week after all. Heading out of town. =\n  > Another time! -Ann\n  > ------=_NextPart_000_0006_01CA497C.3E4B6020\n  > Content-Type: text/html;\n  > charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n  > <DIV><FONT face=3DArial size=3D2>Sorry-- I can't do lunch next week =after all.=20\n  > Heading out of town. Another time! -Ann</FONT></DIV></BODY></HTML>\n  > .\n  > 250 OK\n\n第二份邮件的内容：\n\n[图9 截图] 记事本 DATA2.eml 标签页，显示 SMTP DATA 阶段原文：邮件明文正文（Ann 的约会邀请：携带假护照与泳装），随后是一段 HTML 版本以及附件 secretrendezvous.docx（application/octet-stream，base64 编码）的 MIME 头。\n  Email plaintext: Hi sweetheart! Bring your fake passport and a bathing suit. Address =attached. love, Ann\n  NextPart boundary 1: ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  Content-Type (HTML): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (HTML): quoted-printable\n  DOCTYPE: HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\"\n  META GENERATOR: MSHTML 6.00.2900.2853\n  BODY bgColor: #ffffff\n  FONT: Arial size=2\n  NextPart boundary 2 (attachment): ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  Content-Type (attachment): application/octet-stream; name=\"secretrendezvous.docx\"\n  Content-Transfer-Encoding (attachment): base64\n  Content-Disposition: attachment; filename=\"secretrendezvous.docx\"\n  Editor status bar - line: 行 91，列 34\n  Editor status bar - chars: 282,584 个字符\n  Editor status bar - encoding: 纯文本 100% Unix (LF) UTF-8\n  文件名: DATA1.eml, DATA2.eml, DATA3.txt, secretrendezvous.docx\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address =\n  > attached. love, Ann\n  > ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/html;\n  > charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n  > <DIV><FONT face=3DArial size=3D2>Hi sweetheart! Bring your fake passport =and a=20\n  > bathing suit. Address attached. love, Ann</FONT></DIV></BODY></HTML>\n  > ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  > Content-Type: application/octet-stream;\n  > name=\"secretrendezvous.docx\"\n\n[图10 截图] Windows 命令行中运行的 Python 交互式解释器：上方先因 PermissionError 写入 secretrendezvous.docx 失败，随后切换到 base64 解码脚本，读取 D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt，提取 [file content begin]/[file content end] 之间 b\n  Warning 1: <python-input-0>:4: SyntaxWarning: invalid escape sequence '\\D'\n  Traceback file: <python-input-0>, line 16, in <module>\n  Traceback line: with open('secretrendezvous.docx','wb') as f:\n  Exception: PermissionError: [Errno 13] Permission denied: 'secretrendezvous.docx'\n  Import: import base64\n  Source file path: D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt\n  Source mode: 'r'\n  start_marker: \"[file content begin]\"\n  end_marker: \"[file content end]\"\n  Decode function: base64.b64decode(base64_data)\n  Output file path: D:\\Digital forensics technology\\取证实验材料\\实验4\\secretrendezvous.docx\n  Output mode: 'wb'\n  Result message: 文件已保存为：secretrendezvous.docx\n  Warning 2: <python-input-1>:4: SyntaxWarning: invalid escape sequence '\\D'\n  Warning 3: <python-input-1>:16: SyntaxWarning: invalid escape sequence '\\D'\n  文件名: DATA2.txt, secretrendezvous.docx\n  > <python-input-0>:4: SyntaxWarning: invalid escape sequence '\\D'\n  > Traceback (most recent call last):\n  > File \"<python-input-0>\", line 16, in <module>\n  > with open('secretrendezvous.docx','wb') as f:\n  > PermissionError: [Errno 13] Permission denied: 'secretrendezvous.docx'\n  > >>> import base64\n  > ... # 从文件读取Base64内容（或直接复制到变量）\n  > ... with open('D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt', 'r') as f:\n  > ...     content = f.read()\n  > ... # 提取 Base64 部分（标记之间的内容）\n  > ... start_marker = \"[file content begin]\"\n  > ... base64_data = content[start_idx:end_idx].strip()\n\n[图11 截图] Google Maps 截图：上方文字\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"；地图聚焦墨西哥 Playa del Carmen，信息气泡显示 Playa del Carmen 地址 (1 Av. Constituyentes 1 Calle 10 x\n  Header text: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  Map view modes: Map | Satellite | Terrain\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Street address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  City/Postal: Playa del Carmen, 77780, Mexico\n  Phone: 01 984 873 4000\n  Bubble links: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  Visible streets: 115 Av. Nte, 22 Nte, Constituyentes, 26 Nte, 85 Av. Nte, Benito Juárez, 20 Avenida Norte\n  Map labels: Misión del Carmen, Mundo Hábitat, Galaxia del Carmen, Sac Pacal, Tonokú/Zazil-ha, Ejidal\n  Scale: 2000 ft / 1 km\n  Attribution: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...   Map   Satellite   Terrain\n  > Playa del Carmen\n  > ★★★☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send · Edit\n  > 115 Av. Nte   22 Nte   26 Nte   Constituyentes   85 Av. Nte\n  > 2000 ft\n  > 1 km\n\n综上Ann的电邮地址\n\n1. MAIL FROM: <sneakyg33k@aol.com>\n\n→ sneakyg33k@aol.com\n\n2. Ann邮箱口令\n\nBase64密码字段：NTU4cjAwbHo=\n\n→ 558r00lz\n\n3. Ann秘密爱人的电邮地址\n\nRCPT TO: <mistersecretx@aol.com>\n\n→ mistersecretx@aol.com\n\n4. Ann要求携带的物品\n\n邮件正文明确说明：\n\n\"Bring your fake passport and a bathing suit\"\n\n→ 假护照和泳衣\n\n5. 附件名称\n\nfilename=\"secretrendezvous.docx\"\n\n→ secretrendezvous.docx\n\n6. Ann 发送给她爱人的附件的 md5 哈希值是：\n\n4b0045def1afbf208c7cbac5d723bfa7\n\n7. 他们约会地点在：\n\nPlaya del Carmen, Mexico\n\n普拉亚德尔卡门，墨西哥\n\n（8）嵌入在文档中的图片的 md5 哈希值是：\n\n6d3c6ed7cb0a49ede228fd045efb3792",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "sneakyg33k@aol.com",
+      "answer_candidates": [
+        "sneakyg33k@aol.com",
+        "打开数据包文件",
+        "打开数据包文件",
+        "查找 AUTH LOGIN 命令包（用于邮箱认证）。",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "1. 打开数据包文件",
+        "1.eml）。",
+        "1. MAIL FROM: <sneakyg33k@aol.com>"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "Ann邮箱口令",
+      "answer_candidates": [
+        "Ann邮箱口令",
+        "过滤 SMTP 协议包",
+        "过滤 SMTP 协议包",
+        "追踪 MAIL FROM（发件人）和 RCPT TO（收件人）命令。",
+        "Ann邮箱口令",
+        "Ann邮箱口令",
+        "2. Ann邮箱口令",
+        "2. 过滤 SMTP 协议包",
+        "2. Ann邮箱口令"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "Ann秘密爱人的电邮地址",
+      "answer_candidates": [
+        "Ann秘密爱人的电邮地址",
+        "提取邮箱地址和口令",
+        "提取邮箱地址和口令",
+        "Ann秘密爱人的电邮地址",
+        "Ann秘密爱人的电邮地址",
+        "3. Ann秘密爱人的电邮地址",
+        "3. 提取邮箱地址和口令",
+        "3. Ann秘密爱人的电邮地址"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "Ann要求携带的物品",
+      "answer_candidates": [
+        "Ann要求携带的物品",
+        "重建邮件流",
+        "重建邮件流",
+        "Ann要求携带的物品",
+        "Ann要求携带的物品",
+        "4. Ann要求携带的物品",
+        "4. 重建邮件流",
+        "4. Ann要求携带的物品"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "附件名称",
+      "answer_candidates": [
+        "附件名称",
+        "附件名称",
+        "附件名称",
+        "5. 附件名称"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "Ann 发送给她爱人的附件的 md5 哈希值是：",
+      "answer_candidates": [
+        "Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "6. Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "6. Ann 发送给她爱人的附件的 md5 哈希值是："
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "他们约会地点在：",
+      "answer_candidates": [
+        "他们约会地点在：",
+        "他们约会地点在：",
+        "他们约会地点在：",
+        "7. 他们约会地点在："
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "6d3c6ed7cb0a49ede228fd045efb3792",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {
+    "8": "（8）嵌入在文档中的图片的 md5 哈希值是：\n\n6d3c6ed7cb0a49ede228fd045efb3792"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，应用了显示过滤器 smtp，展示 ARP/DNS/TCP 握手及 SMTP 220 握手、EHLO、含 AUTH LOGIN 的 SMTP 命令等包列表；下方为 Frame 56 的协议详情与十六进制视图。",
+      "fields": [
+        {
+          "name": "Display Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Frame",
+          "value": "56"
+        },
+        {
+          "name": "Length",
+          "value": "134 bytes on wire (1072 bits), 134 bytes captured"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "1036"
+        },
+        {
+          "name": "Protocol",
+          "value": "Simple Mail Transfer Protocol"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "迹象事件.pcap"
+      ],
+      "smtp_commands": [
+        "220 cia-mc06.mx.aol.com ESMTP mail.cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "AUTH LOGIN",
+        "EHLO annlaptop"
+      ],
+      "raw_lines": [
+        "迹象事件.pcap",
+        "应用显示过滤器 ... <Ctrl-/",
+        "分组列表  显示器器  smtp  查找  取消",
+        "Options: 宽窄 区分大小写 Backwards Multiple occurrences",
+        "51 82.407260 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 192.168.1.10 is at 00:0c:29:9b:ee:14",
+        "52 82.670216 10.1.1.20 192.168.1.159 DNS 299 Standard query response 0xeca9 A smtp.aol.com CNAME smtp.cs.aol.com A 64.12.102.142 A 64.12.194.119 A 205.188.159.148 A 205.188.",
+        "53 82.707578 192.168.1.159 64.12.102.142 TCP 62 1036 → 587 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM",
+        "54 82.817457 64.12.102.142 192.168.1.159 TCP 58 587 → 1036 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460",
+        "55 82.822388 192.168.1.159 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0",
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail.cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "58 82.998926 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=81 Ack=17 Win=64240 Len=0"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 包列表局部（行 60–65），显示 SMTP AUTH LOGIN 流程：客户端发 AUTH LOGIN、服务端返回 Base64 挑战 VXNlcm5hbWU6、客户端提交 Username Base64 数据；选中行 60，详情为 Frame 60 协议栈与十六进制。",
+      "fields": [
+        {
+          "name": "Selected Frame",
+          "value": "60"
+        },
+        {
+          "name": "Length",
+          "value": "66 bytes on wire (528 bits), 66 bytes captured (528 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "1036"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Seq/Ack/Len",
+          "value": "Seq: 17, Ack: 332, Len: 12"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "334 VXNlcm5hbWU6",
+        "AUTH LOGIN",
+        "User: c251YWt5ZzMza0Bhb2wuY29t"
+      ],
+      "raw_lines": [
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "61 83.110259 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=332 Ack=29 Win=64240 Len=0",
+        "62 83.220242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5ZzMza0Bhb2wuY29t",
+        "64 83.221698 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "Frame 60: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)",
+        "Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142",
+        "Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 17, Ack: 332, Len: 12",
+        "> Simple Mail Transfer Protocol"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 包列表局部（行 69–74），显示客户端发出 MAIL FROM:<sneakyg33k@aol.com>，服务端应答 250 OK，随后 RCPT TO:<sec558@gmail.com>；选中行 69，详情及十六进制可见 SMTP 命令原文。",
+      "fields": [
+        {
+          "name": "Selected Frame",
+          "value": "69"
+        },
+        {
+          "name": "Length",
+          "value": "87 bytes on wire (696 bits), 87 bytes captured (696 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "1036"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Seq/Ack/Len",
+          "value": "Seq: 69, Ack: 399, Len: 33"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "250 OK",
+        "MAIL FROM: <sneakyg33k@aol.com>"
+      ],
+      "raw_lines": [
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "70 83.466089 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=399 Ack=102 Win=64240 Len=0",
+        "71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>",
+        "73 83.580124 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=407 Ack=131 Win=64240 Len=0",
+        "74 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "Frame 69: 87 bytes on wire (696 bits), 87 bytes captured (696 bits)",
+        "Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142",
+        "Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 69, Ack: 399, Len: 33",
+        "> Simple Mail Transfer Protocol"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 包列表局部（行 72–75），选中 Frame 72 为 RCPT TO:<sec558@gmail.com>，详情面板展示协议栈与十六进制，十六进制侧可见 “RC PT TO: < sec558@g mail.com >..”。",
+      "fields": [
+        {
+          "name": "Selected Frame",
+          "value": "72"
+        },
+        {
+          "name": "Length",
+          "value": "83 bytes on wire (664 bits), 83 bytes captured (664 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "1036"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Seq/Ack/Len",
+          "value": "Seq: 102, Ack: 407, Len: 29"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "250 OK",
+        "DATA",
+        "RCPT TO: <sec558@gmail.com>"
+      ],
+      "raw_lines": [
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>",
+        "73 83.580124 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=407 Ack=131 Win=64240 Len=0",
+        "74 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "75 83.698197 192.168.1.159 64.12.102.142 SMTP 60 C: DATA",
+        "Frame 72: 83 bytes on wire (664 bits), 83 bytes captured (664 bits)",
+        "Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142",
+        "Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 102, Ack: 407, Len: 29",
+        "> Simple Mail Transfer Protocol"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 包列表局部（行 132–140），选中 Frame 132 为 RCPT TO:<mistersecretx@aol.com>；随后服务端 354 启动邮件输入，客户端开始 DATA 片段传输，详情面板显示协议栈与十六进制。",
+      "fields": [
+        {
+          "name": "Selected Frame",
+          "value": "132"
+        },
+        {
+          "name": "Length",
+          "value": "88 bytes on wire (704 bits), 88 bytes captured (704 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "1038"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Seq/Ack/Len",
+          "value": "Seq: 102, Ack: 407, Len: 34"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "250 OK",
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "DATA",
+        "RCPT TO: <mistersecretx@aol.com>"
+      ],
+      "raw_lines": [
+        "132 243.658756 192.168.1.159 64.12.102.142 SMTP 88 C: RCPT TO: <mistersecretx@aol.com>",
+        "133 243.659288 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=407 Ack=136 Win=64240 Len=0",
+        "134 243.773394 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "135 243.775217 192.168.1.159 64.12.102.142 SMTP 60 C: DATA",
+        "136 243.775681 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=415 Ack=142 Win=64240 Len=0",
+        "137 243.884497 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "138 243.886726 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes",
+        "139 243.887297 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=471 Ack=1602 Win=64240 Len=0",
+        "140 243.887693 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes",
+        "Frame 132: 88 bytes on wire (704 bits), 88 bytes captured (704 bits)",
+        "Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142",
+        "Transmission Control Protocol, Src Port: 1038, Dst Port: 587, Seq: 102, Ack: 407, Len: 34"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 包列表局部（行 63–66），展示了 SMTP AUTH LOGIN 用户名与口令的 Base64 交互：User: c251YWt5ZzMza0Bhb2wuY29t、Pass: NTU4cjAwbHo=；选中 Frame 63，详情展开 Simple Mail Transfer Protocol，Username 字段值为上述 Base64 串。",
+      "fields": [
+        {
+          "name": "Selected Frame",
+          "value": "63"
+        },
+        {
+          "name": "Length",
+          "value": "80 bytes on wire (640 bits), 80 bytes captured (640 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "1036"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Seq/Ack/Len",
+          "value": "Seq: 29, Ack: 350, Len: 26"
+        },
+        {
+          "name": "SMTP Username",
+          "value": "c251YWt5ZzMza0Bhb2wuY29t"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "Pass: NTU4cjAwbHo=",
+        "User: c251YWt5ZzMza0Bhb2wuY29t"
+      ],
+      "raw_lines": [
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5ZzMza0Bhb2wuY29t",
+        "64 83.221698 64.12.102.142 192.168.1.159 TCP 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4cjAwbHo=",
+        "Frame 63: 80 bytes on wire (640 bits), 80 bytes captured (640 bits)",
+        "Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142",
+        "Transmission Control Protocol, Src Port: 1036, Dst Port: 587, Seq: 29, Ack: 350, Len: 26",
+        "Simple Mail Transfer Protocol",
+        "Username: c251YWt5ZzMza0Bhb2wuY29t"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，显示包列表第 135-140 行（已选中 Frame 135 为 SMTP DATA 起始包），下方协议树显示 Frame/Ethernet/IPv4/TCP/SMTP 分层，最底部为十六进制字节视图，DATA 命令开始传输邮件正文。",
+      "fields": [
+        {
+          "name": "Frame",
+          "value": "Frame 135: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)"
+        },
+        {
+          "name": "Ethernet Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet Dst",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "IPv4 Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IPv4 Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "TCP Src Port",
+          "value": "1038"
+        },
+        {
+          "name": "TCP Dst Port",
+          "value": "587"
+        },
+        {
+          "name": "TCP Seq",
+          "value": "136"
+        },
+        {
+          "name": "TCP Ack",
+          "value": "415"
+        },
+        {
+          "name": "TCP Len",
+          "value": "6"
+        },
+        {
+          "name": "Protocol",
+          "value": "Simple Mail Transfer Protocol"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "DATA"
+      ],
+      "raw_lines": [
+        "135 243.775217 192.168.1.159 64.12.102.142 SMTP 60 C: DATA",
+        "136 243.775681 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=415 Ack=142 Win=64240 Len=0",
+        "137 243.884497 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "138 243.886726 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes",
+        "139 243.887297 64.12.102.142 192.168.1.159 TCP 54 587 → 1038 [ACK] Seq=471 Ack=1602 Win=64240 Len=0",
+        "140 243.887693 192.168.1.159 64.12.102.142 SMTP 1514 C: DATA fragment, 1460 bytes",
+        "> Frame 135: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)",
+        "> Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: VMware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "> Internet Protocol Version 4, Src: 192.168.1.159, Dst: 64.12.102.142",
+        "> Transmission Control Protocol, Src Port: 1038, Dst Port: 587, Seq: 136, Ack: 415, Len: 6",
+        "> Simple Mail Transfer Protocol",
+        "0000  00 0c 29 9b ee 14 00 21  70 4d 4f ae 08 00 45 00   ..)...! pMO...E."
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "wireshark_smtp",
+      "visible_summary": "记事本中 DATA1.eml 标签页高亮，显示 SMTP 会话末尾：一封主题为「Sorry-- I can't do lunch next week」的邮件正文（纯文本 + HTML 两个 part），末尾出现 \".\"、250 OK、QUIT、221 SERVICE CLOSING CHANNEL。",
+      "fields": [
+        {
+          "name": "NextPart boundary 1",
+          "value": "------=_NextPart_000_0006_01CA497C.3E4B6020"
+        },
+        {
+          "name": "Content-Type (HTML)",
+          "value": "text/html; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (HTML)",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "DOCTYPE",
+          "value": "HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\""
+        },
+        {
+          "name": "META GENERATOR",
+          "value": "MSHTML 6.00.2900.2853"
+        },
+        {
+          "name": "BODY bgColor",
+          "value": "#ffffff"
+        },
+        {
+          "name": "FONT",
+          "value": "Arial size=2"
+        },
+        {
+          "name": "SMTP Response",
+          "value": "250 OK"
+        },
+        {
+          "name": "SMTP Client",
+          "value": "QUIT"
+        },
+        {
+          "name": "SMTP Response",
+          "value": "221 SERVICE CLOSING CHANNEL"
+        },
+        {
+          "name": "Editor status bar - line",
+          "value": "行 60，列 69"
+        },
+        {
+          "name": "Editor status bar - chars",
+          "value": "68 个字符，共 1,951 个"
+        },
+        {
+          "name": "Editor status bar - format",
+          "value": "纯文本"
+        },
+        {
+          "name": "Editor status bar - encoding",
+          "value": "UTF-8 / Unix (LF)"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "DATA1.eml",
+        "DATA2.eml",
+        "DATA3.txt"
+      ],
+      "smtp_commands": [
+        "QUIT"
+      ],
+      "raw_lines": [
+        "Sorry-- I can't do lunch next week after all. Heading out of town. =",
+        "Another time! -Ann",
+        "------=_NextPart_000_0006_01CA497C.3E4B6020",
+        "Content-Type: text/html;",
+        "charset=\"iso-8859-1\"",
+        "Content-Transfer-Encoding: quoted-printable",
+        "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">",
+        "<META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>",
+        "<DIV><FONT face=3DArial size=3D2>Sorry-- I can't do lunch next week =after all.=20",
+        "Heading out of town. Another time! -Ann</FONT></DIV></BODY></HTML>",
+        ".",
+        "250 OK"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "wireshark_follow",
+      "visible_summary": "记事本 DATA2.eml 标签页，显示 SMTP DATA 阶段原文：邮件明文正文（Ann 的约会邀请：携带假护照与泳装），随后是一段 HTML 版本以及附件 secretrendezvous.docx（application/octet-stream，base64 编码）的 MIME 头。",
+      "fields": [
+        {
+          "name": "Email plaintext",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address =attached. love, Ann"
+        },
+        {
+          "name": "NextPart boundary 1",
+          "value": "------=_NextPart_001_000E_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "Content-Type (HTML)",
+          "value": "text/html; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (HTML)",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "DOCTYPE",
+          "value": "HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\""
+        },
+        {
+          "name": "META GENERATOR",
+          "value": "MSHTML 6.00.2900.2853"
+        },
+        {
+          "name": "BODY bgColor",
+          "value": "#ffffff"
+        },
+        {
+          "name": "FONT",
+          "value": "Arial size=2"
+        },
+        {
+          "name": "NextPart boundary 2 (attachment)",
+          "value": "------=_NextPart_000_000D_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "Content-Type (attachment)",
+          "value": "application/octet-stream; name=\"secretrendezvous.docx\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (attachment)",
+          "value": "base64"
+        },
+        {
+          "name": "Content-Disposition",
+          "value": "attachment; filename=\"secretrendezvous.docx\""
+        },
+        {
+          "name": "Editor status bar - line",
+          "value": "行 91，列 34"
+        },
+        {
+          "name": "Editor status bar - chars",
+          "value": "282,584 个字符"
+        },
+        {
+          "name": "Editor status bar - encoding",
+          "value": "纯文本 100% Unix (LF) UTF-8"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "DATA1.eml",
+        "DATA2.eml",
+        "DATA3.txt",
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address =",
+        "attached. love, Ann",
+        "------=_NextPart_001_000E_01CA497C.9DEC1E70",
+        "Content-Type: text/html;",
+        "charset=\"iso-8859-1\"",
+        "Content-Transfer-Encoding: quoted-printable",
+        "<META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>",
+        "<DIV><FONT face=3DArial size=3D2>Hi sweetheart! Bring your fake passport =and a=20",
+        "bathing suit. Address attached. love, Ann</FONT></DIV></BODY></HTML>",
+        "------=_NextPart_000_000D_01CA497C.9DEC1E70",
+        "Content-Type: application/octet-stream;",
+        "name=\"secretrendezvous.docx\""
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "wireshark_or_terminal",
+      "visible_summary": "Windows 命令行中运行的 Python 交互式解释器：上方先因 PermissionError 写入 secretrendezvous.docx 失败，随后切换到 base64 解码脚本，读取 D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt，提取 [file content begin]/[file content end] 之间 b",
+      "fields": [
+        {
+          "name": "Warning 1",
+          "value": "<python-input-0>:4: SyntaxWarning: invalid escape sequence '\\D'"
+        },
+        {
+          "name": "Traceback file",
+          "value": "<python-input-0>, line 16, in <module>"
+        },
+        {
+          "name": "Traceback line",
+          "value": "with open('secretrendezvous.docx','wb') as f:"
+        },
+        {
+          "name": "Exception",
+          "value": "PermissionError: [Errno 13] Permission denied: 'secretrendezvous.docx'"
+        },
+        {
+          "name": "Import",
+          "value": "import base64"
+        },
+        {
+          "name": "Source file path",
+          "value": "D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt"
+        },
+        {
+          "name": "Source mode",
+          "value": "'r'"
+        },
+        {
+          "name": "start_marker",
+          "value": "\"[file content begin]\""
+        },
+        {
+          "name": "end_marker",
+          "value": "\"[file content end]\""
+        },
+        {
+          "name": "Decode function",
+          "value": "base64.b64decode(base64_data)"
+        },
+        {
+          "name": "Output file path",
+          "value": "D:\\Digital forensics technology\\取证实验材料\\实验4\\secretrendezvous.docx"
+        },
+        {
+          "name": "Output mode",
+          "value": "'wb'"
+        },
+        {
+          "name": "Result message",
+          "value": "文件已保存为：secretrendezvous.docx"
+        },
+        {
+          "name": "Warning 2",
+          "value": "<python-input-1>:4: SyntaxWarning: invalid escape sequence '\\D'"
+        },
+        {
+          "name": "Warning 3",
+          "value": "<python-input-1>:16: SyntaxWarning: invalid escape sequence '\\D'"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "DATA2.txt",
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<python-input-0>:4: SyntaxWarning: invalid escape sequence '\\D'",
+        "Traceback (most recent call last):",
+        "File \"<python-input-0>\", line 16, in <module>",
+        "with open('secretrendezvous.docx','wb') as f:",
+        "PermissionError: [Errno 13] Permission denied: 'secretrendezvous.docx'",
+        ">>> import base64",
+        "... # 从文件读取Base64内容（或直接复制到变量）",
+        "... with open('D:\\Digital forensics technology\\取证实验材料\\实验4\\DATA2.txt', 'r') as f:",
+        "...     content = f.read()",
+        "... # 提取 Base64 部分（标记之间的内容）",
+        "... start_marker = \"[file content begin]\"",
+        "... base64_data = content[start_idx:end_idx].strip()"
+      ]
+    },
+    {
+      "figure": "图11",
+      "scene": "map",
+      "visible_summary": "Google Maps 截图：上方文字\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"；地图聚焦墨西哥 Playa del Carmen，信息气泡显示 Playa del Carmen 地址 (1 Av. Constituyentes 1 Calle 10 x",
+      "fields": [
+        {
+          "name": "Header text",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "Map view modes",
+          "value": "Map | Satellite | Terrain"
+        },
+        {
+          "name": "Place name",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "Reviews",
+          "value": "36 reviews"
+        },
+        {
+          "name": "Street address",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida"
+        },
+        {
+          "name": "City/Postal",
+          "value": "Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "Phone",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "Bubble links",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit"
+        },
+        {
+          "name": "Visible streets",
+          "value": "115 Av. Nte, 22 Nte, Constituyentes, 26 Nte, 85 Av. Nte, Benito Juárez, 20 Avenida Norte"
+        },
+        {
+          "name": "Map labels",
+          "value": "Misión del Carmen, Mundo Hábitat, Galaxia del Carmen, Sac Pacal, Tonokú/Zazil-ha, Ejidal"
+        },
+        {
+          "name": "Scale",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "Attribution",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "More...   Map   Satellite   Terrain",
+        "Playa del Carmen",
+        "★★★☆☆ 36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send · Edit",
+        "115 Av. Nte   22 Nte   26 Nte   Constituyentes   85 Av. Nte",
+        "2000 ft",
+        "1 km"
+      ]
+    }
+  ]
+}

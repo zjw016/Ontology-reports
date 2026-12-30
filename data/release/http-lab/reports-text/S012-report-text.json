@@ -1,0 +1,499 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S012",
+  "student_name": "S012",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP网络数据流逆向分析实验\n一、实验目的\n1.掌握使用 Wireshark 对明文 HTTP 抓包进行会话定位、对象导出与内容还原的基本方法。\n2.理解钓鱼站点在流量中的典型表现：可疑域名、仿冒登录页、表单凭据外泄、登录后欺诈文案。\n3.学会从 PCAP 中还原 HTML 页面，核对页面标题，并对导出对象计算 MD5，形成可复核的取证结论。\n4.能根据 HTTP 请求／响应与 POST 表单字段，还原用户在钓鱼页上的关键操作链条，并用截图与文字说明支撑结论。\n二、实验要求\n1.独立完成：须基于给定 PCAP 自行分析；禁止直接抄袭他人报告答案而无过程截图。\n2.工具使用：以 Wireshark 为主；可用记事本／浏览器（建议离线/隔离环境）查看导出的 HTML；可用系统自带工具计算 MD5。\n3.安全与伦理：本实验材料为公开教学用模拟流量，含演示用账号密码；不得将导出页面在联网环境打开或访问真实钓鱼域名；报告中的凭证仅用于本实验说明。\n4.报告规范：\n按实验过程各步骤顺序书写，每题须有对应过程截图（过滤条件、跟流、Export Objects、哈希命令、页面内容等）。截图须清晰可读，关键字段可用红框标注。文末单独给出实验结果／答案汇总表。 评分侧重过程分看操作是否可复核（能否看出你如何得到该结论）；答案分看 5 道题结论是否正确、完整。\n围绕以下问题展开调查，提取相关证据\n（1）钓鱼站点的 HTTP Host 域名是什么？\n（2）受害者打开的钓鱼登录页，其 HTML 的 <title>标题是什么？\n（3）可以在PCAP中提取几张PNG的图片？\n（4）受害者提交登录表单时，填写的账号（邮箱）与密码分别是什么？\n（5）登录后账户摘要页向用户展示的“账户受限”相关文案是什么？\n三、实验材料\n案件背景（简述）：某内网主机访问了一个仿冒支付（PayPal 风格）的网站。流量为 HTTP 明文。请你作为取证分析员，从抓包中还原钓鱼域名、登录页信息、用户提交的凭证，以及登录后诱导用户的「账户受限」文案。\n网络数据流文件：Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n实验过程\n第1题：追踪网络数据流文件的HTTP流，查看Host；\n第2题：在HTTP流中定位<title>；\n将该仿冒登录页保存到本地后用浏览器打开：\n用certutil命令计算MD5：\ncertutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n第3题：过滤HTTP流，筛选png格式数据；\n第4题：\n找到POST请求分组并追踪流\n找到登录账号／密码字段：\n第5题：在http过滤的报文列表中，找到GET/myaccount这条请求，这是登录成功后跳转的账户详情页面，追踪对应的相应报文（状态码200OK）,并保存html文件\n实验结果汇总表（须填写）：\n题号\n调查内容\n你的结论\n1\n钓鱼站点域名（Host）\nwww.paypalaccountsloginn.myddns.com\n2\n登录页 HTML 标题\nLog in to your PayPal account\n3\nPNG的图片的数量\n2\n4\n登录账号／密码\nronald.mcdonald@mcdonalds.com／\nimahappyclown\n5\n账户受限相关文案\nYour account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "fused_document_text": "实验过程\n\n第1题：追踪网络数据流文件的HTTP流，查看Host；\n\n[图1 截图] Wireshark HTTP stream view shows a GET request to a PayPal-related host and an HTTP/1.1 200 OK response containing HTML.\n  display_filter: tcp.stream eq 0\n  request_method_and_path: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountsloginn.myddns.com\n  status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:28 GMT\n  Server: Apache\n  Content-Type: text/html; charset=UTF-8\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) li\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsloginn.myddns.com\n  > Connection: Keep-Alive\n  > HTTP/1.1 200 OK\n  > Server: Apache\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <html lang=\"en\" class=\"no-js lower-than-ie9 ie\">\n\n第2题：在HTTP流中定位<title>；\n\n[图2 截图] Wireshark HTTP stream view displays HTML source, with the page title highlighted as a PayPal login page.\n  title: Log in to your PayPal account\n  meta charset: utf-8\n  application-name: PayPal\n  msapplication-task: name=My Account;\n  msapplication-task: name=Send Money;\n  > <html lang=\"en\" class=\"no-js lower-than-ie9 ie\">\n  > <html lang=\"en\" class=\"no-js lower-than-ie10 ie\">\n  > <!--Script info: script: node, template: , date: Jul 3,\n  > 2016 17:28:47 -07:00, country: US, language: en web version: content ve\n  > <meta charset=\"utf-8\">\n  > <title>Log in to your PayPal account</title>\n  > <meta name=\"application-name\" content=\"PayPal\">\n  > <meta name=\"msapplication-task\" content=\"name=My Account;\n  > action-uri:https://www.paypal.com/us/cgi-bin/webscr?cmd=_account;icon-uri\n  > <meta name=\"msapplication-task\" content=\"name=Send Money;\n  > action-uri:https://www.paypal.com/us/cgi-bin/webscr?cmd=send-money-tran\n\n将该仿冒登录页保存到本地后用浏览器打开：\n\n[图3 截图] PayPal login page with email and password fields, a Log In button, sign-up option, and footer links.\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n  > Contact Us\n  > Privacy\n  > Legal\n  > Worldwide\n\n用certutil命令计算MD5：\n\ncertutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n\n[图4 截图] Windows Command Prompt uses certutil to calculate the MD5 hash of a saved HTML text document.\n  command: certutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n  file: D:\\xiong\\Documents\\a课程\\新建 Text Document.html\n  algorithm: md5\n  MD5 hash: c4a6865fe57f77d3342bbb9d7c84b1eb\n  status: CertUtil: -hashfile 命令成功完成。\n  MD5: c4a6865fe57f77d3342bbb9d7c84b1eb\n  文件名: 新建 Text Document.html\n  > Microsoft Windows [版本 10.0.22631.6199]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\雄>certutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n  > MD5 的 D:\\xiong\\Documents\\a课程\\新建 Text Document.html 哈希:\n  > c4a6865fe57f77d3342bbb9d7c84b1eb\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\雄>\n\n第3题：过滤HTTP流，筛选png格式数据；\n\n[图5 截图] Wireshark packet list filtered by the display filter 'png', showing two HTTP 200 responses associated with PNG.\n  display_filter: png\n  packet_count: 2\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  文件名: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  > png\n  > 964 36.264865 116.203.71.114 10.6.29.101 HTTP 187 HTTP/1.1 200 OK (PNG)\n  > 1335 36.824267 116.203.71.114 10.6.29.101 HTTP 390 HTTP/1.1 200 OK (PNG)\n\n[图6 截图] A small cropped image shows the PayPal logo on a white background.\n  > PayPal\n\n[图7 截图] A cropped web interface shows language flags, navigation icons, and a visible “DEER” label near the lower right.\n  language flags: United States, Canada, Mexico, United Kingdom, Australia\n  label: DEER\n  > United States flag\n  > Canada flag\n  > Mexico flag\n  > United Kingdom flag\n  > Australia flag\n  > DEER\n\n第4题：\n\n找到POST请求分组并追踪流\n\n[图8 截图] Wireshark packet list showing TCP and HTTP traffic between 10.6.29.101 and 116.203.71.114, including a POST request and response.\n  display filter: tcp.stream eq 20\n  selected source: 10.6.29.101\n  selected destination: 116.203.71.114\n  selected protocol: HTTP\n  selected length: 1259\n  selected request: POST /webapps/b68f0/webscr?cm\n  > No. | Time | Source | Destination | Protocol | Length | Info\n  > 620 31.532762 10.6.29.101 116.203.71.114 TCP 66 49262 -> 80 [SYN] Seq=0 Win=81\n  > 622 31.859704 116.203.71.114 10.6.29.101 TCP 58 80 -> 49262 [SYN, ACK] Seq=0 A\n  > 624 31.860420 10.6.29.101 116.203.71.114 TCP 54 49262 -> 80 [ACK] Seq=1 Ack=1\n  > 625 31.860614 10.6.29.101 116.203.71.114 TCP 1286 49262 -> 80 [PSH, ACK] Seq=1 A\n  > 626 31.860714 116.203.71.114 10.6.29.101 TCP 54 80 -> 49262 [ACK] Seq=1 Ack=12\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/webscr?cm\n  > 628 31.861021 116.203.71.114 10.6.29.101 TCP 54 80 -> 49262 [ACK] Seq=1 Ack=24\n  > 635 34.318403 116.203.71.114 10.6.29.101 TCP 1514 80 -> 49262 [ACK] Seq=1 Ack=24\n  > 636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/html)\n  > 637 34.318641 10.6.29.101 116.203.71.114 TCP 54 49262 -> 80 [ACK] Seq=2438 Ack\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ht\n\n找到登录账号／密码字段：\n\n[图9 截图] A dark follow-stream view displays a URL-encoded HTTP form body with PayPal login parameters and user-agent information.\n  login_email: ronald.mcdonald@mcdonalds.com\n  login_password: imanhappyclown\n  btnLogin: Login\n  locale: en_US\n  processSignin: main\n  tcs: main\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > login_email=ronald.mcdonald@mcdonalds.com\n  > login_password=imanhappyclown\n  > btnLogin=Login\n  > locale.x=en_US\n  > processSignin=main\n  > tcs=main\n  > gpv_c43=main\n  > gpv_events=no\n  > UnifiedLoginNodeWeb\n  > login-captcha\n\n第5题：在http过滤的报文列表中，找到GET/myaccount这条请求，这是登录成功后跳转的账户详情页面，追踪对应的相应报文（状态码200OK）,并保存html文件\n\n[图10 截图] Wireshark follow-stream and packet-detail panes display an HTTP/1.1 response, headers, and the beginning of an HTML document.\n  display filter: tcp.stream eq 20\n  HTTP status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:03:03 GMT\n  Server: Apache\n  Keep-Alive: timeout=5, max=93\n  Connection: Keep-Alive\n  Transfer-Encoding: chunked\n  Content-Type: text/html; charset=UTF-8\n  HTML title: Summary Limited\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:03 GMT\n  > Server: Apache\n  > Keep-Alive: timeout=5, max=93\n  > Connection: Keep-Alive\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n  > <html lang=\"en\">\n  > <title>&RhO;ay&RhO;al: Summary Limited</title>\n  > <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  > 9客户端分组, 9服务器分组, 17 turn(s).\n\n[图11 截图] A browser displays a saved PayPal page titled “PayPal: Summary Limited” with an account-limitation notice.\n  browser tab: PayPal: Summary Limited\n  file path: D:/xiong/Documents/ai课程/新建%20Text%20Document2.html\n  section heading: Account Limited\n  page title: PayPal: Summary Limited\n  文件名: 新建%20Text%20Document2.html\n  > PayPal: Summary Limited\n  > 文件 D:/xiong/Documents/ai课程/新建%20Text%20Document2.html\n  > Summary\n  > Log Out\n  > Account Limited\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > We recently reviewed your account, and we need more information to help us provide you with secure service.\n  > Until we can collect this information, your access to sensitive account features will be limited.\n  > We would like to restore your access as soon as possible, and we apologize for the inconvenience.\n  > Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds.\n\n实验结果汇总表（须填写）：\n\n题号\n\n调查内容\n\n你的结论\n\n1\n\n钓鱼站点域名（Host）\n\nwww.paypalaccountsloginn.myddns.com\n\n2\n\n登录页 HTML 标题\n\nLog in to your PayPal account\n\n3\n\nPNG的图片的数量\n\n2\n\n4\n\n登录账号／密码\n\nronald.mcdonald@mcdonalds.com／\n\nimahappyclown\n\n5\n\n账户受限相关文案\n\nYour account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "process_section_text": "实验过程\n\n第1题：追踪网络数据流文件的HTTP流，查看Host；\n\n[图1 截图] Wireshark HTTP stream view shows a GET request to a PayPal-related host and an HTTP/1.1 200 OK response containing HTML.\n  display_filter: tcp.stream eq 0\n  request_method_and_path: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountsloginn.myddns.com\n  status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:28 GMT\n  Server: Apache\n  Content-Type: text/html; charset=UTF-8\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) li\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsloginn.myddns.com\n  > Connection: Keep-Alive\n  > HTTP/1.1 200 OK\n  > Server: Apache\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <html lang=\"en\" class=\"no-js lower-than-ie9 ie\">\n\n第2题：在HTTP流中定位<title>；\n\n[图2 截图] Wireshark HTTP stream view displays HTML source, with the page title highlighted as a PayPal login page.\n  title: Log in to your PayPal account\n  meta charset: utf-8\n  application-name: PayPal\n  msapplication-task: name=My Account;\n  msapplication-task: name=Send Money;\n  > <html lang=\"en\" class=\"no-js lower-than-ie9 ie\">\n  > <html lang=\"en\" class=\"no-js lower-than-ie10 ie\">\n  > <!--Script info: script: node, template: , date: Jul 3,\n  > 2016 17:28:47 -07:00, country: US, language: en web version: content ve\n  > <meta charset=\"utf-8\">\n  > <title>Log in to your PayPal account</title>\n  > <meta name=\"application-name\" content=\"PayPal\">\n  > <meta name=\"msapplication-task\" content=\"name=My Account;\n  > action-uri:https://www.paypal.com/us/cgi-bin/webscr?cmd=_account;icon-uri\n  > <meta name=\"msapplication-task\" content=\"name=Send Money;\n  > action-uri:https://www.paypal.com/us/cgi-bin/webscr?cmd=send-money-tran\n\n将该仿冒登录页保存到本地后用浏览器打开：\n\n[图3 截图] PayPal login page with email and password fields, a Log In button, sign-up option, and footer links.\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n  > Contact Us\n  > Privacy\n  > Legal\n  > Worldwide\n\n用certutil命令计算MD5：\n\ncertutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n\n[图4 截图] Windows Command Prompt uses certutil to calculate the MD5 hash of a saved HTML text document.\n  command: certutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n  file: D:\\xiong\\Documents\\a课程\\新建 Text Document.html\n  algorithm: md5\n  MD5 hash: c4a6865fe57f77d3342bbb9d7c84b1eb\n  status: CertUtil: -hashfile 命令成功完成。\n  MD5: c4a6865fe57f77d3342bbb9d7c84b1eb\n  文件名: 新建 Text Document.html\n  > Microsoft Windows [版本 10.0.22631.6199]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\雄>certutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5\n  > MD5 的 D:\\xiong\\Documents\\a课程\\新建 Text Document.html 哈希:\n  > c4a6865fe57f77d3342bbb9d7c84b1eb\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\雄>\n\n第3题：过滤HTTP流，筛选png格式数据；\n\n[图5 截图] Wireshark packet list filtered by the display filter 'png', showing two HTTP 200 responses associated with PNG.\n  display_filter: png\n  packet_count: 2\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  文件名: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  > png\n  > 964 36.264865 116.203.71.114 10.6.29.101 HTTP 187 HTTP/1.1 200 OK (PNG)\n  > 1335 36.824267 116.203.71.114 10.6.29.101 HTTP 390 HTTP/1.1 200 OK (PNG)\n\n[图6 截图] A small cropped image shows the PayPal logo on a white background.\n  > PayPal\n\n[图7 截图] A cropped web interface shows language flags, navigation icons, and a visible “DEER” label near the lower right.\n  language flags: United States, Canada, Mexico, United Kingdom, Australia\n  label: DEER\n  > United States flag\n  > Canada flag\n  > Mexico flag\n  > United Kingdom flag\n  > Australia flag\n  > DEER\n\n第4题：\n\n找到POST请求分组并追踪流\n\n[图8 截图] Wireshark packet list showing TCP and HTTP traffic between 10.6.29.101 and 116.203.71.114, including a POST request and response.\n  display filter: tcp.stream eq 20\n  selected source: 10.6.29.101\n  selected destination: 116.203.71.114\n  selected protocol: HTTP\n  selected length: 1259\n  selected request: POST /webapps/b68f0/webscr?cm\n  > No. | Time | Source | Destination | Protocol | Length | Info\n  > 620 31.532762 10.6.29.101 116.203.71.114 TCP 66 49262 -> 80 [SYN] Seq=0 Win=81\n  > 622 31.859704 116.203.71.114 10.6.29.101 TCP 58 80 -> 49262 [SYN, ACK] Seq=0 A\n  > 624 31.860420 10.6.29.101 116.203.71.114 TCP 54 49262 -> 80 [ACK] Seq=1 Ack=1\n  > 625 31.860614 10.6.29.101 116.203.71.114 TCP 1286 49262 -> 80 [PSH, ACK] Seq=1 A\n  > 626 31.860714 116.203.71.114 10.6.29.101 TCP 54 80 -> 49262 [ACK] Seq=1 Ack=12\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/webscr?cm\n  > 628 31.861021 116.203.71.114 10.6.29.101 TCP 54 80 -> 49262 [ACK] Seq=1 Ack=24\n  > 635 34.318403 116.203.71.114 10.6.29.101 TCP 1514 80 -> 49262 [ACK] Seq=1 Ack=24\n  > 636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/html)\n  > 637 34.318641 10.6.29.101 116.203.71.114 TCP 54 49262 -> 80 [ACK] Seq=2438 Ack\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ht\n\n找到登录账号／密码字段：\n\n[图9 截图] A dark follow-stream view displays a URL-encoded HTTP form body with PayPal login parameters and user-agent information.\n  login_email: ronald.mcdonald@mcdonalds.com\n  login_password: imanhappyclown\n  btnLogin: Login\n  locale: en_US\n  processSignin: main\n  tcs: main\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > login_email=ronald.mcdonald@mcdonalds.com\n  > login_password=imanhappyclown\n  > btnLogin=Login\n  > locale.x=en_US\n  > processSignin=main\n  > tcs=main\n  > gpv_c43=main\n  > gpv_events=no\n  > UnifiedLoginNodeWeb\n  > login-captcha\n\n第5题：在http过滤的报文列表中，找到GET/myaccount这条请求，这是登录成功后跳转的账户详情页面，追踪对应的相应报文（状态码200OK）,并保存html文件\n\n[图10 截图] Wireshark follow-stream and packet-detail panes display an HTTP/1.1 response, headers, and the beginning of an HTML document.\n  display filter: tcp.stream eq 20\n  HTTP status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:03:03 GMT\n  Server: Apache\n  Keep-Alive: timeout=5, max=93\n  Connection: Keep-Alive\n  Transfer-Encoding: chunked\n  Content-Type: text/html; charset=UTF-8\n  HTML title: Summary Limited\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:03 GMT\n  > Server: Apache\n  > Keep-Alive: timeout=5, max=93\n  > Connection: Keep-Alive\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n  > <html lang=\"en\">\n  > <title>&RhO;ay&RhO;al: Summary Limited</title>\n  > <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  > 9客户端分组, 9服务器分组, 17 turn(s).\n\n[图11 截图] A browser displays a saved PayPal page titled “PayPal: Summary Limited” with an account-limitation notice.\n  browser tab: PayPal: Summary Limited\n  file path: D:/xiong/Documents/ai课程/新建%20Text%20Document2.html\n  section heading: Account Limited\n  page title: PayPal: Summary Limited\n  文件名: 新建%20Text%20Document2.html\n  > PayPal: Summary Limited\n  > 文件 D:/xiong/Documents/ai课程/新建%20Text%20Document2.html\n  > Summary\n  > Log Out\n  > Account Limited\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > We recently reviewed your account, and we need more information to help us provide you with secure service.\n  > Until we can collect this information, your access to sensitive account features will be limited.\n  > We would like to restore your access as soon as possible, and we apologize for the inconvenience.\n  > Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds.",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark HTTP stream view shows a GET request to a PayPal-related host and an HTTP/1.1 200 OK response containing HTML.",
+      "fields": [
+        {
+          "name": "display_filter",
+          "value": "tcp.stream eq 0"
+        },
+        {
+          "name": "request_method_and_path",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsloginn.myddns.com"
+        },
+        {
+          "name": "status",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 29 Jun 2019 00:02:28 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "GET /webapps/b68f0/websrc HTTP/1.1",
+        "Accept: text/html, application/xhtml+xml, */*",
+        "Accept-Language: en-US",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) li",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountsloginn.myddns.com",
+        "Connection: Keep-Alive",
+        "HTTP/1.1 200 OK",
+        "Server: Apache",
+        "Transfer-Encoding: chunked",
+        "Content-Type: text/html; charset=UTF-8",
+        "<html lang=\"en\" class=\"no-js lower-than-ie9 ie\">"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark HTTP stream view displays HTML source, with the page title highlighted as a PayPal login page.",
+      "fields": [
+        {
+          "name": "title",
+          "value": "Log in to your PayPal account"
+        },
+        {
+          "name": "meta charset",
+          "value": "utf-8"
+        },
+        {
+          "name": "application-name",
+          "value": "PayPal"
+        },
+        {
+          "name": "msapplication-task",
+          "value": "name=My Account;"
+        },
+        {
+          "name": "msapplication-task",
+          "value": "name=Send Money;"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<html lang=\"en\" class=\"no-js lower-than-ie9 ie\">",
+        "<html lang=\"en\" class=\"no-js lower-than-ie10 ie\">",
+        "<!--Script info: script: node, template: , date: Jul 3,",
+        "2016 17:28:47 -07:00, country: US, language: en web version: content ve",
+        "<meta charset=\"utf-8\">",
+        "<title>Log in to your PayPal account</title>",
+        "<meta name=\"application-name\" content=\"PayPal\">",
+        "<meta name=\"msapplication-task\" content=\"name=My Account;",
+        "action-uri:https://www.paypal.com/us/cgi-bin/webscr?cmd=_account;icon-uri",
+        "<meta name=\"msapplication-task\" content=\"name=Send Money;",
+        "action-uri:https://www.paypal.com/us/cgi-bin/webscr?cmd=send-money-tran"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "mail_client",
+      "visible_summary": "PayPal login page with email and password fields, a Log In button, sign-up option, and footer links.",
+      "fields": [
+        {
+          "name": "Email",
+          "value": ""
+        },
+        {
+          "name": "Password",
+          "value": ""
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal",
+        "Email",
+        "Password",
+        "Log In",
+        "Having trouble logging in?",
+        "Sign Up",
+        "Contact Us",
+        "Privacy",
+        "Legal",
+        "Worldwide"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "md5_tool",
+      "visible_summary": "Windows Command Prompt uses certutil to calculate the MD5 hash of a saved HTML text document.",
+      "fields": [
+        {
+          "name": "command",
+          "value": "certutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5"
+        },
+        {
+          "name": "file",
+          "value": "D:\\xiong\\Documents\\a课程\\新建 Text Document.html"
+        },
+        {
+          "name": "algorithm",
+          "value": "md5"
+        },
+        {
+          "name": "MD5 hash",
+          "value": "c4a6865fe57f77d3342bbb9d7c84b1eb"
+        },
+        {
+          "name": "status",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "c4a6865fe57f77d3342bbb9d7c84b1eb"
+      ],
+      "filenames": [
+        "新建 Text Document.html"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Microsoft Windows [版本 10.0.22631.6199]",
+        "(c) Microsoft Corporation。保留所有权利。",
+        "C:\\Users\\雄>certutil -hashfile \"D:\\xiong\\Documents\\a课程\\新建 Text Document.html\" md5",
+        "MD5 的 D:\\xiong\\Documents\\a课程\\新建 Text Document.html 哈希:",
+        "c4a6865fe57f77d3342bbb9d7c84b1eb",
+        "CertUtil: -hashfile 命令成功完成。",
+        "C:\\Users\\雄>"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "filter",
+      "visible_summary": "Wireshark packet list filtered by the display filter 'png', showing two HTTP 200 responses associated with PNG.",
+      "fields": [
+        {
+          "name": "display_filter",
+          "value": "png"
+        },
+        {
+          "name": "packet_count",
+          "value": "2"
+        },
+        {
+          "name": "capture_file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "png",
+        "964 36.264865 116.203.71.114 10.6.29.101 HTTP 187 HTTP/1.1 200 OK (PNG)",
+        "1335 36.824267 116.203.71.114 10.6.29.101 HTTP 390 HTTP/1.1 200 OK (PNG)"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "other",
+      "visible_summary": "A small cropped image shows the PayPal logo on a white background.",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "other",
+      "visible_summary": "A cropped web interface shows language flags, navigation icons, and a visible “DEER” label near the lower right.",
+      "fields": [
+        {
+          "name": "language flags",
+          "value": "United States, Canada, Mexico, United Kingdom, Australia"
+        },
+        {
+          "name": "label",
+          "value": "DEER"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "United States flag",
+        "Canada flag",
+        "Mexico flag",
+        "United Kingdom flag",
+        "Australia flag",
+        "DEER"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list showing TCP and HTTP traffic between 10.6.29.101 and 116.203.71.114, including a POST request and response.",
+      "fields": [
+        {
+          "name": "display filter",
+          "value": "tcp.stream eq 20"
+        },
+        {
+          "name": "selected source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "selected protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected length",
+          "value": "1259"
+        },
+        {
+          "name": "selected request",
+          "value": "POST /webapps/b68f0/webscr?cm"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "No. | Time | Source | Destination | Protocol | Length | Info",
+        "620 31.532762 10.6.29.101 116.203.71.114 TCP 66 49262 -> 80 [SYN] Seq=0 Win=81",
+        "622 31.859704 116.203.71.114 10.6.29.101 TCP 58 80 -> 49262 [SYN, ACK] Seq=0 A",
+        "624 31.860420 10.6.29.101 116.203.71.114 TCP 54 49262 -> 80 [ACK] Seq=1 Ack=1",
+        "625 31.860614 10.6.29.101 116.203.71.114 TCP 1286 49262 -> 80 [PSH, ACK] Seq=1 A",
+        "626 31.860714 116.203.71.114 10.6.29.101 TCP 54 80 -> 49262 [ACK] Seq=1 Ack=12",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/webscr?cm",
+        "628 31.861021 116.203.71.114 10.6.29.101 TCP 54 80 -> 49262 [ACK] Seq=1 Ack=24",
+        "635 34.318403 116.203.71.114 10.6.29.101 TCP 1514 80 -> 49262 [ACK] Seq=1 Ack=24",
+        "636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/html)",
+        "637 34.318641 10.6.29.101 116.203.71.114 TCP 54 49262 -> 80 [ACK] Seq=2438 Ack",
+        "638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ht"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "follow_stream",
+      "visible_summary": "A dark follow-stream view displays a URL-encoded HTTP form body with PayPal login parameters and user-agent information.",
+      "fields": [
+        {
+          "name": "login_email",
+          "value": "ronald.mcdonald@mcdonalds.com"
+        },
+        {
+          "name": "login_password",
+          "value": "imanhappyclown"
+        },
+        {
+          "name": "btnLogin",
+          "value": "Login"
+        },
+        {
+          "name": "locale",
+          "value": "en_US"
+        },
+        {
+          "name": "processSignin",
+          "value": "main"
+        },
+        {
+          "name": "tcs",
+          "value": "main"
+        }
+      ],
+      "emails": [
+        "ronald.mcdonald@mcdonalds.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "login_email=ronald.mcdonald@mcdonalds.com",
+        "login_password=imanhappyclown",
+        "btnLogin=Login",
+        "locale.x=en_US",
+        "processSignin=main",
+        "tcs=main",
+        "gpv_c43=main",
+        "gpv_events=no",
+        "UnifiedLoginNodeWeb",
+        "login-captcha"
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark follow-stream and packet-detail panes display an HTTP/1.1 response, headers, and the beginning of an HTML document.",
+      "fields": [
+        {
+          "name": "display filter",
+          "value": "tcp.stream eq 20"
+        },
+        {
+          "name": "HTTP status",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 29 Jun 2019 00:03:03 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Keep-Alive",
+          "value": "timeout=5, max=93"
+        },
+        {
+          "name": "Connection",
+          "value": "Keep-Alive"
+        },
+        {
+          "name": "Transfer-Encoding",
+          "value": "chunked"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "HTML title",
+          "value": "Summary Limited"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:03:03 GMT",
+        "Server: Apache",
+        "Keep-Alive: timeout=5, max=93",
+        "Connection: Keep-Alive",
+        "Transfer-Encoding: chunked",
+        "Content-Type: text/html; charset=UTF-8",
+        "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">",
+        "<html lang=\"en\">",
+        "<title>&RhO;ay&RhO;al: Summary Limited</title>",
+        "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">",
+        "9客户端分组, 9服务器分组, 17 turn(s)."
+      ]
+    },
+    {
+      "figure": "图11",
+      "scene": "document_view",
+      "visible_summary": "A browser displays a saved PayPal page titled “PayPal: Summary Limited” with an account-limitation notice.",
+      "fields": [
+        {
+          "name": "browser tab",
+          "value": "PayPal: Summary Limited"
+        },
+        {
+          "name": "file path",
+          "value": "D:/xiong/Documents/ai课程/新建%20Text%20Document2.html"
+        },
+        {
+          "name": "section heading",
+          "value": "Account Limited"
+        },
+        {
+          "name": "page title",
+          "value": "PayPal: Summary Limited"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "新建%20Text%20Document2.html"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal: Summary Limited",
+        "文件 D:/xiong/Documents/ai课程/新建%20Text%20Document2.html",
+        "Summary",
+        "Log Out",
+        "Account Limited",
+        "PayPal is constantly working to ensure security by regularly screening the accounts in our system.",
+        "We recently reviewed your account, and we need more information to help us provide you with secure service.",
+        "Until we can collect this information, your access to sensitive account features will be limited.",
+        "We would like to restore your access as soon as possible, and we apologize for the inconvenience.",
+        "Your account will be limited for more than 15 days.",
+        "It will continue to be limited and you now do not have the ability to withdraw funds."
+      ]
+    }
+  ]
+}

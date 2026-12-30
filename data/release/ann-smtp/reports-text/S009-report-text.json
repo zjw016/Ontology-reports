@@ -1,0 +1,409 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S009",
+  "student_name": "S009",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n磁盘分区逆向重建实验报告\n姓名      S009\n学号   S009\n2025年7月8日\n基于 Wireshark 的网络数据流逆向分析\n实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据。\n二、实验环境/实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n四、实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n查看附件\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答问题。\nAnn的电邮地址：<sneakyg33k@aol.com>\nAnn邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop\n情人的电邮地址：mistersecretx@aol.com\n携带的两个东西：fake passport and a bathing suit.附件名称：secretrendezvous.docx\n附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n约会地点：Playa del Carmen\n图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面包列表，未应用过滤器，显示混杂网络流量（含 Syslog、ARP、NTP、NBNS、BroWSat 等协议），数据帧详情区显示 Frame 1 以太网/Syslog 解析。\n  Filter: (空)\n  Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet II Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  Internet Protocol Src: 192.168.1.10\n  Internet Protocol Dst: 192.168.1.30\n  User Datagram Protocol Src Port: 52111 (52111)\n  User Datagram Protocol Dst Port: syslog (514)\n  Syslog message: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2 OUT= MAC SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > No. Time Source Destination Protocol Info\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKED IN=eth3\n  > 10 49.058250 192.168.1.159 192.168.1.255 BroWSatGet Backup List Request\n  > 11 49.059280 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKED IN=eth3\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > 16 50.555202 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n\n[图2 截图] Wireshark 应用过滤器 smtp 后显示 SMTP 流量包列表，可见 ESMTP 会话、AUTH LOGIN、MAIL FROM/RCPT TO、DATA、QUIT 等命令；底部详情区显示 Frame 56 的 SMTP 解析。\n  Filter: smtp\n  Frame 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Ethernet II Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Internet Protocol Src: 64.12.102.142\n  Internet Protocol Dst: 192.168.1.159\n  Transmission Control Protocol Src Port: submission (587)\n  Transmission Control Protocol Dst Port: nsstp (10336)\n  Protocol: Simple Mail Transfer Protocol\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO, STARTTLS\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cua-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5Z2tzaOBhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4cjAwbho=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n[图3 截图] Wireshark Follow TCP Stream 对话框，过滤器 tcp.stream eq 3，Raw 视图显示 SMTP 会话完整原文（220 欢迎语、EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、邮件头 From/To/Subject/Date 等）。\n  Filter: tcp.stream eq 3\n  Stream Content: Entire conversation (286285 bytes)\n  Display Format: Raw\n  Window Title: Follow TCP Stream\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  X-Priority: 3\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO, STARTTLS\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cua-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n  > AUTH LOGIN\n\n[图4 截图] 邮件客户端展示 email2.eml 邮件，发件人 Ann Dercover (sneakyg33k@aol.com) 发至 sec558，主题 lunch next week，正文为取消午餐的致歉。\n  文件名: email2.eml\n  文件大小: 1.96KB\n  主题: lunch next week\n  发件人: Ann Dercover\n  发件邮箱: sneakyg33k@aol.com\n  收件人: sec558\n  日期: 2009年10月10日（周六）21:35\n  邮箱: sneakyg33k@aol.com\n  文件名: email2.eml\n  > email2.eml\n  > 1.96KB\n  > lunch next week\n  > Ann Dercover\n  > 2009年10月10日（周六）21:35\n  > 发给 sec558 详情\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n查看附件\n\n[图5 截图] Word 文档中嵌入的 Google Maps 截图，显示 Playa del Carmen（墨西哥）位置及 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida 地址信息，附图片和缩放控件。\n  页面顶部文字: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地图视图控件: More / Map / Satellite / Terrain\n  POI 名称: Playa del Carmen\n  评分: ★★★☆☆ 36 reviews - more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  链接: Get directions - Search nearby / Zoom here - Save to My Maps - Send\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send\n  > Edit\n  > 2000 ft\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n[图6 截图] Word 文档中的一段正文文本，内容为约会邀约消息，要求携带假护照和泳衣，并提到地址附件。\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n（5）完成邮件信息重建，并回答问题。\n\nAnn的电邮地址：<sneakyg33k@aol.com>\n\nAnn邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop\n\n情人的电邮地址：mistersecretx@aol.com\n\n携带的两个东西：fake passport and a bathing suit.附件名称：secretrendezvous.docx\n\n附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n约会地点：Playa del Carmen\n\n图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面包列表，未应用过滤器，显示混杂网络流量（含 Syslog、ARP、NTP、NBNS、BroWSat 等协议），数据帧详情区显示 Frame 1 以太网/Syslog 解析。\n  Filter: (空)\n  Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet II Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  Internet Protocol Src: 192.168.1.10\n  Internet Protocol Dst: 192.168.1.30\n  User Datagram Protocol Src Port: 52111 (52111)\n  User Datagram Protocol Dst Port: syslog (514)\n  Syslog message: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2 OUT= MAC SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > No. Time Source Destination Protocol Info\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKED IN=eth3\n  > 10 49.058250 192.168.1.159 192.168.1.255 BroWSatGet Backup List Request\n  > 11 49.059280 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKED IN=eth3\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > 16 50.555202 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n\n[图2 截图] Wireshark 应用过滤器 smtp 后显示 SMTP 流量包列表，可见 ESMTP 会话、AUTH LOGIN、MAIL FROM/RCPT TO、DATA、QUIT 等命令；底部详情区显示 Frame 56 的 SMTP 解析。\n  Filter: smtp\n  Frame 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Ethernet II Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet II Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Internet Protocol Src: 64.12.102.142\n  Internet Protocol Dst: 192.168.1.159\n  Transmission Control Protocol Src Port: submission (587)\n  Transmission Control Protocol Dst Port: nsstp (10336)\n  Protocol: Simple Mail Transfer Protocol\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO, STARTTLS\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cua-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5Z2tzaOBhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4cjAwbho=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n[图3 截图] Wireshark Follow TCP Stream 对话框，过滤器 tcp.stream eq 3，Raw 视图显示 SMTP 会话完整原文（220 欢迎语、EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、邮件头 From/To/Subject/Date 等）。\n  Filter: tcp.stream eq 3\n  Stream Content: Entire conversation (286285 bytes)\n  Display Format: Raw\n  Window Title: Follow TCP Stream\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  X-Priority: 3\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO, STARTTLS\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cua-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n  > AUTH LOGIN\n\n[图4 截图] 邮件客户端展示 email2.eml 邮件，发件人 Ann Dercover (sneakyg33k@aol.com) 发至 sec558，主题 lunch next week，正文为取消午餐的致歉。\n  文件名: email2.eml\n  文件大小: 1.96KB\n  主题: lunch next week\n  发件人: Ann Dercover\n  发件邮箱: sneakyg33k@aol.com\n  收件人: sec558\n  日期: 2009年10月10日（周六）21:35\n  邮箱: sneakyg33k@aol.com\n  文件名: email2.eml\n  > email2.eml\n  > 1.96KB\n  > lunch next week\n  > Ann Dercover\n  > 2009年10月10日（周六）21:35\n  > 发给 sec558 详情\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n查看附件\n\n[图5 截图] Word 文档中嵌入的 Google Maps 截图，显示 Playa del Carmen（墨西哥）位置及 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida 地址信息，附图片和缩放控件。\n  页面顶部文字: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地图视图控件: More / Map / Satellite / Terrain\n  POI 名称: Playa del Carmen\n  评分: ★★★☆☆ 36 reviews - more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  链接: Get directions - Search nearby / Zoom here - Save to My Maps - Send\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send\n  > Edit\n  > 2000 ft\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n[图6 截图] Word 文档中的一段正文文本，内容为约会邀约消息，要求携带假护照和泳衣，并提到地址附件。\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n（5）完成邮件信息重建，并回答问题。\n\nAnn的电邮地址：<sneakyg33k@aol.com>\n\nAnn邮箱口令：000901ca49ae$89d698c0$9f01a8c0@annlaptop\n\n情人的电邮地址：mistersecretx@aol.com\n\n携带的两个东西：fake passport and a bathing suit.附件名称：secretrendezvous.docx\n\n附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n约会地点：Playa del Carmen\n\n图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+      "answer_candidates": [
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；",
+      "answer_candidates": [
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；",
+      "answer_candidates": [
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；",
+      "answer_candidates": [
+        "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": [
+        "完成邮件信息重建，并回答问题。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面包列表，未应用过滤器，显示混杂网络流量（含 Syslog、ARP、NTP、NBNS、BroWSat 等协议），数据帧详情区显示 Frame 1 以太网/Syslog 解析。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "(空)"
+        },
+        {
+          "name": "Frame 1",
+          "value": "230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Vmware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "Vmware_c0:89:a6 (00:0c:29:c0:89:a6)"
+        },
+        {
+          "name": "Internet Protocol Src",
+          "value": "192.168.1.10"
+        },
+        {
+          "name": "Internet Protocol Dst",
+          "value": "192.168.1.30"
+        },
+        {
+          "name": "User Datagram Protocol Src Port",
+          "value": "52111 (52111)"
+        },
+        {
+          "name": "User Datagram Protocol Dst Port",
+          "value": "syslog (514)"
+        },
+        {
+          "name": "Syslog message",
+          "value": "KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2 OUT= MAC SRC=10.1.1.10 DST=10.1.1.255 LEN=76"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "No. Time Source Destination Protocol Info",
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKED IN=eth2",
+        "2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2",
+        "3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast",
+        "7 32.996058 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKED IN=eth3",
+        "10 49.058250 192.168.1.159 192.168.1.255 BroWSatGet Backup List Request",
+        "11 49.059280 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKED IN=eth3",
+        "12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>",
+        "16 50.555202 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 应用过滤器 smtp 后显示 SMTP 流量包列表，可见 ESMTP 会话、AUTH LOGIN、MAIL FROM/RCPT TO、DATA、QUIT 等命令；底部详情区显示 Frame 56 的 SMTP 解析。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Frame 56",
+          "value": "134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)"
+        },
+        {
+          "name": "Ethernet II Src",
+          "value": "Vmware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Ethernet II Dst",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Internet Protocol Src",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "Internet Protocol Dst",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "Transmission Control Protocol Src Port",
+          "value": "submission (587)"
+        },
+        {
+          "name": "Transmission Control Protocol Dst Port",
+          "value": "nsstp (10336)"
+        },
+        {
+          "name": "Protocol",
+          "value": "Simple Mail Transfer Protocol"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "QUIT",
+        "RCPT TO",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cua-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN",
+        "62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5Z2tzaOBhb2wuY29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4cjAwbho=",
+        "68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>",
+        "71 83.578844 64.12.102.142 192.168.1.159 SMTP S: 250 OK",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark Follow TCP Stream 对话框，过滤器 tcp.stream eq 3，Raw 视图显示 SMTP 会话完整原文（220 欢迎语、EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、邮件头 From/To/Subject/Date 等）。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "tcp.stream eq 3"
+        },
+        {
+          "name": "Stream Content",
+          "value": "Entire conversation (286285 bytes)"
+        },
+        {
+          "name": "Display Format",
+          "value": "Raw"
+        },
+        {
+          "name": "Window Title",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed;"
+        },
+        {
+          "name": "boundary",
+          "value": "----=_NextPart_000_000D_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "QUIT",
+        "RCPT TO",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cua-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP",
+        "AUTH LOGIN"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_save_eml",
+      "visible_summary": "邮件客户端展示 email2.eml 邮件，发件人 Ann Dercover (sneakyg33k@aol.com) 发至 sec558，主题 lunch next week，正文为取消午餐的致歉。",
+      "fields": [
+        {
+          "name": "文件名",
+          "value": "email2.eml"
+        },
+        {
+          "name": "文件大小",
+          "value": "1.96KB"
+        },
+        {
+          "name": "主题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover"
+        },
+        {
+          "name": "发件邮箱",
+          "value": "sneakyg33k@aol.com"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558"
+        },
+        {
+          "name": "日期",
+          "value": "2009年10月10日（周六）21:35"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "email2.eml"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "email2.eml",
+        "1.96KB",
+        "lunch next week",
+        "Ann Dercover",
+        "2009年10月10日（周六）21:35",
+        "发给 sec558 详情",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "other",
+      "visible_summary": "Word 文档中嵌入的 Google Maps 截图，显示 Playa del Carmen（墨西哥）位置及 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida 地址信息，附图片和缩放控件。",
+      "fields": [
+        {
+          "name": "页面顶部文字",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "地图视图控件",
+          "value": "More / Map / Satellite / Terrain"
+        },
+        {
+          "name": "POI 名称",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★★☆☆ 36 reviews - more info »"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "链接",
+          "value": "Get directions - Search nearby / Zoom here - Save to My Maps - Send"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "★★★☆☆ 36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send",
+        "Edit",
+        "2000 ft",
+        "1 km",
+        "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "docx_view",
+      "visible_summary": "Word 文档中的一段正文文本，内容为约会邀约消息，要求携带假护照和泳衣，并提到地址附件。",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    }
+  ]
+}

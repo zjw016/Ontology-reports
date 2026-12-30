@@ -1,0 +1,595 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S005",
+  "student_name": "S005",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP网络数据流逆向分析实验\n一、实验目的\n1.掌握使用 Wireshark 对 明文 HTTP 抓包进行会话定位、对象导出与内容还原的基本方法。\n2.理解钓鱼站点在流量中的典型表现：可疑域名、仿冒登录页、表单凭据外泄、登录后欺诈文案。\n3.学会从 PCAP 中还原 HTML 页面，核对页面标题，并对导出对象计算 MD5，形成可复核的取证结论。\n4.能根据 HTTP 请求／响应与 POST 表单字段，还原用户在钓鱼页上的关键操作链条，并用截图与文字说明支撑结论。\n二、实验要求\n1.独立完成：须基于给定 PCAP 自行分析；禁止直接抄袭他人报告答案而无过程截图。\n2.工具使用：以 Wireshark 为主；可用记事本／浏览器（建议离线/隔离环境）查看导出的 HTML；可用系统自带工具计算 MD5。\n3.安全与伦理：本实验材料为公开教学用模拟流量，含演示用账号密码；不得将导出页面在联网环境打开或访问真实钓鱼域名；报告中的凭证仅用于本实验说明。\n4.报告规范：\n按实验过程各步骤顺序书写，每题须有对应过程截图（过滤条件、跟流、Export Objects、哈希命令、页面内容等）。截图须清晰可读，关键字段可用红框标注。文末单独给出实验结果／答案汇总表。 评分侧重过程分看操作是否可复核（能否看出你如何得到该结论）；答案分看 5 道题结论是否正确、完整。\n围绕以下问题展开调查，提取相关证据\n（1）钓鱼站点的 HTTP Host 域名是什么？\n（2）受害者打开的钓鱼登录页，其 HTML 的 <title>标题是什么？\n（3）可以在PCAP中提取几张PNG的图片？\n（4）受害者提交登录表单时，填写的账号（邮箱）与密码分别是什么？\n（5）登录后账户摘要页向用户展示的“账户受限”相关文案是什么？\n三、实验材料\n网络数据流文件：Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n实验过程\n1、在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。\n2、在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。\n3、在导出对象中筛选出png文件\n4、过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。\n5、查找http响应包，导出http文件，查看账户受限相关文案。\nPNG图片：\n实验结果汇总表（须填写）：\n题号\n调查内容\n你的结论\n1\n钓鱼站点域名（Host）\nwww.paypalaccountsloginn.myddns.com\\r\\n\n2\n登录页 HTML 标题\nLog in to your Paypal account/imahappyclown\n3\nPNG的图片的数量\n2\n4\n登录账号／密码\nronald.mcdonald@mcdonalds.com\n5\n账户受限相关文案\nYour account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "fused_document_text": "实验过程\n\n1、在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。\n\n[图1 截图] Wireshark packet list filtered by http.host, with selected HTTP request headers and packet bytes below.\n  Filter: http.host\n  Selected packet No.: 6\n  Time: 0.268940\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountlogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Full request URI: http://www.paypalaccountlogin.myddns.com/webapps/b68f0/websrc\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_analyst/pp_jscode_080706.js HTTP/1.1\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1\n  > 642 34.654121 10.6.29.101 116.203.71.114 HTTP 991 GET /favicon.ico HTTP/1.1\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n  > 650 35.157267 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1\n  > 654 35.314965 10.6.29.101 116.203.71.114 HTTP 1184 GET /myaccount/6ee06 HTTP/1.1\n  > 658 35.468308 10.6.29.101 116.203.71.114 HTTP 1185 GET /myaccount/6ee06/ HTTP/1.1\n  > 662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f\n  > 674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1\n\n2、在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。\n\n[图2 截图] Follow TCP Stream window displays response headers and the beginning of an HTML page titled PayPal account login.\n  Title: Follow TCP Stream\n  Section: Stream Content\n  Connection: Keep-Alive\n  Transfer-Encoding: chunked\n  Content-Type: text/html; charset=UTF-8\n  > Keep-Alive: timeout=5, max=100\n  > Connection: Keep-Alive\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > 1fce\n  > <html lang=\"en\" class=\"no-js lower-tha...\n  > <!--[if lt IE 10]>\n  > <![endif]-->\n  > <![if !IE]>\n  > <!--[endif]-->\n  > <head>\n  > <title>Log in to your PayPal account\n\n3、在导出对象中筛选出png文件\n\n[图3 截图] A transferred HTTP objects table appears beside Wireshark filtered by http, listing host, content type, bytes, and filenames.\n  Wireshark filter: http\n  Hostname: www.paypalaccountlogin.myddns.com\n  Packet 185 content type: text/html\n  Packet 185 bytes: 15792\n  Packet 185 filename: websrc\n  Packet 389 content type: application/x-www-form-urlencoded\n  Packet 389 bytes: 175\n  Packet 389 filename: verifychallenge\n  Packet 409 bytes: 337\n  Packet 409 filename: verifychallenge\n  Packet 627 content type: application/x-www-form-urlencoded\n  Packet 627 bytes: 1205\n  Packet 636 content type: text/html\n  Packet 636 bytes: 2146\n  Packet 640 bytes: 338\n  Packet 640 filename: pp_favicon_x.ico\n  Packet 644 bytes: 328\n  Packet 644 filename: favicon.ico\n  Packet 648 bytes: 261\n  Packet 648 filename: myaccount\n  Packet 656 bytes: 267\n  Packet 656 filename: 6ee06\n  Packet 686 bytes: 15812\n  Packet 686 filename: home?cmd=_account-details&...\n  Packet 771 content type: text/css\n  Packet 771 bytes: 1057\n  Packet 771 filename: corelayout.css\n  Packet 803 bytes: 10558\n  Packet 803 filename: eightball.css\n  Packet 875 bytes: 86267\n  Packet 875 filename: summary.css\n  Packet 964 content type: image/png\n  Packet 964 bytes: 2787\n  Packet 964 filename: logo_paypal_106x27.png\n  Packet 1143 bytes: 67442\n  Packet 1143 filename: global.css\n  Packet 1182 content type: application/javascript\n  Packet 1182 bytes: 84245\n  Packet 1182 filename: jquery.min.js\n  Packet 1266 bytes: 288737\n  Packet 1266 filename: app.css\n  Packet 1308 bytes: 85630\n  Packet 1308 filename: jquery.js\n  Packet 1317 content type: image/x-icon\n  Packet 1317 bytes: 5430\n  Packet 1317 filename: pp_favicon_x.ico\n  Packet 1335 content type: image/png\n  Packet 1335 bytes: 18929\n  Packet 1335 filename: sprite_ia.png\n  文件名: 6ee06, app.css, corelayout.css, eightball.css, favicon.ico, global.css, home?cmd=_account-details&..., jquery.js, jquery.min.js, logo_paypal_106x27.png, myaccount, pp_favicon_x.ico, sprite_ia.png, summary.css, verifychallenge, websrc, websrc?cmd=_login-run&disp...\n  > 185 www.paypalaccountlogin.myddns.com text/html 15792 websrc\n  > 389 www.paypalaccountlogin.myddns.com application/x-www-form-urlencoded 175 verifychallenge\n  > 409 www.paypalaccountlogin.myddns.com text/html 337 verifychallenge\n  > 627 www.paypalaccountlogin.myddns.com application/x-www-form-urlencoded 1205 websrc?cmd=_login-run&disp...\n  > 636 www.paypalaccountlogin.myddns.com text/html 2146 websrc?cmd=_login-run&disp...\n  > 640 www.paypalaccountlogin.myddns.com text/html 338 pp_favicon_x.ico\n  > 644 www.paypalaccountlogin.myddns.com text/html 328 favicon.ico\n  > 648 www.paypalaccountlogin.myddns.com text/html 261 myaccount\n  > 656 www.paypalaccountlogin.myddns.com text/html 267 6ee06\n  > 686 www.paypalaccountlogin.myddns.com text/html 15812 home?cmd=_account-details&...\n  > 771 www.paypalaccountlogin.myddns.com text/css 1057 corelayout.css\n  > 803 www.paypalaccountlogin.myddns.com text/css 10558 eightball.css\n\n4、过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。\n\n[图4 截图] Follow TCP Stream shows an HTTP POST response with form data and headers; Wireshark beside it filters POST requests.\n  Wireshark filter: http.request.method == \"POST\"\n  Host: www.paypalaccountlogin.myddns.com\n  Content-Length: 1205\n  DNT: 1\n  Connection: Keep-Alive\n  Cache-Control: no-cache\n  Response status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:59 GMT\n  Server: Apache\n  Keep-Alive: timeout=5, max=100\n  Transfer-Encoding: chunked\n  Content-Type: text/html; charset=UTF-8\n  Selected frame: 627\n  Frame size: 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)\n  Line-based text data: application/x-www-form-urlencoded\n  > Host: www.paypalaccountlogin.myddns.com\n  > Content-Length: 1205\n  > DNT: 1\n  > Connection: Keep-Alive\n  > Cache-Control: no-cache\n  > Cookie: s_sess=%20s_cc%3Dtrue%3B%3Dppv%3BD7%3B%3B%20v1%3Dmain%3B...\n  > _csrf=acSpvh36coEL4Fd1jibUk1hvxpr2sI%2FbdMVKo%0D%0Alocale.x=en_US&processSignin=main\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:59 GMT\n  > Server: Apache\n  > Keep-Alive: timeout=5, max=100\n  > Content-Type: text/html; charset=UTF-8\n\n5、查找http响应包，导出http文件，查看账户受限相关文案。\n\n[图5 截图] Browser displays a PayPal account-restriction notice, while Wireshark and a Follow TCP Stream pane show the associated HTTP traffic.\n  Wireshark filter: tcp.stream eq 20\n  Follow TCP Stream section: Stream Content\n  Entire conversation: 118809 bytes\n  Browser page heading: Why is my account access limited?\n  Browser button: Resolution Center\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > We recently reviewed your account, and we need more information to help us provide you with secure service.\n  > Your account access has been limited for more than 15 days.\n  > Why is my account access limited?\n  > Your account access has been limited for the following reason(s):\n  > Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  > How can I get my account access restored?\n  > Resolution Center\n  > Follow TCP Stream\n  > Stream Content\n  > Entire conversation (118809 bytes)\n  > Filter Out This Stream\n\nPNG图片：\n\n[图6 截图] A mostly blank web-page view shows a language-selection area with country flags and a REPLY ribbon.\n  > REPLY\n\n[图7 截图] A small PayPal logo is shown, supporting identification of the PayPal service or brand.\n  brand: PayPal\n  > PayPal\n\n实验结果汇总表（须填写）：\n\n题号\n\n调查内容\n\n你的结论\n\n1\n\n钓鱼站点域名（Host）\n\nwww.paypalaccountsloginn.myddns.com\\r\\n\n\n2\n\n登录页 HTML 标题\n\nLog in to your Paypal account/imahappyclown\n\n3\n\nPNG的图片的数量\n\n2\n\n4\n\n登录账号／密码\n\nronald.mcdonald@mcdonalds.com\n\n5\n\n账户受限相关文案\n\nYour account wiII be Iimited for more than 15 days. It wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "process_section_text": "实验过程\n\n1、在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。\n\n[图1 截图] Wireshark packet list filtered by http.host, with selected HTTP request headers and packet bytes below.\n  Filter: http.host\n  Selected packet No.: 6\n  Time: 0.268940\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountlogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Full request URI: http://www.paypalaccountlogin.myddns.com/webapps/b68f0/websrc\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_analyst/pp_jscode_080706.js HTTP/1.1\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1\n  > 642 34.654121 10.6.29.101 116.203.71.114 HTTP 991 GET /favicon.ico HTTP/1.1\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n  > 650 35.157267 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1\n  > 654 35.314965 10.6.29.101 116.203.71.114 HTTP 1184 GET /myaccount/6ee06 HTTP/1.1\n  > 658 35.468308 10.6.29.101 116.203.71.114 HTTP 1185 GET /myaccount/6ee06/ HTTP/1.1\n  > 662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f\n  > 674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1\n\n2、在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。\n\n[图2 截图] Follow TCP Stream window displays response headers and the beginning of an HTML page titled PayPal account login.\n  Title: Follow TCP Stream\n  Section: Stream Content\n  Connection: Keep-Alive\n  Transfer-Encoding: chunked\n  Content-Type: text/html; charset=UTF-8\n  > Keep-Alive: timeout=5, max=100\n  > Connection: Keep-Alive\n  > Transfer-Encoding: chunked\n  > Content-Type: text/html; charset=UTF-8\n  > 1fce\n  > <html lang=\"en\" class=\"no-js lower-tha...\n  > <!--[if lt IE 10]>\n  > <![endif]-->\n  > <![if !IE]>\n  > <!--[endif]-->\n  > <head>\n  > <title>Log in to your PayPal account\n\n3、在导出对象中筛选出png文件\n\n[图3 截图] A transferred HTTP objects table appears beside Wireshark filtered by http, listing host, content type, bytes, and filenames.\n  Wireshark filter: http\n  Hostname: www.paypalaccountlogin.myddns.com\n  Packet 185 content type: text/html\n  Packet 185 bytes: 15792\n  Packet 185 filename: websrc\n  Packet 389 content type: application/x-www-form-urlencoded\n  Packet 389 bytes: 175\n  Packet 389 filename: verifychallenge\n  Packet 409 bytes: 337\n  Packet 409 filename: verifychallenge\n  Packet 627 content type: application/x-www-form-urlencoded\n  Packet 627 bytes: 1205\n  Packet 636 content type: text/html\n  Packet 636 bytes: 2146\n  Packet 640 bytes: 338\n  Packet 640 filename: pp_favicon_x.ico\n  Packet 644 bytes: 328\n  Packet 644 filename: favicon.ico\n  Packet 648 bytes: 261\n  Packet 648 filename: myaccount\n  Packet 656 bytes: 267\n  Packet 656 filename: 6ee06\n  Packet 686 bytes: 15812\n  Packet 686 filename: home?cmd=_account-details&...\n  Packet 771 content type: text/css\n  Packet 771 bytes: 1057\n  Packet 771 filename: corelayout.css\n  Packet 803 bytes: 10558\n  Packet 803 filename: eightball.css\n  Packet 875 bytes: 86267\n  Packet 875 filename: summary.css\n  Packet 964 content type: image/png\n  Packet 964 bytes: 2787\n  Packet 964 filename: logo_paypal_106x27.png\n  Packet 1143 bytes: 67442\n  Packet 1143 filename: global.css\n  Packet 1182 content type: application/javascript\n  Packet 1182 bytes: 84245\n  Packet 1182 filename: jquery.min.js\n  Packet 1266 bytes: 288737\n  Packet 1266 filename: app.css\n  Packet 1308 bytes: 85630\n  Packet 1308 filename: jquery.js\n  Packet 1317 content type: image/x-icon\n  Packet 1317 bytes: 5430\n  Packet 1317 filename: pp_favicon_x.ico\n  Packet 1335 content type: image/png\n  Packet 1335 bytes: 18929\n  Packet 1335 filename: sprite_ia.png\n  文件名: 6ee06, app.css, corelayout.css, eightball.css, favicon.ico, global.css, home?cmd=_account-details&..., jquery.js, jquery.min.js, logo_paypal_106x27.png, myaccount, pp_favicon_x.ico, sprite_ia.png, summary.css, verifychallenge, websrc, websrc?cmd=_login-run&disp...\n  > 185 www.paypalaccountlogin.myddns.com text/html 15792 websrc\n  > 389 www.paypalaccountlogin.myddns.com application/x-www-form-urlencoded 175 verifychallenge\n  > 409 www.paypalaccountlogin.myddns.com text/html 337 verifychallenge\n  > 627 www.paypalaccountlogin.myddns.com application/x-www-form-urlencoded 1205 websrc?cmd=_login-run&disp...\n  > 636 www.paypalaccountlogin.myddns.com text/html 2146 websrc?cmd=_login-run&disp...\n  > 640 www.paypalaccountlogin.myddns.com text/html 338 pp_favicon_x.ico\n  > 644 www.paypalaccountlogin.myddns.com text/html 328 favicon.ico\n  > 648 www.paypalaccountlogin.myddns.com text/html 261 myaccount\n  > 656 www.paypalaccountlogin.myddns.com text/html 267 6ee06\n  > 686 www.paypalaccountlogin.myddns.com text/html 15812 home?cmd=_account-details&...\n  > 771 www.paypalaccountlogin.myddns.com text/css 1057 corelayout.css\n  > 803 www.paypalaccountlogin.myddns.com text/css 10558 eightball.css\n\n4、过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。\n\n[图4 截图] Follow TCP Stream shows an HTTP POST response with form data and headers; Wireshark beside it filters POST requests.\n  Wireshark filter: http.request.method == \"POST\"\n  Host: www.paypalaccountlogin.myddns.com\n  Content-Length: 1205\n  DNT: 1\n  Connection: Keep-Alive\n  Cache-Control: no-cache\n  Response status: HTTP/1.1 200 OK\n  Date: Sat, 29 Jun 2019 00:02:59 GMT\n  Server: Apache\n  Keep-Alive: timeout=5, max=100\n  Transfer-Encoding: chunked\n  Content-Type: text/html; charset=UTF-8\n  Selected frame: 627\n  Frame size: 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)\n  Line-based text data: application/x-www-form-urlencoded\n  > Host: www.paypalaccountlogin.myddns.com\n  > Content-Length: 1205\n  > DNT: 1\n  > Connection: Keep-Alive\n  > Cache-Control: no-cache\n  > Cookie: s_sess=%20s_cc%3Dtrue%3B%3Dppv%3BD7%3B%3B%20v1%3Dmain%3B...\n  > _csrf=acSpvh36coEL4Fd1jibUk1hvxpr2sI%2FbdMVKo%0D%0Alocale.x=en_US&processSignin=main\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:02:59 GMT\n  > Server: Apache\n  > Keep-Alive: timeout=5, max=100\n  > Content-Type: text/html; charset=UTF-8\n\n5、查找http响应包，导出http文件，查看账户受限相关文案。\n\n[图5 截图] Browser displays a PayPal account-restriction notice, while Wireshark and a Follow TCP Stream pane show the associated HTTP traffic.\n  Wireshark filter: tcp.stream eq 20\n  Follow TCP Stream section: Stream Content\n  Entire conversation: 118809 bytes\n  Browser page heading: Why is my account access limited?\n  Browser button: Resolution Center\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > We recently reviewed your account, and we need more information to help us provide you with secure service.\n  > Your account access has been limited for more than 15 days.\n  > Why is my account access limited?\n  > Your account access has been limited for the following reason(s):\n  > Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  > How can I get my account access restored?\n  > Resolution Center\n  > Follow TCP Stream\n  > Stream Content\n  > Entire conversation (118809 bytes)\n  > Filter Out This Stream\n\nPNG图片：\n\n[图6 截图] A mostly blank web-page view shows a language-selection area with country flags and a REPLY ribbon.\n  > REPLY\n\n[图7 截图] A small PayPal logo is shown, supporting identification of the PayPal service or brand.\n  brand: PayPal\n  > PayPal",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。",
+      "answer_candidates": [
+        "在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。",
+        "在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。",
+        "在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。",
+        "1、在 Wireshark 顶部显示过滤器输入框输入：http.host，过滤除http的报文。在过滤后的 http 数据包列表，任选一条 HTTP 请求报文，选中报文，查看其Host字段。"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。",
+      "answer_candidates": [
+        "在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。",
+        "在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。",
+        "在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。",
+        "2、在 http 过滤后的数据包列表，找到HTTP GET 请求，获取登录页面的报文，追踪数据流，在流窗口查找标题段。"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "在导出对象中筛选出png文件",
+      "answer_candidates": [
+        "在导出对象中筛选出png文件",
+        "在导出对象中筛选出png文件",
+        "在导出对象中筛选出png文件",
+        "3、在导出对象中筛选出png文件"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。",
+      "answer_candidates": [
+        "过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。",
+        "过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。",
+        "过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。",
+        "4、过滤器输入：http.request.method == \"POST\"，筛选post报文，追踪数据流，查找email和passward，即账号与密码。"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "查找http响应包，导出http文件，查看账户受限相关文案。",
+      "answer_candidates": [
+        "查找http响应包，导出http文件，查看账户受限相关文案。",
+        "查找http响应包，导出http文件，查看账户受限相关文案。",
+        "查找http响应包，导出http文件，查看账户受限相关文案。",
+        "5、查找http响应包，导出http文件，查看账户受限相关文案。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list filtered by http.host, with selected HTTP request headers and packet bytes below.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http.host"
+        },
+        {
+          "name": "Selected packet No.",
+          "value": "6"
+        },
+        {
+          "name": "Time",
+          "value": "0.268940"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "352"
+        },
+        {
+          "name": "Info",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountlogin.myddns.com"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountlogin.myddns.com/webapps/b68f0/websrc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1",
+        "60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_analyst/pp_jscode_080706.js HTTP/1.1",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118",
+        "638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1",
+        "642 34.654121 10.6.29.101 116.203.71.114 HTTP 991 GET /favicon.ico HTTP/1.1",
+        "646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1",
+        "650 35.157267 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1",
+        "654 35.314965 10.6.29.101 116.203.71.114 HTTP 1184 GET /myaccount/6ee06 HTTP/1.1",
+        "658 35.468308 10.6.29.101 116.203.71.114 HTTP 1185 GET /myaccount/6ee06/ HTTP/1.1",
+        "662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f",
+        "674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "follow_stream",
+      "visible_summary": "Follow TCP Stream window displays response headers and the beginning of an HTML page titled PayPal account login.",
+      "fields": [
+        {
+          "name": "Title",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "Section",
+          "value": "Stream Content"
+        },
+        {
+          "name": "Connection",
+          "value": "Keep-Alive"
+        },
+        {
+          "name": "Transfer-Encoding",
+          "value": "chunked"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Keep-Alive: timeout=5, max=100",
+        "Connection: Keep-Alive",
+        "Transfer-Encoding: chunked",
+        "Content-Type: text/html; charset=UTF-8",
+        "1fce",
+        "<html lang=\"en\" class=\"no-js lower-tha...",
+        "<!--[if lt IE 10]>",
+        "<![endif]-->",
+        "<![if !IE]>",
+        "<!--[endif]-->",
+        "<head>",
+        "<title>Log in to your PayPal account"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "other",
+      "visible_summary": "A transferred HTTP objects table appears beside Wireshark filtered by http, listing host, content type, bytes, and filenames.",
+      "fields": [
+        {
+          "name": "Wireshark filter",
+          "value": "http"
+        },
+        {
+          "name": "Hostname",
+          "value": "www.paypalaccountlogin.myddns.com"
+        },
+        {
+          "name": "Packet 185 content type",
+          "value": "text/html"
+        },
+        {
+          "name": "Packet 185 bytes",
+          "value": "15792"
+        },
+        {
+          "name": "Packet 185 filename",
+          "value": "websrc"
+        },
+        {
+          "name": "Packet 389 content type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Packet 389 bytes",
+          "value": "175"
+        },
+        {
+          "name": "Packet 389 filename",
+          "value": "verifychallenge"
+        },
+        {
+          "name": "Packet 409 bytes",
+          "value": "337"
+        },
+        {
+          "name": "Packet 409 filename",
+          "value": "verifychallenge"
+        },
+        {
+          "name": "Packet 627 content type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Packet 627 bytes",
+          "value": "1205"
+        },
+        {
+          "name": "Packet 636 content type",
+          "value": "text/html"
+        },
+        {
+          "name": "Packet 636 bytes",
+          "value": "2146"
+        },
+        {
+          "name": "Packet 640 bytes",
+          "value": "338"
+        },
+        {
+          "name": "Packet 640 filename",
+          "value": "pp_favicon_x.ico"
+        },
+        {
+          "name": "Packet 644 bytes",
+          "value": "328"
+        },
+        {
+          "name": "Packet 644 filename",
+          "value": "favicon.ico"
+        },
+        {
+          "name": "Packet 648 bytes",
+          "value": "261"
+        },
+        {
+          "name": "Packet 648 filename",
+          "value": "myaccount"
+        },
+        {
+          "name": "Packet 656 bytes",
+          "value": "267"
+        },
+        {
+          "name": "Packet 656 filename",
+          "value": "6ee06"
+        },
+        {
+          "name": "Packet 686 bytes",
+          "value": "15812"
+        },
+        {
+          "name": "Packet 686 filename",
+          "value": "home?cmd=_account-details&..."
+        },
+        {
+          "name": "Packet 771 content type",
+          "value": "text/css"
+        },
+        {
+          "name": "Packet 771 bytes",
+          "value": "1057"
+        },
+        {
+          "name": "Packet 771 filename",
+          "value": "corelayout.css"
+        },
+        {
+          "name": "Packet 803 bytes",
+          "value": "10558"
+        },
+        {
+          "name": "Packet 803 filename",
+          "value": "eightball.css"
+        },
+        {
+          "name": "Packet 875 bytes",
+          "value": "86267"
+        },
+        {
+          "name": "Packet 875 filename",
+          "value": "summary.css"
+        },
+        {
+          "name": "Packet 964 content type",
+          "value": "image/png"
+        },
+        {
+          "name": "Packet 964 bytes",
+          "value": "2787"
+        },
+        {
+          "name": "Packet 964 filename",
+          "value": "logo_paypal_106x27.png"
+        },
+        {
+          "name": "Packet 1143 bytes",
+          "value": "67442"
+        },
+        {
+          "name": "Packet 1143 filename",
+          "value": "global.css"
+        },
+        {
+          "name": "Packet 1182 content type",
+          "value": "application/javascript"
+        },
+        {
+          "name": "Packet 1182 bytes",
+          "value": "84245"
+        },
+        {
+          "name": "Packet 1182 filename",
+          "value": "jquery.min.js"
+        },
+        {
+          "name": "Packet 1266 bytes",
+          "value": "288737"
+        },
+        {
+          "name": "Packet 1266 filename",
+          "value": "app.css"
+        },
+        {
+          "name": "Packet 1308 bytes",
+          "value": "85630"
+        },
+        {
+          "name": "Packet 1308 filename",
+          "value": "jquery.js"
+        },
+        {
+          "name": "Packet 1317 content type",
+          "value": "image/x-icon"
+        },
+        {
+          "name": "Packet 1317 bytes",
+          "value": "5430"
+        },
+        {
+          "name": "Packet 1317 filename",
+          "value": "pp_favicon_x.ico"
+        },
+        {
+          "name": "Packet 1335 content type",
+          "value": "image/png"
+        },
+        {
+          "name": "Packet 1335 bytes",
+          "value": "18929"
+        },
+        {
+          "name": "Packet 1335 filename",
+          "value": "sprite_ia.png"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "6ee06",
+        "app.css",
+        "corelayout.css",
+        "eightball.css",
+        "favicon.ico",
+        "global.css",
+        "home?cmd=_account-details&...",
+        "jquery.js",
+        "jquery.min.js",
+        "logo_paypal_106x27.png",
+        "myaccount",
+        "pp_favicon_x.ico",
+        "sprite_ia.png",
+        "summary.css",
+        "verifychallenge",
+        "websrc",
+        "websrc?cmd=_login-run&disp..."
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "185 www.paypalaccountlogin.myddns.com text/html 15792 websrc",
+        "389 www.paypalaccountlogin.myddns.com application/x-www-form-urlencoded 175 verifychallenge",
+        "409 www.paypalaccountlogin.myddns.com text/html 337 verifychallenge",
+        "627 www.paypalaccountlogin.myddns.com application/x-www-form-urlencoded 1205 websrc?cmd=_login-run&disp...",
+        "636 www.paypalaccountlogin.myddns.com text/html 2146 websrc?cmd=_login-run&disp...",
+        "640 www.paypalaccountlogin.myddns.com text/html 338 pp_favicon_x.ico",
+        "644 www.paypalaccountlogin.myddns.com text/html 328 favicon.ico",
+        "648 www.paypalaccountlogin.myddns.com text/html 261 myaccount",
+        "656 www.paypalaccountlogin.myddns.com text/html 267 6ee06",
+        "686 www.paypalaccountlogin.myddns.com text/html 15812 home?cmd=_account-details&...",
+        "771 www.paypalaccountlogin.myddns.com text/css 1057 corelayout.css",
+        "803 www.paypalaccountlogin.myddns.com text/css 10558 eightball.css"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "follow_stream",
+      "visible_summary": "Follow TCP Stream shows an HTTP POST response with form data and headers; Wireshark beside it filters POST requests.",
+      "fields": [
+        {
+          "name": "Wireshark filter",
+          "value": "http.request.method == \"POST\""
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountlogin.myddns.com"
+        },
+        {
+          "name": "Content-Length",
+          "value": "1205"
+        },
+        {
+          "name": "DNT",
+          "value": "1"
+        },
+        {
+          "name": "Connection",
+          "value": "Keep-Alive"
+        },
+        {
+          "name": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "name": "Response status",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 29 Jun 2019 00:02:59 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Keep-Alive",
+          "value": "timeout=5, max=100"
+        },
+        {
+          "name": "Transfer-Encoding",
+          "value": "chunked"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "Selected frame",
+          "value": "627"
+        },
+        {
+          "name": "Frame size",
+          "value": "1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)"
+        },
+        {
+          "name": "Line-based text data",
+          "value": "application/x-www-form-urlencoded"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Host: www.paypalaccountlogin.myddns.com",
+        "Content-Length: 1205",
+        "DNT: 1",
+        "Connection: Keep-Alive",
+        "Cache-Control: no-cache",
+        "Cookie: s_sess=%20s_cc%3Dtrue%3B%3Dppv%3BD7%3B%3B%20v1%3Dmain%3B...",
+        "_csrf=acSpvh36coEL4Fd1jibUk1hvxpr2sI%2FbdMVKo%0D%0Alocale.x=en_US&processSignin=main",
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:02:59 GMT",
+        "Server: Apache",
+        "Keep-Alive: timeout=5, max=100",
+        "Content-Type: text/html; charset=UTF-8"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "document_view",
+      "visible_summary": "Browser displays a PayPal account-restriction notice, while Wireshark and a Follow TCP Stream pane show the associated HTTP traffic.",
+      "fields": [
+        {
+          "name": "Wireshark filter",
+          "value": "tcp.stream eq 20"
+        },
+        {
+          "name": "Follow TCP Stream section",
+          "value": "Stream Content"
+        },
+        {
+          "name": "Entire conversation",
+          "value": "118809 bytes"
+        },
+        {
+          "name": "Browser page heading",
+          "value": "Why is my account access limited?"
+        },
+        {
+          "name": "Browser button",
+          "value": "Resolution Center"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal is constantly working to ensure security by regularly screening the accounts in our system.",
+        "We recently reviewed your account, and we need more information to help us provide you with secure service.",
+        "Your account access has been limited for more than 15 days.",
+        "Why is my account access limited?",
+        "Your account access has been limited for the following reason(s):",
+        "Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.",
+        "How can I get my account access restored?",
+        "Resolution Center",
+        "Follow TCP Stream",
+        "Stream Content",
+        "Entire conversation (118809 bytes)",
+        "Filter Out This Stream"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "other",
+      "visible_summary": "A mostly blank web-page view shows a language-selection area with country flags and a REPLY ribbon.",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "REPLY"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "other",
+      "visible_summary": "A small PayPal logo is shown, supporting identification of the PayPal service or brand.",
+      "fields": [
+        {
+          "name": "brand",
+          "value": "PayPal"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal"
+      ]
+    }
+  ]
+}

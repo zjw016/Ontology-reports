@@ -1,0 +1,488 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S041",
+  "student_name": "S041",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于 Wireshark 的网络数据流逆向分析实验报告\n姓名   S041\n学号   S041\n2025年7月8日\n实验 4 基于 Wireshark 的网络数据流逆向分析\n1.实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。\n幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分\n析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可\n能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark\n分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n2.实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n3.实验材料\n网络数据流文件：潜逃之谜.pcap 文件。\n4.实验步骤\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n（1） 打开文件：\n（2）\n重建内容如图：\n使用 networkminer 进行提取文件：\n由此回答上述问题：\nAnn 的电邮地址是什么？\nAnn Dercover<sneakyg33k@aol.com>\nAnn 邮箱口令是什么？\n558r00lz\nAnn 秘密爱人的电邮地址是什么？\nmistersecretx@aol.com\nAnn 告诉她爱人携带哪两个东西？\nfake passport and a bathing suit\nAnn 发送给她爱人的附件名称是什么？\nsecretrendezvous.docx\nAnn 发送给她爱人的附件的 md5 哈希值是什么？\n9e423e11db88f01bbff81172839e1923\n他们约会地点在哪个国家、哪个城市？\n墨西哥  普拉亚德尔卡曼\n嵌入在文档中的图片的 md5 哈希值是什么？\naadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "数字取证技术课程\n\n基于 Wireshark 的网络数据流逆向分析实验报告\n\n姓名   S041\n\n\n学号   S041\n\n2025年7月8日\n\n实验 4 基于 Wireshark 的网络数据流逆向分析\n\n1.实验目的\n\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。\n\n幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分\n\n析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可\n\n能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark\n\n分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n\n（1）Ann 的电邮地址是什么？\n\n（2）Ann 邮箱口令是什么？\n\n（3）Ann 秘密爱人的电邮地址是什么？\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n（5）Ann 发送给她爱人的附件名称是什么？\n\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n\n2.实验要求\n\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n\n（2）撰写实验报告；\n\n（3）注意：有多个邮件哦！\n\n（4）成绩评定依据分析步骤及邮件数量及内容。\n\n3.实验材料\n\n网络数据流文件：潜逃之谜.pcap 文件。\n\n4.实验步骤\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n（1） 打开文件：\n\n[图1 截图] Wireshark 主窗口数据包列表，显示 No./Time/Source/Destination/Protocol/Length/Info 列。下方展开 Frame/Ethernet/IP/UDP/Syslog 协议细节及十六进制转储。Syslog 消息含 FIREWALL:BLOCKEDIN 与 OUT 日志。\n  Frame length: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  IP Src: 192.168.1.10\n  IP Dst: 192.168.1.30\n  Protocol: Syslog (514)\n  Syslog message: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > 2 3.404968 Vmware_c0:00:02 Vmware_c0:89:a6 ARP 42 who has 192.168.1.2? Tell 192.168.1.10\n  > 3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP 42 who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP version 4, broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > 49 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request\n  > 49 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > 49 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 49 49.067142 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n\n（2）\n\n重建内容如图：\n\n[图2 截图] Wireshark Follow TCP Stream 内容，展示 SMTP AUTH LOGIN 认证过程及邮件 DATA 段开头。Base64 认证字符串被高亮选中。\n  AUTH LOGIN result: 235 AUTHENTICATION SUCCESSFUL\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  Message-ID: <001101ca49ae5e93e45b059f01a8c0@annlaptop>\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 HELP, 250 OK, 334 UGFzc3dvcmQ6, 334 VXNlcm5hbWU6, 354 START MAIL INPUT, AUTH LOGIN, DATA, MAIL FROM, NTU4jAwbHo=, RCPT TO, c25lYWt5ZzMzaktAA0hbb2wuY29t\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYWt5ZzMzaktAA0hbb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4jAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <mistersecretx@aol.com>\n  > 250 OK\n  > DATA\n\n[图3 截图] 邮件客户端界面，显示 Ann Dercover 发送给 sec558@gmail.com 的邮件，主题为「Sorry~ I can't do lunch next week...」。含回复/转发按钮。\n  From: Ann Dercover<sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  Body: Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\n[图4 截图] 邮件客户端显示 Ann Dercover 发送给 mistersecretx@aol.com 的邮件，主题为 rendezvous。附件 secretrendezvous.docx（203 KB），正文含「Bring your fake passport and a bathing suit. Address attached. love, Ann」。\n  From: Ann Dercover<sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Date: 周六 2009/10/10 21:38\n  Attachment: secretrendezvous.docx 203 KB\n  Body: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecretx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n使用 networkminer 进行提取文件：\n\n[图5 截图] NetworkMiner 3.0 主窗口的 Files 标签页，显示从 SMTP 流量中重建的文件列表（lunchmenstv.html、lunchmenstv.eml、rendezvous.html、rendezvous.eml、secretrendezvous.docx），其中 secretrendezvous.docx 行被选中。\n  Tabs: Hosts (16), Files (5), Images, Messages (2), Credentials (1), Sessions (2), DNS (11), Parameters (79), Keywords\n  Filter (keyword filter): Enter a keyword filter\n  Case sensitive: checkbox\n  ExactPhrase: Any column\n  Columns: Frame nr., Filename, Extension, Size, Source host, S. port, Destination host, D. port, Protocol, Timestamp, Reconstructed file path\n  Case Panel Filename: MD5\n  文件名: lunchmenstv.eml, lunchmenstv.html, rendezvous.eml, rendezvous.html, secretrendezvous.docx\n  > NetworkMiner 3.0\n  > File Tools Help\n  > Hosts (16) Files (5) Images Messages (2) Credentials (1) Sessions (2) DNS (11) Parameters (79) Keywords\n  > Enter a keyword filter\n  > Case sensitive ExactPhrase: Any column Clear Apply\n  > Case Panel Filename MD5\n  > Frame nr. Filename Extension Size Source host S. port Destination host D. port Protocol Timestamp Reconstructed file path\n  > 80 lunchmenstv.html html 400 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 80 lunchmenstv.eml eml 1 350 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 rendezvous.html html 402 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 secretrendezvous.docx docx 207 438 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 rendezvous.eml eml 286 628 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n\n[图6 截图] NetworkMiner 的 secretrendezvous.docx File Details 对话框，显示文件名、MD5、SHA1、SHA256、Path、Size、LastWriteTime、Source、Destination 等元数据，并提供 Hexdump 预览。MD5 行被红框标出。\n  Name: secretrendezvous.docx\n  MD5: 9e423e11db88f01bbff81172839e1923\n  SHA1: 654efdb101d6735482c15f6eee7305d245ab8f4f\n  SHA256: 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434\n  Path: C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile\n  Size: 207438\n  LastWriteTime: 2009/10/10 13:38\n  Source: 192.168.1.159 [ANN-LAPTOP]\n  Destination: 64.12.102.142 [smtp.cs.com] [smtp.aol.com]\n  Read limit: 1024\n  Show as: Hexdump\n  Font size: 10\n  Type: DOCX\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > secretrendezvous.docx - File Details\n  > Name secretrendezvous.docx\n  > MD5 9e423e11db88f01bbff81172839e1923\n  > SHA1 654efdb101d6735482c15f6eee7305d245ab8f4f\n  > SHA256 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434\n  > Path C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile\n  > Size 207438\n  > LastWriteTime 2009/10/10 13:38\n  > Source 192.168.1.159 [ANN-LAPTOP]\n  > Destination 64.12.102.142 [smtp.cs.com] [smtp.aol.com]\n  > Read limit: 1024 Show as: Hexdump Font size: 10 Type:\n  > DOCX\n\n由此回答上述问题：\n\nAnn 的电邮地址是什么？\n\nAnn Dercover<sneakyg33k@aol.com>\n\nAnn 邮箱口令是什么？\n\n558r00lz\n\nAnn 秘密爱人的电邮地址是什么？\n\nmistersecretx@aol.com\n\nAnn 告诉她爱人携带哪两个东西？\n\nfake passport and a bathing suit\n\nAnn 发送给她爱人的附件名称是什么？\n\nsecretrendezvous.docx\n\nAnn 发送给她爱人的附件的 md5 哈希值是什么？\n\n9e423e11db88f01bbff81172839e1923\n\n他们约会地点在哪个国家、哪个城市？\n\n墨西哥  普拉亚德尔卡曼\n\n[图7 截图] Google Maps 地图界面，定位至 Playa del Carmen（墨西哥），并弹出该地点的信息气泡。属于根据邮件附件线索查找约会地点的步骤。\n  地点名称: Playa del Carmen\n  评分/评论数: ★★½ 36 reviews · more info\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编/国家: Playa del Carmen, 77780, Mexico\n  电话: 01 984-873 4000\n  底部链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit\n  视图选项: More... / Map / Satellite / Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Playa del Carmen\n  > ★★½ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984-873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > More...   Map   Satellite   Terrain\n  > 2000 ft\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Playa del Carmen\n\n嵌入在文档中的图片的 md5 哈希值是什么？\n\naadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "数字取证技术课程\n\n基于 Wireshark 的网络数据流逆向分析实验报告\n\n姓名   S041\n\n\n学号   S041\n\n2025年7月8日\n\n实验 4 基于 Wireshark 的网络数据流逆向分析\n\n1.实验目的\n\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。\n\n幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分\n\n析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可\n\n能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark\n\n分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n\n（1）Ann 的电邮地址是什么？\n\n（2）Ann 邮箱口令是什么？\n\n（3）Ann 秘密爱人的电邮地址是什么？\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n（5）Ann 发送给她爱人的附件名称是什么？\n\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n\n2.实验要求\n\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n\n（2）撰写实验报告；\n\n（3）注意：有多个邮件哦！\n\n（4）成绩评定依据分析步骤及邮件数量及内容。\n\n3.实验材料\n\n网络数据流文件：潜逃之谜.pcap 文件。\n\n4.实验步骤\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n（1） 打开文件：\n\n[图1 截图] Wireshark 主窗口数据包列表，显示 No./Time/Source/Destination/Protocol/Length/Info 列。下方展开 Frame/Ethernet/IP/UDP/Syslog 协议细节及十六进制转储。Syslog 消息含 FIREWALL:BLOCKEDIN 与 OUT 日志。\n  Frame length: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  IP Src: 192.168.1.10\n  IP Dst: 192.168.1.30\n  Protocol: Syslog (514)\n  Syslog message: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > 2 3.404968 Vmware_c0:00:02 Vmware_c0:89:a6 ARP 42 who has 192.168.1.2? Tell 192.168.1.10\n  > 3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP 42 who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP version 4, broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > 49 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request\n  > 49 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > 49 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 49 49.067142 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n\n（2）\n\n重建内容如图：\n\n[图2 截图] Wireshark Follow TCP Stream 内容，展示 SMTP AUTH LOGIN 认证过程及邮件 DATA 段开头。Base64 认证字符串被高亮选中。\n  AUTH LOGIN result: 235 AUTHENTICATION SUCCESSFUL\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  Message-ID: <001101ca49ae5e93e45b059f01a8c0@annlaptop>\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 HELP, 250 OK, 334 UGFzc3dvcmQ6, 334 VXNlcm5hbWU6, 354 START MAIL INPUT, AUTH LOGIN, DATA, MAIL FROM, NTU4jAwbHo=, RCPT TO, c25lYWt5ZzMzaktAA0hbb2wuY29t\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYWt5ZzMzaktAA0hbb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4jAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <mistersecretx@aol.com>\n  > 250 OK\n  > DATA\n\n[图3 截图] 邮件客户端界面，显示 Ann Dercover 发送给 sec558@gmail.com 的邮件，主题为「Sorry~ I can't do lunch next week...」。含回复/转发按钮。\n  From: Ann Dercover<sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  Body: Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\n[图4 截图] 邮件客户端显示 Ann Dercover 发送给 mistersecretx@aol.com 的邮件，主题为 rendezvous。附件 secretrendezvous.docx（203 KB），正文含「Bring your fake passport and a bathing suit. Address attached. love, Ann」。\n  From: Ann Dercover<sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Date: 周六 2009/10/10 21:38\n  Attachment: secretrendezvous.docx 203 KB\n  Body: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecretx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n使用 networkminer 进行提取文件：\n\n[图5 截图] NetworkMiner 3.0 主窗口的 Files 标签页，显示从 SMTP 流量中重建的文件列表（lunchmenstv.html、lunchmenstv.eml、rendezvous.html、rendezvous.eml、secretrendezvous.docx），其中 secretrendezvous.docx 行被选中。\n  Tabs: Hosts (16), Files (5), Images, Messages (2), Credentials (1), Sessions (2), DNS (11), Parameters (79), Keywords\n  Filter (keyword filter): Enter a keyword filter\n  Case sensitive: checkbox\n  ExactPhrase: Any column\n  Columns: Frame nr., Filename, Extension, Size, Source host, S. port, Destination host, D. port, Protocol, Timestamp, Reconstructed file path\n  Case Panel Filename: MD5\n  文件名: lunchmenstv.eml, lunchmenstv.html, rendezvous.eml, rendezvous.html, secretrendezvous.docx\n  > NetworkMiner 3.0\n  > File Tools Help\n  > Hosts (16) Files (5) Images Messages (2) Credentials (1) Sessions (2) DNS (11) Parameters (79) Keywords\n  > Enter a keyword filter\n  > Case sensitive ExactPhrase: Any column Clear Apply\n  > Case Panel Filename MD5\n  > Frame nr. Filename Extension Size Source host S. port Destination host D. port Protocol Timestamp Reconstructed file path\n  > 80 lunchmenstv.html html 400 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 80 lunchmenstv.eml eml 1 350 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 rendezvous.html html 402 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 secretrendezvous.docx docx 207 438 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 rendezvous.eml eml 286 628 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n\n[图6 截图] NetworkMiner 的 secretrendezvous.docx File Details 对话框，显示文件名、MD5、SHA1、SHA256、Path、Size、LastWriteTime、Source、Destination 等元数据，并提供 Hexdump 预览。MD5 行被红框标出。\n  Name: secretrendezvous.docx\n  MD5: 9e423e11db88f01bbff81172839e1923\n  SHA1: 654efdb101d6735482c15f6eee7305d245ab8f4f\n  SHA256: 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434\n  Path: C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile\n  Size: 207438\n  LastWriteTime: 2009/10/10 13:38\n  Source: 192.168.1.159 [ANN-LAPTOP]\n  Destination: 64.12.102.142 [smtp.cs.com] [smtp.aol.com]\n  Read limit: 1024\n  Show as: Hexdump\n  Font size: 10\n  Type: DOCX\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > secretrendezvous.docx - File Details\n  > Name secretrendezvous.docx\n  > MD5 9e423e11db88f01bbff81172839e1923\n  > SHA1 654efdb101d6735482c15f6eee7305d245ab8f4f\n  > SHA256 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434\n  > Path C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile\n  > Size 207438\n  > LastWriteTime 2009/10/10 13:38\n  > Source 192.168.1.159 [ANN-LAPTOP]\n  > Destination 64.12.102.142 [smtp.cs.com] [smtp.aol.com]\n  > Read limit: 1024 Show as: Hexdump Font size: 10 Type:\n  > DOCX\n\n由此回答上述问题：\n\nAnn 的电邮地址是什么？\n\nAnn Dercover<sneakyg33k@aol.com>\n\nAnn 邮箱口令是什么？\n\n558r00lz\n\nAnn 秘密爱人的电邮地址是什么？\n\nmistersecretx@aol.com\n\nAnn 告诉她爱人携带哪两个东西？\n\nfake passport and a bathing suit\n\nAnn 发送给她爱人的附件名称是什么？\n\nsecretrendezvous.docx\n\nAnn 发送给她爱人的附件的 md5 哈希值是什么？\n\n9e423e11db88f01bbff81172839e1923\n\n他们约会地点在哪个国家、哪个城市？\n\n墨西哥  普拉亚德尔卡曼\n\n[图7 截图] Google Maps 地图界面，定位至 Playa del Carmen（墨西哥），并弹出该地点的信息气泡。属于根据邮件附件线索查找约会地点的步骤。\n  地点名称: Playa del Carmen\n  评分/评论数: ★★½ 36 reviews · more info\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编/国家: Playa del Carmen, 77780, Mexico\n  电话: 01 984-873 4000\n  底部链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit\n  视图选项: More... / Map / Satellite / Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Playa del Carmen\n  > ★★½ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984-873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > More...   Map   Satellite   Terrain\n  > 2000 ft\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Playa del Carmen\n\n嵌入在文档中的图片的 md5 哈希值是什么？\n\naadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "实验目的",
+      "answer_candidates": [
+        "实验目的",
+        "实验目的",
+        "实验目的",
+        "分析步骤必须清楚、详细，且有中间过程（截图）；",
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "打开文件："
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "实验要求",
+      "answer_candidates": [
+        "实验要求",
+        "实验要求",
+        "实验要求",
+        "撰写实验报告；",
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "实验材料",
+      "answer_candidates": [
+        "实验材料",
+        "注意：有多个邮件哦！",
+        "实验材料",
+        "实验材料",
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "实验步骤",
+      "answer_candidates": [
+        "实验步骤",
+        "成绩评定依据分析步骤及邮件数量及内容。",
+        "实验步骤",
+        "实验步骤",
+        "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": [
+        "完成邮件信息重建，并回答上述问题。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "墨西哥",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {
+    "4": "（4）Ann 告诉她爱人携带哪两个东西？",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\n2.实验要求\n\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n\n（2）撰写实验报告；\n\n（3）注意：有多个邮件哦！\n\n（4）成绩评定依据分析步骤及邮件数量及内容。\n\n3.实验材料\n\n网络数据流文件：潜逃之谜.pcap 文件。\n\n4.实验步骤\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n（1） 打开文件：\n\n[图1 截图] Wireshark 主窗口数据包列表，显示 No./Time/Source/Destination/Protocol/Length/Info 列。下方展开 Frame/Ethernet/IP/UDP/Syslog 协议细节及十六进制转储。Syslog 消息含 FIREWALL:BLOCKEDIN 与 OUT 日志。\n  Frame length: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  Ethernet Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Ethernet Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  IP Src: 192.168.1.10\n  IP Dst: 192.168.1.30\n  Protocol: Syslog (514)\n  Syslog message: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76\n  > 2 3.404968 Vmware_c0:00:02 Vmware_c0:89:a6 ARP 42 who has 192.168.1.2? Tell 192.168.1.10\n  > 3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP 42 who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP version 4, broadcast\n  > 7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > 49 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request\n  > 49 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > 49 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 49 49.067142 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n\n（2）\n\n重建内容如图：\n\n[图2 截图] Wireshark Follow TCP Stream 内容，展示 SMTP AUTH LOGIN 认证过程及邮件 DATA 段开头。Base64 认证字符串被高亮选中。\n  AUTH LOGIN result: 235 AUTHENTICATION SUCCESSFUL\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  Message-ID: <001101ca49ae5e93e45b059f01a8c0@annlaptop>\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 HELP, 250 OK, 334 UGFzc3dvcmQ6, 334 VXNlcm5hbWU6, 354 START MAIL INPUT, AUTH LOGIN, DATA, MAIL FROM, NTU4jAwbHo=, RCPT TO, c25lYWt5ZzMzaktAA0hbb2wuY29t\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYWt5ZzMzaktAA0hbb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4jAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <mistersecretx@aol.com>\n  > 250 OK\n  > DATA\n\n[图3 截图] 邮件客户端界面，显示 Ann Dercover 发送给 sec558@gmail.com 的邮件，主题为「Sorry~ I can't do lunch next week...」。含回复/转发按钮。\n  From: Ann Dercover<sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  Body: Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\n[图4 截图] 邮件客户端显示 Ann Dercover 发送给 mistersecretx@aol.com 的邮件，主题为 rendezvous。附件 secretrendezvous.docx（203 KB），正文含「Bring your fake passport and a bathing suit. Address attached. love, Ann」。\n  From: Ann Dercover<sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Date: 周六 2009/10/10 21:38\n  Attachment: secretrendezvous.docx 203 KB\n  Body: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecretx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n使用 networkminer 进行提取文件：\n\n[图5 截图] NetworkMiner 3.0 主窗口的 Files 标签页，显示从 SMTP 流量中重建的文件列表（lunchmenstv.html、lunchmenstv.eml、rendezvous.html、rendezvous.eml、secretrendezvous.docx），其中 secretrendezvous.docx 行被选中。\n  Tabs: Hosts (16), Files (5), Images, Messages (2), Credentials (1), Sessions (2), DNS (11), Parameters (79), Keywords\n  Filter (keyword filter): Enter a keyword filter\n  Case sensitive: checkbox\n  ExactPhrase: Any column\n  Columns: Frame nr., Filename, Extension, Size, Source host, S. port, Destination host, D. port, Protocol, Timestamp, Reconstructed file path\n  Case Panel Filename: MD5\n  文件名: lunchmenstv.eml, lunchmenstv.html, rendezvous.eml, rendezvous.html, secretrendezvous.docx\n  > NetworkMiner 3.0\n  > File Tools Help\n  > Hosts (16) Files (5) Images Messages (2) Credentials (1) Sessions (2) DNS (11) Parameters (79) Keywords\n  > Enter a keyword filter\n  > Case sensitive ExactPhrase: Any column Clear Apply\n  > Case Panel Filename MD5\n  > Frame nr. Filename Extension Size Source host S. port Destination host D. port Protocol Timestamp Reconstructed file path\n  > 80 lunchmenstv.html html 400 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 80 lunchmenstv.eml eml 1 350 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 rendezvous.html html 402 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 secretrendezvous.docx docx 207 438 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n  > 557 rendezvous.eml eml 286 628 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass\n\n[图6 截图] NetworkMiner 的 secretrendezvous.docx File Details 对话框，显示文件名、MD5、SHA1、SHA256、Path、Size、LastWriteTime、Source、Destination 等元数据，并提供 Hexdump 预览。MD5 行被红框标出。\n  Name: secretrendezvous.docx\n  MD5: 9e423e11db88f01bbff81172839e1923\n  SHA1: 654efdb101d6735482c15f6eee7305d245ab8f4f\n  SHA256: 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434\n  Path: C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile\n  Size: 207438\n  LastWriteTime: 2009/10/10 13:38\n  Source: 192.168.1.159 [ANN-LAPTOP]\n  Destination: 64.12.102.142 [smtp.cs.com] [smtp.aol.com]\n  Read limit: 1024\n  Show as: Hexdump\n  Font size: 10\n  Type: DOCX\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > secretrendezvous.docx - File Details\n  > Name secretrendezvous.docx\n  > MD5 9e423e11db88f01bbff81172839e1923\n  > SHA1 654efdb101d6735482c15f6eee7305d245ab8f4f\n  > SHA256 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434\n  > Path C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile\n  > Size 207438\n  > LastWriteTime 2009/10/10 13:38\n  > Source 192.168.1.159 [ANN-LAPTOP]\n  > Destination 64.12.102.142 [smtp.cs.com] [smtp.aol.com]\n  > Read limit: 1024 Show as: Hexdump Font size: 10 Type:\n  > DOCX\n\n由此回答上述问题：\n\nAnn 的电邮地址是什么？\n\nAnn Dercover<sneakyg33k@aol.com>\n\nAnn 邮箱口令是什么？\n\n558r00lz\n\nAnn 秘密爱人的电邮地址是什么？\n\nmistersecretx@aol.com\n\nAnn 告诉她爱人携带哪两个东西？\n\nfake passport and a bathing suit\n\nAnn 发送给她爱人的附件名称是什么？\n\nsecretrendezvous.docx\n\nAnn 发送给她爱人的附件的 md5 哈希值是什么？\n\n9e423e11db88f01bbff81172839e1923\n\n他们约会地点在哪个国家、哪个城市？\n\n墨西哥  普拉亚德尔卡曼\n\n[图7 截图] Google Maps 地图界面，定位至 Playa del Carmen（墨西哥），并弹出该地点的信息气泡。属于根据邮件附件线索查找约会地点的步骤。\n  地点名称: Playa del Carmen\n  评分/评论数: ★★½ 36 reviews · more info\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编/国家: Playa del Carmen, 77780, Mexico\n  电话: 01 984-873 4000\n  底部链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit\n  视图选项: More... / Map / Satellite / Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Playa del Carmen\n  > ★★½ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984-873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > More...   Map   Satellite   Terrain\n  > 2000 ft\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Playa del Carmen\n\n嵌入在文档中的图片的 md5 哈希值是什么？\n\naadeace50997b1ba24b09ac2ef1940b7"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主窗口数据包列表，显示 No./Time/Source/Destination/Protocol/Length/Info 列。下方展开 Frame/Ethernet/IP/UDP/Syslog 协议细节及十六进制转储。Syslog 消息含 FIREWALL:BLOCKEDIN 与 OUT 日志。",
+      "fields": [
+        {
+          "name": "Frame length",
+          "value": "230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)"
+        },
+        {
+          "name": "Ethernet Src",
+          "value": "Vmware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Ethernet Dst",
+          "value": "Vmware_c0:89:a6 (00:0c:29:c0:89:a6)"
+        },
+        {
+          "name": "IP Src",
+          "value": "192.168.1.10"
+        },
+        {
+          "name": "IP Dst",
+          "value": "192.168.1.30"
+        },
+        {
+          "name": "Protocol",
+          "value": "Syslog (514)"
+        },
+        {
+          "name": "Syslog message",
+          "value": "KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=10.1.1.255 LEN=76",
+        "2 3.404968 Vmware_c0:00:02 Vmware_c0:89:a6 ARP 42 who has 192.168.1.2? Tell 192.168.1.10",
+        "3 4.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP 42 who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP version 4, broadcast",
+        "7 32.996058 192.168.1.10 192.168.1.30 Syslog 236 KERN.WARNING: Oct 10 12:34:26 gateway kernel: [46768.856594] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0",
+        "49 49.058250 192.168.1.159 192.168.1.255 BROWSER 216 Get Backup List Request",
+        "49 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0",
+        "49 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>",
+        "49 49.067142 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00:21:70:4d:4f:ae:0",
+        "Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 内容，展示 SMTP AUTH LOGIN 认证过程及邮件 DATA 段开头。Base64 认证字符串被高亮选中。",
+      "fields": [
+        {
+          "name": "AUTH LOGIN result",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        },
+        {
+          "name": "MAIL FROM",
+          "value": "<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "RCPT TO",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae5e93e45b059f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "235 AUTHENTICATION SUCCESSFUL",
+        "250 HELP",
+        "250 OK",
+        "334 UGFzc3dvcmQ6",
+        "334 VXNlcm5hbWU6",
+        "354 START MAIL INPUT",
+        "AUTH LOGIN",
+        "DATA",
+        "MAIL FROM",
+        "NTU4jAwbHo=",
+        "RCPT TO",
+        "c25lYWt5ZzMzaktAA0hbb2wuY29t"
+      ],
+      "raw_lines": [
+        "250 HELP",
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c25lYWt5ZzMzaktAA0hbb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4jAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "250 OK",
+        "RCPT TO: <mistersecretx@aol.com>",
+        "250 OK",
+        "DATA"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端界面，显示 Ann Dercover 发送给 sec558@gmail.com 的邮件，主题为「Sorry~ I can't do lunch next week...」。含回复/转发按钮。",
+      "fields": [
+        {
+          "name": "From",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "Body",
+          "value": "Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: sec558@gmail.com",
+        "Sorry~ I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端显示 Ann Dercover 发送给 mistersecretx@aol.com 的邮件，主题为 rendezvous。附件 secretrendezvous.docx（203 KB），正文含「Bring your fake passport and a bathing suit. Address attached. love, Ann」。",
+      "fields": [
+        {
+          "name": "From",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "Date",
+          "value": "周六 2009/10/10 21:38"
+        },
+        {
+          "name": "Attachment",
+          "value": "secretrendezvous.docx 203 KB"
+        },
+        {
+          "name": "Body",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: mistersecretx@aol.com",
+        "周六 2009/10/10 21:38",
+        "secretrendezvous.docx",
+        "203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "other",
+      "visible_summary": "NetworkMiner 3.0 主窗口的 Files 标签页，显示从 SMTP 流量中重建的文件列表（lunchmenstv.html、lunchmenstv.eml、rendezvous.html、rendezvous.eml、secretrendezvous.docx），其中 secretrendezvous.docx 行被选中。",
+      "fields": [
+        {
+          "name": "Tabs",
+          "value": "Hosts (16), Files (5), Images, Messages (2), Credentials (1), Sessions (2), DNS (11), Parameters (79), Keywords"
+        },
+        {
+          "name": "Filter (keyword filter)",
+          "value": "Enter a keyword filter"
+        },
+        {
+          "name": "Case sensitive",
+          "value": "checkbox"
+        },
+        {
+          "name": "ExactPhrase",
+          "value": "Any column"
+        },
+        {
+          "name": "Columns",
+          "value": "Frame nr., Filename, Extension, Size, Source host, S. port, Destination host, D. port, Protocol, Timestamp, Reconstructed file path"
+        },
+        {
+          "name": "Case Panel Filename",
+          "value": "MD5"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "lunchmenstv.eml",
+        "lunchmenstv.html",
+        "rendezvous.eml",
+        "rendezvous.html",
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "NetworkMiner 3.0",
+        "File Tools Help",
+        "Hosts (16) Files (5) Images Messages (2) Credentials (1) Sessions (2) DNS (11) Parameters (79) Keywords",
+        "Enter a keyword filter",
+        "Case sensitive ExactPhrase: Any column Clear Apply",
+        "Case Panel Filename MD5",
+        "Frame nr. Filename Extension Size Source host S. port Destination host D. port Protocol Timestamp Reconstructed file path",
+        "80 lunchmenstv.html html 400 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass",
+        "80 lunchmenstv.eml eml 1 350 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:36:31 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass",
+        "557 rendezvous.html html 402 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass",
+        "557 secretrendezvous.docx docx 207 438 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass",
+        "557 rendezvous.eml eml 286 628 B 192.168.1.159 [ANN-LAPTOP] TCP 1036 64.12.102.142 [smtp.cs.com] [smtp.aol.com] TCP 587 SMTP 2009-10-10 13:38:13 UTC+00 C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\Ass"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "md5_tool",
+      "visible_summary": "NetworkMiner 的 secretrendezvous.docx File Details 对话框，显示文件名、MD5、SHA1、SHA256、Path、Size、LastWriteTime、Source、Destination 等元数据，并提供 Hexdump 预览。MD5 行被红框标出。",
+      "fields": [
+        {
+          "name": "Name",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "MD5",
+          "value": "9e423e11db88f01bbff81172839e1923"
+        },
+        {
+          "name": "SHA1",
+          "value": "654efdb101d6735482c15f6eee7305d245ab8f4f"
+        },
+        {
+          "name": "SHA256",
+          "value": "0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434"
+        },
+        {
+          "name": "Path",
+          "value": "C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile"
+        },
+        {
+          "name": "Size",
+          "value": "207438"
+        },
+        {
+          "name": "LastWriteTime",
+          "value": "2009/10/10 13:38"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.159 [ANN-LAPTOP]"
+        },
+        {
+          "name": "Destination",
+          "value": "64.12.102.142 [smtp.cs.com] [smtp.aol.com]"
+        },
+        {
+          "name": "Read limit",
+          "value": "1024"
+        },
+        {
+          "name": "Show as",
+          "value": "Hexdump"
+        },
+        {
+          "name": "Font size",
+          "value": "10"
+        },
+        {
+          "name": "Type",
+          "value": "DOCX"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "secretrendezvous.docx - File Details",
+        "Name secretrendezvous.docx",
+        "MD5 9e423e11db88f01bbff81172839e1923",
+        "SHA1 654efdb101d6735482c15f6eee7305d245ab8f4f",
+        "SHA256 0eeacf280329a375498dc71c837ad4d773d3b9bdaee1593e60ad434",
+        "Path C:\\Users\\33809\\AppData\\Local\\NetworkMiner\\AssembledFile",
+        "Size 207438",
+        "LastWriteTime 2009/10/10 13:38",
+        "Source 192.168.1.159 [ANN-LAPTOP]",
+        "Destination 64.12.102.142 [smtp.cs.com] [smtp.aol.com]",
+        "Read limit: 1024 Show as: Hexdump Font size: 10 Type:",
+        "DOCX"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "map",
+      "visible_summary": "Google Maps 地图界面，定位至 Playa del Carmen（墨西哥），并弹出该地点的信息气泡。属于根据邮件附件线索查找约会地点的步骤。",
+      "fields": [
+        {
+          "name": "地点名称",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分/评论数",
+          "value": "★★½ 36 reviews · more info"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida"
+        },
+        {
+          "name": "城市/邮编/国家",
+          "value": "Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984-873 4000"
+        },
+        {
+          "name": "底部链接",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit"
+        },
+        {
+          "name": "视图选项",
+          "value": "More... / Map / Satellite / Terrain"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Playa del Carmen",
+        "★★½ 36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984-873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send Edit",
+        "More...   Map   Satellite   Terrain",
+        "2000 ft",
+        "1 km",
+        "©2009 Google - Map data ©2009 INEGI - Terms of Use",
+        "Playa del Carmen"
+      ]
+    }
+  ]
+}

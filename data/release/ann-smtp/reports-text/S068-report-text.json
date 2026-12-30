@@ -1,0 +1,390 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S068",
+  "student_name": "S068",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于 Wireshark 的网络数据流逆向分析实验报告\n姓名        S068\n学号       S068\n2025年07月07日\n基于 Wireshark 的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n环境：Wireshark工具\n材料：网络数据流文件：潜逃之谜.pcap 文件。\n要求：（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。 。\n三、实验任务\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n四、实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n首先通过筛选邮件协议可知，Ann使用的是SMTP协议来发送邮件，Ann一共发送了两次邮件，通过分析数据包可知Ann的电邮地址为sneakyg33k@aol.com，pass后为口令，转化为base64格式后可知邮箱口令为558r00lz，第一封电子邮件的收件地址为sneakyg33k@aol.com，邮件内容如下图：\n翻译为：抱歉——毕竟我下周没办法一起吃午饭了。我要出城去。改个时间吧！——安。\n第二封电子邮件的收件地址为sneakyg33k@aol.com，邮件内容如下图：\n翻译为：嗨，亲爱的！带上你的假护照和泳衣。地址见附件。爱你的，安。\n以及一个附件名为secretrendezvous.docx的附件。\n附件内容如下图：\n由上述两封邮件的内容可知第二封电子元件是发给Ann的秘密爱人的，Ann 秘密爱人的电邮地址是mistersecretx@aol.com。\n计算附件的MD5哈希值为：9E423E11DB88F01BBFF81172839E1923\n将secretrendezvous.docx格式改为zip的压缩包，解压后找到嵌入的图片，并进行MD5哈希：\n嵌入在文档中的图片的 md5 哈希值是AADEACE50997B1BA24B09AC2EF1940B7\nAnn 的电邮地址是什么？\nAnn 的电邮地址是sneakyg33k@aol.com\n（2）Ann 邮箱口令是什么？\nAnn 邮箱口令是558r00lz\n（3）Ann 秘密爱人的电邮地址是什么？\nAnn 秘密爱人的电邮地址是sneakyg33k@aol.com\n（4）Ann 告诉她爱人携带哪两个东西？\nAnn 告诉她爱人携带假护照和泳衣。\n（5）Ann 发送给她爱人的附件名称是什么？\n附件名为secretrendezvous.docx\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\nMD5哈希值为：9E423E11DB88F01BBFF81172839E1923\n（7）他们约会地点在哪个国家、哪个城市？\n墨西哥的普拉亚德尔卡曼\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\nMD5哈希值为：AADEACE50997B1BA24B09AC2EF1940B7\n五、实验分析\n如何利用 Wireshark 命令行获取特定类型网络数据流，并给出示例？\ntshark -i <网卡名> -f \"<过滤表达式>\" -w <输出文件> t\n如抓取所有 HTTP 流量：\ntshark -i eth0 -f \"tcp port 80\" -w http_traffic.pcap\nBase64 编码规则是什么，如何利 Base64 编码提取邮件交互过程中的信息，比如用户名、口令等，请结合数据结构相关知识，给出详细数据结构和算法伪代码？\nBase64 是一种用 64 个可打印字符（A-Z, a-z, 0-9, +, /）表示二进制数据的编码方案，其核心规则如下：\n数据分组将原始二进制数据按 3 字节（24 位） 分组，若最后一组不足3字节：缺1字节：补2个0位，输出加1个 =，缺2字节：补4个0位，输出加2个 =。每 24 位数据拆分为 4 组 6 位数据，每组 6 位值（0-63）映射到 Base64 字符表（A-Z, a-z, 0-9, +, /）。\nclass EmailAuthPacket:\ndef __init__(self):\nself.protocol: str      # 协议类型 (e.g., SMTP/POP3)\nself.timestamp: float   # 捕获时间戳\nself.payload: bytes     # 原始负载数据\nself.credentials: list[Credential] = []  # 提取的凭证\nclass Credential:\ndef __init__(self):\nself.type: str          # \"username\" 或 \"password\"\nself.encoded: str      # Base64 编码字符串\nself.decoded: str      # 解码后的明文\nfunction extract_credentials(packets: list[EmailAuthPacket]) -> list[Credential]:\ncredentials = []\nfor packet in packets:\n# 1. 识别认证流程特征\nif packet.payload contains \"AUTH LOGIN\" or \"AUTH PLAIN\":\n# 2. 定位Base64字段 (RFC 4954规范)\nbase64_blocks = find_consecutive_base64_blocks(packet.payload)\n# 3. 过滤有效凭证字段 (排除协议指令)\nfor block in base64_blocks:\nif is_credential_block(block):  # 检查长度和上下文\n# 4. 创建凭证对象\ncred = Credential()\ncred.encoded = block\n# 5. Base64解码\ncred.decoded = base64_decode(block)\n# 6. 类型标注\ncred.type = \"username\" if len(credentials)%2==0 else \"password\"\ncredentials.append(cred)\nreturn credentials\n# Base64解码核心算法\nfunction base64_decode(encoded: str) -> str:\n# 移除填充符并建立字符映射\nbase64_table = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\"\nclean_str = encoded.replace('=', '')\n# 二进制重组\nbit_stream = \"\"\nfor char in clean_str:\nindex = base64_table.index(char)\nbit_stream += bin(index)[2:].zfill(6)  # 6位二进制表示\n# 转换为字节\nbytes_list = []\nfor i in range(0, len(bit_stream), 8):\nbyte = bit_stream[i:i+8]\nif len(byte) == 8:\nbytes_list.append(int(byte, 2))\n# 返回UTF-8解码结果\nreturn bytes(bytes_list).decode('utf-8', errors='ignore')\n针对 SMTP 协议，思考 SMTP 流分析算法？\n数据处理流程\n会话重组阶段\n从网络数据包序列中重组完整的TCP会话流\n生成唯一会话标识符（源IP:端口+目标IP:端口）\n记录会话开始和结束时间戳\n状态机初始化\n初始状态设为\"CONNECT\"（连接建立阶段）\n准备缓冲区用于暂存邮件内容\n初始化数据结构存储提取的凭证和元数据\n逐行解析过程算法按顺序处理每个网络数据段：\nCONNECT状态：等待服务器发送\"220\"就绪响应\n收到响应后进入EHLO状态\nEHLO状态：处理客户端身份声明\n识别\"EHLO\"命令\n记录客户端声明信息\nAUTH状态：处理认证流程\n检测\"AUTH LOGIN\"指令\n进入CREDENTIALS状态准备接收凭证\nCREDENTIALS状态：提取认证信息\n识别服务器发送的\"334\"凭证提示\n检测Base64编码的用户名/密码\n解码并存储凭证\n凭证收集完成后进入MAIL状态\nMAIL状态：处理邮件元数据\n提取\"MAIL FROM\"发件人地址\n收集\"RCPT TO\"收件人列表\n检测\"DATA\"命令进入数据状态\nDATA状态：处理邮件内容\n收集所有数据行直到遇到单独的点\".\"结束符\n解析邮件头部信息（主题等）\n存储完整邮件内容\nQUIT状态：处理会话结束\n识别\"QUIT\"命令\n标记会话正常结束",
+  "fused_document_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n[图1 截图] Wireshark 包列表，显示从 192.168.1.159 到 64.12.102.142 的 SMTP 会话，包含 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO 等命令及 Base64 认证数据。属于捕获首封邮件通信过程的步骤。\n  No.: 56-80\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 64.12.102.142 / 192.168.1.159\n  Protocol: SMTP\n  Info: 含 220、250、334、235 等响应码与命令\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM:<sneakyg33k@aol.com>, RCPT TO:<sec558@gmail.com>, STARTTLS\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.988439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN XAOL-UAS-MB | STARTTLS | CHUNKING |\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 62 85.228242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 83.321088 192.168.1.159 64.12.102.142 SMTP 86 C: User: c251Vmt5Zz%sZ@0Hhb2wUV29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c3Awh0A=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n\n[图2 截图] Wireshark 包列表，显示从 192.168.1.159 到 64.12.102.142 的第二段 SMTP 会话，与图1结构相同，但 RCPT TO 指向 mrterx@aol.com。属于捕获第二封邮件通信过程的步骤。\n  No.: 116-138\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 64.12.102.142 / 192.168.1.159\n  Protocol: SMTP\n  邮箱: mrterx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM:<sneakyg33k@aol.com>, RCPT TO:<mrterx@aol.com>\n  > 116 243.078003 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > 117 243.079029 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 119 243.191340 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN XAOL-UAS-MB | STARTTLS | CHUNKING |\n  > 120 243.193067 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 122 243.301425 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 123 243.302383 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251Vmt5Zz%sZ@0Hhb2wUV29t\n  > 125 243.413344 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 126 243.414205 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c3Awh0A=\n  > 128 243.536905 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 129 243.540579 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 131 243.657931 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 132 243.658756 192.168.1.159 64.12.102.142 SMTP 88 C: RCPT TO: <mrterx@aol.com>\n\n首先通过筛选邮件协议可知，Ann使用的是SMTP协议来发送邮件，Ann一共发送了两次邮件，通过分析数据包可知Ann的电邮地址为sneakyg33k@aol.com，pass后为口令，转化为base64格式后可知邮箱口令为558r00lz，第一封电子邮件的收件地址为sneakyg33k@aol.com，邮件内容如下图：\n\n[图3 截图] Wireshark Follow TCP Stream 视图中邮件正文的 text/plain 部分，显示 Ann 取消午餐约会的回复文本。属于还原邮件纯文本正文的步骤。\n  Content-Transfer-Encoding: quoted-printable\n  MIME boundary: _NextPart_000_0006_01CA497C.3E4B6020\n  > Content-Transfer-Encoding: quoted-printable\n  > Sorry-- I can't do lunch next week after all. Heading out of town. =\n  > Another time! -Ann\n  > --------=_NextPart_000_0006_01CA497C.3E4B6020\n\n翻译为：抱歉——毕竟我下周没办法一起吃午饭了。我要出城去。改个时间吧！——安。\n\n第二封电子邮件的收件地址为sneakyg33k@aol.com，邮件内容如下图：\n\n[图4 截图] Wireshark Follow TCP Stream 视图中第二封邮件的多部分 MIME 内容，含 text/html 正文（关于带假护照和泳衣赴约）以及附件 secretrendezvous.docx 的声明。属于还原邮件 HTML 正文与附件信息的步骤。\n  Content-Type (text/html): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (text/html): quoted-printable\n  Content-Type (attachment): application/octet-stream; name=\"secretrendezvous.docx\"\n  Content-Transfer-Encoding (attachment): base64\n  Content-Disposition: attachment; filename=\"secretrendezvous.docx\"\n  MIME boundary: _NextPart_001_000E_01CA497C.9DEC1E70 / _NextPart_000_000D_01CA497C.9DEC1E70\n  文件名: secretrendezvous.docx\n  > Content-Transfer-Encoding: quoted-printable\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address =\n  > attached. love, Ann\n  > --------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/html;\n  > charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">\n  > <HTML><HEAD>\n  > <META http-equiv=3DContent-Type content=3D\"text/html; =\n  > charset=3Diso-8859-1\">\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n\n翻译为：嗨，亲爱的！带上你的假护照和泳衣。地址见附件。爱你的，安。\n\n以及一个附件名为secretrendezvous.docx的附件。\n\n附件内容如下图：\n\n[图5 截图] Google Maps 截图，显示 Playa del Carmen 地点信息卡，附有\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"的注释。属于从邮件附件中提取约会地点并定位地图的步骤。\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  Phone: 01 984 873 4000\n  Map controls: More... / Map / Satellite / Terrain\n  Map scale: 2000 ft / 1 km\n  Attribution: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  Note text: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★½ 36 reviews - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send\n  > Edit\n  > More...   Map   Satellite   Terrain\n  > 2000 ft\n  > 1 km\n\n由上述两封邮件的内容可知第二封电子元件是发给Ann的秘密爱人的，Ann 秘密爱人的电邮地址是mistersecretx@aol.com。\n\n[图6 截图] Windows PowerShell 终端执行 Get-FileHash -Algorithm MD5 secretrendezvous.docx，输出 secretrendezvous.docx 的 MD5 哈希值与路径。属于对邮件附件计算 MD5 校验和的步骤。\n  Algorithm: MD5\n  Hash: 9E423E11DB88F01BBFF81172839E1923\n  Path: C:\\Users\\dsc\\Desktop\\学习\\实...\n  Command: Get-FileHash -Algorithm MD5 secretrendezvous.docx\n  PSPrompt: PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4>\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4> Get-FileHash -Algorithm MD5 secretrendezvous.docx\n  > Algorithm       Hash                                        Path\n  > ---------       ----                                        ----\n  > MD5             9E423E11DB88F01BBFF81172839E1923             C:\\Users\\dsc\\Desktop\\学习\\实...\n\n计算附件的MD5哈希值为：9E423E11DB88F01BBFF81172839E1923\n\n将secretrendezvous.docx格式改为zip的压缩包，解压后找到嵌入的图片，并进行MD5哈希：\n\n[图7 截图] Windows PowerShell 终端窗口截图，执行 Get-FileHash 命令对 image1.png 计算 MD5 哈希值，显示算法、哈希值与文件路径三列结果。\n  Algorithm: MD5\n  Hash: AADEACE50997B1BA24B09AC2EF1940B7\n  Path: C:\\Users\\dsc\\Desktop\\学习\\实...\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: image1.png\n  > PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4\\escape_plan\\word\\media> Get-FileHash -Algorithm MD5 image1.png\n  > Algorithm    Hash                                              Path\n  > ---------    ----                                              ----\n  > MD5          AADEACE50997B1BA24B09AC2EF1940B7                  C:\\Users\\dsc\\Desktop\\学习\\实...\n\n嵌入在文档中的图片的 md5 哈希值是AADEACE50997B1BA24B09AC2EF1940B7\n\nAnn 的电邮地址是什么？\n\nAnn 的电邮地址是sneakyg33k@aol.com\n\nAnn 邮箱口令是558r00lz\n\nAnn 秘密爱人的电邮地址是sneakyg33k@aol.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\nAnn 告诉她爱人携带假护照和泳衣。\n\n附件名为secretrendezvous.docx\n\nMD5哈希值为：9E423E11DB88F01BBFF81172839E1923\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n墨西哥的普拉亚德尔卡曼\n\nMD5哈希值为：AADEACE50997B1BA24B09AC2EF1940B7\n\n五、实验分析\n\n如何利用 Wireshark 命令行获取特定类型网络数据流，并给出示例？\n\ntshark -i <网卡名> -f \"<过滤表达式>\" -w <输出文件> t\n\n如抓取所有 HTTP 流量：\n\ntshark -i eth0 -f \"tcp port 80\" -w http_traffic.pcap\n\nBase64 编码规则是什么，如何利 Base64 编码提取邮件交互过程中的信息，比如用户名、口令等，请结合数据结构相关知识，给出详细数据结构和算法伪代码？\n\nBase64 是一种用 64 个可打印字符（A-Z, a-z, 0-9, +, /）表示二进制数据的编码方案，其核心规则如下：\n\n数据分组将原始二进制数据按 3 字节（24 位） 分组，若最后一组不足3字节：缺1字节：补2个0位，输出加1个 =，缺2字节：补4个0位，输出加2个 =。每 24 位数据拆分为 4 组 6 位数据，每组 6 位值（0-63）映射到 Base64 字符表（A-Z, a-z, 0-9, +, /）。\n\nclass EmailAuthPacket:\n\ndef __init__(self):\n\nself.protocol: str      # 协议类型 (e.g., SMTP/POP3)\n\nself.timestamp: float   # 捕获时间戳\n\nself.payload: bytes     # 原始负载数据\n\nself.credentials: list[Credential] = []  # 提取的凭证\n\nclass Credential:\n\ndef __init__(self):\n\nself.type: str          # \"username\" 或 \"password\"\n\nself.encoded: str      # Base64 编码字符串\n\nself.decoded: str      # 解码后的明文\n\nfunction extract_credentials(packets: list[EmailAuthPacket]) -> list[Credential]:\n\ncredentials = []\n\nfor packet in packets:\n\n# 1. 识别认证流程特征\n\nif packet.payload contains \"AUTH LOGIN\" or \"AUTH PLAIN\":\n\n# 2. 定位Base64字段 (RFC 4954规范)\n\nbase64_blocks = find_consecutive_base64_blocks(packet.payload)\n\n# 3. 过滤有效凭证字段 (排除协议指令)\n\nfor block in base64_blocks:\n\nif is_credential_block(block):  # 检查长度和上下文\n\n# 4. 创建凭证对象\n\ncred = Credential()\n\ncred.encoded = block\n\n# 5. Base64解码\n\ncred.decoded = base64_decode(block)\n\n# 6. 类型标注\n\ncred.type = \"username\" if len(credentials)%2==0 else \"password\"\n\ncredentials.append(cred)\n\nreturn credentials\n\n# Base64解码核心算法\n\nfunction base64_decode(encoded: str) -> str:\n\n# 移除填充符并建立字符映射\n\nbase64_table = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\"\n\nclean_str = encoded.replace('=', '')\n\n# 二进制重组\n\nbit_stream = \"\"\n\nfor char in clean_str:\n\nindex = base64_table.index(char)\n\nbit_stream += bin(index)[2:].zfill(6)  # 6位二进制表示\n\n# 转换为字节\n\nbytes_list = []\n\nfor i in range(0, len(bit_stream), 8):\n\nbyte = bit_stream[i:i+8]\n\nif len(byte) == 8:\n\nbytes_list.append(int(byte, 2))\n\n# 返回UTF-8解码结果\n\nreturn bytes(bytes_list).decode('utf-8', errors='ignore')\n\n针对 SMTP 协议，思考 SMTP 流分析算法？\n\n数据处理流程\n\n会话重组阶段\n\n从网络数据包序列中重组完整的TCP会话流\n\n生成唯一会话标识符（源IP:端口+目标IP:端口）\n\n记录会话开始和结束时间戳\n\n状态机初始化\n\n初始状态设为\"CONNECT\"（连接建立阶段）\n\n准备缓冲区用于暂存邮件内容\n\n初始化数据结构存储提取的凭证和元数据\n\n逐行解析过程算法按顺序处理每个网络数据段：\n\nCONNECT状态：等待服务器发送\"220\"就绪响应\n\n收到响应后进入EHLO状态\n\nEHLO状态：处理客户端身份声明\n\n识别\"EHLO\"命令\n\n记录客户端声明信息\n\nAUTH状态：处理认证流程\n\n检测\"AUTH LOGIN\"指令\n\n进入CREDENTIALS状态准备接收凭证\n\nCREDENTIALS状态：提取认证信息\n\n识别服务器发送的\"334\"凭证提示\n\n检测Base64编码的用户名/密码\n\n解码并存储凭证\n\n凭证收集完成后进入MAIL状态\n\nMAIL状态：处理邮件元数据\n\n提取\"MAIL FROM\"发件人地址\n\n收集\"RCPT TO\"收件人列表\n\n检测\"DATA\"命令进入数据状态\n\nDATA状态：处理邮件内容\n\n收集所有数据行直到遇到单独的点\".\"结束符\n\n解析邮件头部信息（主题等）\n\n存储完整邮件内容\n\nQUIT状态：处理会话结束\n\n识别\"QUIT\"命令\n\n标记会话正常结束",
+  "process_section_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n[图1 截图] Wireshark 包列表，显示从 192.168.1.159 到 64.12.102.142 的 SMTP 会话，包含 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO 等命令及 Base64 认证数据。属于捕获首封邮件通信过程的步骤。\n  No.: 56-80\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 64.12.102.142 / 192.168.1.159\n  Protocol: SMTP\n  Info: 含 220、250、334、235 等响应码与命令\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM:<sneakyg33k@aol.com>, RCPT TO:<sec558@gmail.com>, STARTTLS\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.988439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN XAOL-UAS-MB | STARTTLS | CHUNKING |\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 62 85.228242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 83.321088 192.168.1.159 64.12.102.142 SMTP 86 C: User: c251Vmt5Zz%sZ@0Hhb2wUV29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c3Awh0A=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n\n[图2 截图] Wireshark 包列表，显示从 192.168.1.159 到 64.12.102.142 的第二段 SMTP 会话，与图1结构相同，但 RCPT TO 指向 mrterx@aol.com。属于捕获第二封邮件通信过程的步骤。\n  No.: 116-138\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 64.12.102.142 / 192.168.1.159\n  Protocol: SMTP\n  邮箱: mrterx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM:<sneakyg33k@aol.com>, RCPT TO:<mrterx@aol.com>\n  > 116 243.078003 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > 117 243.079029 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 119 243.191340 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN XAOL-UAS-MB | STARTTLS | CHUNKING |\n  > 120 243.193067 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 122 243.301425 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 123 243.302383 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251Vmt5Zz%sZ@0Hhb2wUV29t\n  > 125 243.413344 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 126 243.414205 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c3Awh0A=\n  > 128 243.536905 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 129 243.540579 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 131 243.657931 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 132 243.658756 192.168.1.159 64.12.102.142 SMTP 88 C: RCPT TO: <mrterx@aol.com>\n\n首先通过筛选邮件协议可知，Ann使用的是SMTP协议来发送邮件，Ann一共发送了两次邮件，通过分析数据包可知Ann的电邮地址为sneakyg33k@aol.com，pass后为口令，转化为base64格式后可知邮箱口令为558r00lz，第一封电子邮件的收件地址为sneakyg33k@aol.com，邮件内容如下图：\n\n[图3 截图] Wireshark Follow TCP Stream 视图中邮件正文的 text/plain 部分，显示 Ann 取消午餐约会的回复文本。属于还原邮件纯文本正文的步骤。\n  Content-Transfer-Encoding: quoted-printable\n  MIME boundary: _NextPart_000_0006_01CA497C.3E4B6020\n  > Content-Transfer-Encoding: quoted-printable\n  > Sorry-- I can't do lunch next week after all. Heading out of town. =\n  > Another time! -Ann\n  > --------=_NextPart_000_0006_01CA497C.3E4B6020\n\n翻译为：抱歉——毕竟我下周没办法一起吃午饭了。我要出城去。改个时间吧！——安。\n\n第二封电子邮件的收件地址为sneakyg33k@aol.com，邮件内容如下图：\n\n[图4 截图] Wireshark Follow TCP Stream 视图中第二封邮件的多部分 MIME 内容，含 text/html 正文（关于带假护照和泳衣赴约）以及附件 secretrendezvous.docx 的声明。属于还原邮件 HTML 正文与附件信息的步骤。\n  Content-Type (text/html): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (text/html): quoted-printable\n  Content-Type (attachment): application/octet-stream; name=\"secretrendezvous.docx\"\n  Content-Transfer-Encoding (attachment): base64\n  Content-Disposition: attachment; filename=\"secretrendezvous.docx\"\n  MIME boundary: _NextPart_001_000E_01CA497C.9DEC1E70 / _NextPart_000_000D_01CA497C.9DEC1E70\n  文件名: secretrendezvous.docx\n  > Content-Transfer-Encoding: quoted-printable\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address =\n  > attached. love, Ann\n  > --------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/html;\n  > charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">\n  > <HTML><HEAD>\n  > <META http-equiv=3DContent-Type content=3D\"text/html; =\n  > charset=3Diso-8859-1\">\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n\n翻译为：嗨，亲爱的！带上你的假护照和泳衣。地址见附件。爱你的，安。\n\n以及一个附件名为secretrendezvous.docx的附件。\n\n附件内容如下图：\n\n[图5 截图] Google Maps 截图，显示 Playa del Carmen 地点信息卡，附有\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"的注释。属于从邮件附件中提取约会地点并定位地图的步骤。\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  Phone: 01 984 873 4000\n  Map controls: More... / Map / Satellite / Terrain\n  Map scale: 2000 ft / 1 km\n  Attribution: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  Note text: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★½ 36 reviews - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send\n  > Edit\n  > More...   Map   Satellite   Terrain\n  > 2000 ft\n  > 1 km\n\n由上述两封邮件的内容可知第二封电子元件是发给Ann的秘密爱人的，Ann 秘密爱人的电邮地址是mistersecretx@aol.com。\n\n[图6 截图] Windows PowerShell 终端执行 Get-FileHash -Algorithm MD5 secretrendezvous.docx，输出 secretrendezvous.docx 的 MD5 哈希值与路径。属于对邮件附件计算 MD5 校验和的步骤。\n  Algorithm: MD5\n  Hash: 9E423E11DB88F01BBFF81172839E1923\n  Path: C:\\Users\\dsc\\Desktop\\学习\\实...\n  Command: Get-FileHash -Algorithm MD5 secretrendezvous.docx\n  PSPrompt: PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4>\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4> Get-FileHash -Algorithm MD5 secretrendezvous.docx\n  > Algorithm       Hash                                        Path\n  > ---------       ----                                        ----\n  > MD5             9E423E11DB88F01BBFF81172839E1923             C:\\Users\\dsc\\Desktop\\学习\\实...\n\n计算附件的MD5哈希值为：9E423E11DB88F01BBFF81172839E1923\n\n将secretrendezvous.docx格式改为zip的压缩包，解压后找到嵌入的图片，并进行MD5哈希：\n\n[图7 截图] Windows PowerShell 终端窗口截图，执行 Get-FileHash 命令对 image1.png 计算 MD5 哈希值，显示算法、哈希值与文件路径三列结果。\n  Algorithm: MD5\n  Hash: AADEACE50997B1BA24B09AC2EF1940B7\n  Path: C:\\Users\\dsc\\Desktop\\学习\\实...\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: image1.png\n  > PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4\\escape_plan\\word\\media> Get-FileHash -Algorithm MD5 image1.png\n  > Algorithm    Hash                                              Path\n  > ---------    ----                                              ----\n  > MD5          AADEACE50997B1BA24B09AC2EF1940B7                  C:\\Users\\dsc\\Desktop\\学习\\实...\n\n嵌入在文档中的图片的 md5 哈希值是AADEACE50997B1BA24B09AC2EF1940B7\n\nAnn 的电邮地址是什么？\n\nAnn 的电邮地址是sneakyg33k@aol.com\n\nAnn 邮箱口令是558r00lz\n\nAnn 秘密爱人的电邮地址是sneakyg33k@aol.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\nAnn 告诉她爱人携带假护照和泳衣。\n\n附件名为secretrendezvous.docx\n\nMD5哈希值为：9E423E11DB88F01BBFF81172839E1923\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n墨西哥的普拉亚德尔卡曼\n\nMD5哈希值为：AADEACE50997B1BA24B09AC2EF1940B7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+      "answer_candidates": [
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "1. 识别认证流程特征"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；",
+      "answer_candidates": [
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；",
+        "2. 定位Base64字段 (RFC 4954规范)"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；",
+      "answer_candidates": [
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；",
+        "3. 过滤有效凭证字段 (排除协议指令)"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；",
+      "answer_candidates": [
+        "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；",
+        "4. 创建凭证对象"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "http_traffic.pcap",
+      "answer_candidates": [
+        "完成邮件信息重建，并回答上述问题。",
+        "5. Base64解码"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": [
+        "6. 类型标注"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "墨西哥",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {
+    "4": "（4）Ann 告诉她爱人携带哪两个东西？\n\nAnn 告诉她爱人携带假护照和泳衣。\n\n附件名为secretrendezvous.docx\n\nMD5哈希值为：9E423E11DB88F01BBFF81172839E1923",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\n墨西哥的普拉亚德尔卡曼\n\nMD5哈希值为：AADEACE50997B1BA24B09AC2EF1940B7\n\n五、实验分析\n\n如何利用 Wireshark 命令行获取特定类型网络数据流，并给出示例？\n\ntshark -i <网卡名> -f \"<过滤表达式>\" -w <输出文件> t\n\n如抓取所有 HTTP 流量：\n\ntshark -i eth0 -f \"tcp port 80\" -w http_traffic.pcap\n\nBase64 编码规则是什么，如何利 Base64 编码提取邮件交互过程中的信息，比如用户名、口令等，请结合数据结构相关知识，给出详细数据结构和算法伪代码？\n\nBase64 是一种用 64 个可打印字符（A-Z, a-z, 0-9, +, /）表示二进制数据的编码方案，其核心规则如下：\n\n数据分组将原始二进制数据按 3 字节（24 位） 分组，若最后一组不足3字节：缺1字节：补2个0位，输出加1个 =，缺2字节：补4个0位，输出加2个 =。每 24 位数据拆分为 4 组 6 位数据，每组 6 位值（0-63）映射到 Base64 字符表（A-Z, a-z, 0-9, +, /）。\n\nclass EmailAuthPacket:\n\ndef __init__(self):\n\nself.protocol: str      # 协议类型 (e.g., SMTP/POP3)\n\nself.timestamp: float   # 捕获时间戳\n\nself.payload: bytes     # 原始负载数据\n\nself.credentials: list[Credential] = []  # 提取的凭证\n\nclass Credential:\n\ndef __init__(self):\n\nself.type: str          # \"username\" 或 \"password\"\n\nself.encoded: str      # Base64 编码字符串\n\nself.decoded: str      # 解码后的明文\n\nfunction extract_credentials(packets: list[EmailAuthPacket]) -> list[Credential]:\n\ncredentials = []\n\nfor packet in packets:\n\n# 1. 识别认证流程特征\n\nif packet.payload contains \"AUTH LOGIN\" or \"AUTH PLAIN\":\n\n# 2. 定位Base64字段 (RFC 4954规范)\n\nbase64_blocks = find_consecutive_base64_blocks(packet.payload)\n\n# 3. 过滤有效凭证字段 (排除协议指令)\n\nfor block in base64_blocks:\n\nif is_credential_block(block):  # 检查长度和上下文\n\n# 4. 创建凭证对象\n\ncred = Credential()\n\ncred.encoded = block\n\n# 5. Base64解码\n\ncred.decoded = base64_decode(block)\n\n# 6. 类型标注\n\ncred.type = \"username\" if len(credentials)%2==0 else \"password\"\n\ncredentials.append(cred)\n\nreturn credentials\n\n# Base64解码核心算法\n\nfunction base64_decode(encoded: str) -> str:\n\n# 移除填充符并建立字符映射\n\nbase64_table = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\"\n\nclean_str = encoded.replace('=', '')\n\n# 二进制重组\n\nbit_stream = \"\"\n\nfor char in clean_str:\n\nindex = base64_table.index(char)\n\nbit_stream += bin(index)[2:].zfill(6)  # 6位二进制表示\n\n# 转换为字节\n\nbytes_list = []\n\nfor i in range(0, len(bit_stream), 8):\n\nbyte = bit_stream[i:i+8]\n\nif len(byte) == 8:\n\nbytes_list.append(int(byte, 2))\n\n# 返回UTF-8解码结果\n\nreturn bytes(bytes_list).decode('utf-8', errors='ignore')\n\n针对 SMTP 协议，思考 SMTP 流分析算法？\n\n数据处理流程\n\n会话重组阶段\n\n从网络数据包序列中重组完整的TCP会话流\n\n生成唯一会话标识符（源IP:端口+目标IP:端口）\n\n记录会话开始和结束时间戳\n\n状态机初始化\n\n初始状态设为\"CONNECT\"（连接建立阶段）\n\n准备缓冲区用于暂存邮件内容\n\n初始化数据结构存储提取的凭证和元数据\n\n逐行解析过程算法按顺序处理每个网络数据段：\n\nCONNECT状态：等待服务器发送\"220\"就绪响应\n\n收到响应后进入EHLO状态\n\nEHLO状态：处理客户端身份声明\n\n识别\"EHLO\"命令\n\n记录客户端声明信息\n\nAUTH状态：处理认证流程\n\n检测\"AUTH LOGIN\"指令\n\n进入CREDENTIALS状态准备接收凭证\n\nCREDENTIALS状态：提取认证信息\n\n识别服务器发送的\"334\"凭证提示\n\n检测Base64编码的用户名/密码\n\n解码并存储凭证\n\n凭证收集完成后进入MAIL状态\n\nMAIL状态：处理邮件元数据\n\n提取\"MAIL FROM\"发件人地址\n\n收集\"RCPT TO\"收件人列表\n\n检测\"DATA\"命令进入数据状态\n\nDATA状态：处理邮件内容\n\n收集所有数据行直到遇到单独的点\".\"结束符\n\n解析邮件头部信息（主题等）\n\n存储完整邮件内容\n\nQUIT状态：处理会话结束\n\n识别\"QUIT\"命令\n\n标记会话正常结束"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 包列表，显示从 192.168.1.159 到 64.12.102.142 的 SMTP 会话，包含 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO 等命令及 Base64 认证数据。属于捕获首封邮件通信过程的步骤。",
+      "fields": [
+        {
+          "name": "No.",
+          "value": "56-80"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Destination",
+          "value": "64.12.102.142 / 192.168.1.159"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        },
+        {
+          "name": "Info",
+          "value": "含 220、250、334、235 等响应码与命令"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM:<sneakyg33k@aol.com>",
+        "RCPT TO:<sec558@gmail.com>",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.988439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN XAOL-UAS-MB | STARTTLS | CHUNKING |",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "62 85.228242 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6",
+        "63 83.321088 192.168.1.159 64.12.102.142 SMTP 86 C: User: c251Vmt5Zz%sZ@0Hhb2wUV29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c3Awh0A=",
+        "68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 包列表，显示从 192.168.1.159 到 64.12.102.142 的第二段 SMTP 会话，与图1结构相同，但 RCPT TO 指向 mrterx@aol.com。属于捕获第二封邮件通信过程的步骤。",
+      "fields": [
+        {
+          "name": "No.",
+          "value": "116-138"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Destination",
+          "value": "64.12.102.142 / 192.168.1.159"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        }
+      ],
+      "emails": [
+        "mrterx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM:<sneakyg33k@aol.com>",
+        "RCPT TO:<mrterx@aol.com>"
+      ],
+      "raw_lines": [
+        "116 243.078003 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "117 243.079029 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "119 243.191340 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN XAOL-UAS-MB | STARTTLS | CHUNKING |",
+        "120 243.193067 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "122 243.301425 64.12.102.142 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6",
+        "123 243.302383 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251Vmt5Zz%sZ@0Hhb2wUV29t",
+        "125 243.413344 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "126 243.414205 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c3Awh0A=",
+        "128 243.536905 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "129 243.540579 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "131 243.657931 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "132 243.658756 192.168.1.159 64.12.102.142 SMTP 88 C: RCPT TO: <mrterx@aol.com>"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 视图中邮件正文的 text/plain 部分，显示 Ann 取消午餐约会的回复文本。属于还原邮件纯文本正文的步骤。",
+      "fields": [
+        {
+          "name": "Content-Transfer-Encoding",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "MIME boundary",
+          "value": "_NextPart_000_0006_01CA497C.3E4B6020"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Content-Transfer-Encoding: quoted-printable",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. =",
+        "Another time! -Ann",
+        "--------=_NextPart_000_0006_01CA497C.3E4B6020"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 视图中第二封邮件的多部分 MIME 内容，含 text/html 正文（关于带假护照和泳衣赴约）以及附件 secretrendezvous.docx 的声明。属于还原邮件 HTML 正文与附件信息的步骤。",
+      "fields": [
+        {
+          "name": "Content-Type (text/html)",
+          "value": "text/html; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (text/html)",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "Content-Type (attachment)",
+          "value": "application/octet-stream; name=\"secretrendezvous.docx\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (attachment)",
+          "value": "base64"
+        },
+        {
+          "name": "Content-Disposition",
+          "value": "attachment; filename=\"secretrendezvous.docx\""
+        },
+        {
+          "name": "MIME boundary",
+          "value": "_NextPart_001_000E_01CA497C.9DEC1E70 / _NextPart_000_000D_01CA497C.9DEC1E70"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Content-Transfer-Encoding: quoted-printable",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address =",
+        "attached. love, Ann",
+        "--------=_NextPart_001_000E_01CA497C.9DEC1E70",
+        "Content-Type: text/html;",
+        "charset=\"iso-8859-1\"",
+        "Content-Transfer-Encoding: quoted-printable",
+        "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">",
+        "<HTML><HEAD>",
+        "<META http-equiv=3DContent-Type content=3D\"text/html; =",
+        "charset=3Diso-8859-1\">",
+        "<META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "map",
+      "visible_summary": "Google Maps 截图，显示 Playa del Carmen 地点信息卡，附有\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"的注释。属于从邮件附件中提取约会地点并定位地图的步骤。",
+      "fields": [
+        {
+          "name": "Place name",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "Reviews",
+          "value": "36 reviews"
+        },
+        {
+          "name": "Address",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "Phone",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "Map controls",
+          "value": "More... / Map / Satellite / Terrain"
+        },
+        {
+          "name": "Map scale",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "Attribution",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        },
+        {
+          "name": "Note text",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "★★½ 36 reviews - more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send",
+        "Edit",
+        "More...   Map   Satellite   Terrain",
+        "2000 ft",
+        "1 km"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "md5_tool",
+      "visible_summary": "Windows PowerShell 终端执行 Get-FileHash -Algorithm MD5 secretrendezvous.docx，输出 secretrendezvous.docx 的 MD5 哈希值与路径。属于对邮件附件计算 MD5 校验和的步骤。",
+      "fields": [
+        {
+          "name": "Algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "Hash",
+          "value": "9E423E11DB88F01BBFF81172839E1923"
+        },
+        {
+          "name": "Path",
+          "value": "C:\\Users\\dsc\\Desktop\\学习\\实..."
+        },
+        {
+          "name": "Command",
+          "value": "Get-FileHash -Algorithm MD5 secretrendezvous.docx"
+        },
+        {
+          "name": "PSPrompt",
+          "value": "PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4>"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4> Get-FileHash -Algorithm MD5 secretrendezvous.docx",
+        "Algorithm       Hash                                        Path",
+        "---------       ----                                        ----",
+        "MD5             9E423E11DB88F01BBFF81172839E1923             C:\\Users\\dsc\\Desktop\\学习\\实..."
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "md5_tool",
+      "visible_summary": "Windows PowerShell 终端窗口截图，执行 Get-FileHash 命令对 image1.png 计算 MD5 哈希值，显示算法、哈希值与文件路径三列结果。",
+      "fields": [
+        {
+          "name": "Algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "Hash",
+          "value": "AADEACE50997B1BA24B09AC2EF1940B7"
+        },
+        {
+          "name": "Path",
+          "value": "C:\\Users\\dsc\\Desktop\\学习\\实..."
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "aadeace50997b1ba24b09ac2ef1940b7"
+      ],
+      "filenames": [
+        "image1.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PS C:\\Users\\dsc\\Desktop\\学习\\实验3\\实验4\\escape_plan\\word\\media> Get-FileHash -Algorithm MD5 image1.png",
+        "Algorithm    Hash                                              Path",
+        "---------    ----                                              ----",
+        "MD5          AADEACE50997B1BA24B09AC2EF1940B7                  C:\\Users\\dsc\\Desktop\\学习\\实..."
+      ]
+    }
+  ]
+}

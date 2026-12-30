@@ -1,0 +1,424 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S057",
+  "student_name": "S057",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析实验报告\n姓名     S057\n学号   S057\n2025年7月7日\n基于 Wireshark 的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark\n分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n（4）利用 记事本等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题\n1.Ann的电邮地址 : <sneakyg33k@aol.com>\n→ sneakyg33k@aol.com\n2. Ann邮箱口令\nBase64密码字段：NTU4cjAwbHo=\n→ 558r00lz\n3. Ann秘密爱人的电邮地址\nRCPT TO: <mistersecretx@aol.com>\n→ mistersecretx@aol.com\n4. Ann要求携带的物品\n邮件正文明确说明：\n\"Bring your fake passport and a bathing suit\"\n→ 假护照和泳衣\n5. 附件名称\nfilename=\"secretrendezvous.docx\"\n→ secretrendezvous.docx\n6. Ann 发送给她爱人的附件的 md5 哈希值是：\n4b0045def1afbf208c7cbac5d723bfa7\n7. 他们约会地点在：\nPlaya del Carmen, Mexico\n普拉亚德尔卡门，墨西哥\n8.嵌入在文档中的图片的 md5 哈希值是：\n6d3c6ed7cb0a49ede228fd045efb3792",
+  "fused_document_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面，标题为\"逃逸事件.pcap\"，显示未应用显示过滤器时的前 28 个数据包列表，包含 Syslog、ARP、NTP、BROWSER、NBNS 等协议；下方为 Frame 1 详情与十六进制数据视图。\n  窗口标题: 逃逸事件.pcap\n  过滤器输入框: 应用显示过滤器 ... <Ctrl-/ >\n  列: No. | Time | Source | Destination | Protocol | Length\n  文件名: 逃逸事件.pcap\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog\n  > 2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP\n  > 3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSER\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS\n  > 18 53.304029 192.168.1.159 192.168.1.255 BROWSER\n  > 26 57.555687 192.168.1.159 192.168.1.255 BROWSER\n  > 28 57.556886 192.168.1.10 192.168.1.30 Syslog\n  > Frame 1: 230 bytes on wire (1840 bits), 230 byte\n  > Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:e\n  > Internet Protocol Version 4, Src: 192.168.1.10,\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n\n[图2 截图] Wireshark 主界面应用了\"smtp\"过滤器后显示 SMTP 数据包列表，主要源/目的为 64.12.102.142 与 192.168.1.159；Frame 56 详情展开，底层十六进制显示 \"...ipMO...\".\"..x O..\"\"..K ..85\"MTP mai\"。\n  窗口标题: 逃逸事件.pcap\n  显示过滤器: smtp\n  列: No. | smtp | Source | Destination | Protocol | Length\n  文件名: 逃逸事件.pcap\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP\n  > 78 83.810602 192.168.1.159 64.12.102.142 SMTP\n  > 80 83.811862 192.168.1.159 64.12.102.142 SMTP/I...\n  > 85 84.259720 64.12.102.142 192.168.1.159 SMTP\n  > 116 243.078003 64.12.102.142 192.168.1.159 SMTP\n  > 126 243.414205 192.168.1.159 64.12.102.142 SMTP\n  > Frame 56: 134 bytes on wire (1072 bits), 134 byt\n  > Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:e\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n[图3 截图] Wireshark SMTP 包列表（包号 536-566），第 564 行被右键单击弹出右键菜单，已选中\"追踪流\"→\"TCP Stream Ctrl+Alt+Shift+T\"子菜单项；底部详情显示 Frame 564 的十六进制数据。\n  右键菜单项: Mark/Unmark Selected Ctrl+M\n  右键菜单项: Ignore/Unignore Selected Ctrl+D\n  右键菜单项: 设置/取消设置 时间参考 Ctrl+T\n  右键菜单项: 时间平移... Ctrl+Shift+T\n  右键菜单项: 分组注释\n  右键菜单项: 编辑解析的名称\n  右键菜单项: 作为过滤器应用\n  右键菜单项: 准备作为过滤器\n  右键菜单项: 对话过滤器\n  右键菜单项: 对话着色\n  右键菜单项: SCTP\n  高亮菜单项: 追踪流 ▶ TCP Stream Ctrl+Alt+Shift+T\n  右键菜单项: 复制\n  右键菜单项: 协议首选项\n  右键菜单项: Decode As...\n  右键菜单项: 在新窗口显示分组(W)\n  > 536 244.843536 192.168.1.159 64.12.102.142 SMTP\n  > 537 244.843640 192.168.1.159 64.12.102.142 SMTP\n  > 538 244.843728 192.168.1.159 64.12.102.142 SMTP\n  > 539 244.843806 192.168.1.159 64.12.102.142 SMTP\n  > 540 244.843886 192.168.1.159 64.12.102.142 SMTP\n  > 541 244.843963 192.168.1.159 64.12.102.142 SMTP\n  > 548 244.845748 192.168.1.159 64.12.102.142 SMTP\n  > 549 244.845858 192.168.1.159 64.12.102.142 SMTP\n  > 550 244.846152 192.168.1.159 64.12.102.142 SMTP\n  > 551 244.846262 192.168.1.159 64.12.102.142 SMTP\n  > 557 245.187450 192.168.1.159 64.12.102.142 SMTP/I...\n  > 563 246.794014 64.12.102.142 192.168.1.159 SMTP\n\n[图4 截图] 小尺寸 UI 元素，显示一个邮件文件图标与文件名\"564.eml\"，右侧日期\"2025/7/7 15:43\"及发送方标识\"E-mail Me\"，疑似邮件列表中某条目的标题栏/列。\n  文件名: 564.eml\n  日期: 2025/7/7 15:43\n  标识: E-mail Me\n  文件名: 564.eml\n  > 564.eml\n  > 2025/7/7 15:43\n  > E-mail Me\n\n（4）利用 记事本等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n[图5 截图] 显示 SMTP 会话原文（追踪流/导出邮件内容），包含 AUTH LOGIN Base64 口令片段、235 AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO 及完整邮件头与 multipart MIME 边界；底部状态栏显示 282,561 字符、Windows (CRLF)、UTF-8。\n  Base64 片段: NTU4c)AwbHo=\n  SMTP 响应: 235 AUTHENTICATION SUCCESSFUL\n  SMTP 命令: MAIL FROM: <sneakyg33k@aol.com>\n  SMTP 响应: 250 OK\n  SMTP 命令: RCPT TO: <mistersecretx@aol.com>\n  SMTP 响应: 250 OK\n  SMTP 命令: DATA\n  SMTP 响应: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  X-MSMail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  状态栏字符数: 282,561 个字符\n  状态栏: 行 1, 列 1\n  状态栏编码: 纯文本 | 100% | Windows (CRLF) | UTF-8\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, MAIL FROM, RCPT TO\n  > NTU4c)AwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <mistersecretx@aol.com>\n  > 250 OK\n  > DATA\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  > To: <mistersecretx@aol.com>\n  > Subject: rendezvous\n\n（5）完成邮件信息重建，并回答上述问题\n\n1.Ann的电邮地址 : <sneakyg33k@aol.com>\n\n→ sneakyg33k@aol.com\n\n2. Ann邮箱口令\n\nBase64密码字段：NTU4cjAwbHo=\n\n→ 558r00lz\n\n3. Ann秘密爱人的电邮地址\n\nRCPT TO: <mistersecretx@aol.com>\n\n→ mistersecretx@aol.com\n\n4. Ann要求携带的物品\n\n邮件正文明确说明：\n\n\"Bring your fake passport and a bathing suit\"\n\n→ 假护照和泳衣\n\n5. 附件名称\n\nfilename=\"secretrendezvous.docx\"\n\n→ secretrendezvous.docx\n\n6. Ann 发送给她爱人的附件的 md5 哈希值是：\n\n4b0045def1afbf208c7cbac5d723bfa7\n\n7. 他们约会地点在：\n\nPlaya del Carmen, Mexico\n\n普拉亚德尔卡门，墨西哥\n\n8.嵌入在文档中的图片的 md5 哈希值是：\n\n6d3c6ed7cb0a49ede228fd045efb3792",
+  "process_section_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面，标题为\"逃逸事件.pcap\"，显示未应用显示过滤器时的前 28 个数据包列表，包含 Syslog、ARP、NTP、BROWSER、NBNS 等协议；下方为 Frame 1 详情与十六进制数据视图。\n  窗口标题: 逃逸事件.pcap\n  过滤器输入框: 应用显示过滤器 ... <Ctrl-/ >\n  列: No. | Time | Source | Destination | Protocol | Length\n  文件名: 逃逸事件.pcap\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog\n  > 2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP\n  > 3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSER\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS\n  > 18 53.304029 192.168.1.159 192.168.1.255 BROWSER\n  > 26 57.555687 192.168.1.159 192.168.1.255 BROWSER\n  > 28 57.556886 192.168.1.10 192.168.1.30 Syslog\n  > Frame 1: 230 bytes on wire (1840 bits), 230 byte\n  > Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:e\n  > Internet Protocol Version 4, Src: 192.168.1.10,\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；\n\n[图2 截图] Wireshark 主界面应用了\"smtp\"过滤器后显示 SMTP 数据包列表，主要源/目的为 64.12.102.142 与 192.168.1.159；Frame 56 详情展开，底层十六进制显示 \"...ipMO...\".\"..x O..\"\"..K ..85\"MTP mai\"。\n  窗口标题: 逃逸事件.pcap\n  显示过滤器: smtp\n  列: No. | smtp | Source | Destination | Protocol | Length\n  文件名: 逃逸事件.pcap\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP\n  > 78 83.810602 192.168.1.159 64.12.102.142 SMTP\n  > 80 83.811862 192.168.1.159 64.12.102.142 SMTP/I...\n  > 85 84.259720 64.12.102.142 192.168.1.159 SMTP\n  > 116 243.078003 64.12.102.142 192.168.1.159 SMTP\n  > 126 243.414205 192.168.1.159 64.12.102.142 SMTP\n  > Frame 56: 134 bytes on wire (1072 bits), 134 byt\n  > Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:e\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n[图3 截图] Wireshark SMTP 包列表（包号 536-566），第 564 行被右键单击弹出右键菜单，已选中\"追踪流\"→\"TCP Stream Ctrl+Alt+Shift+T\"子菜单项；底部详情显示 Frame 564 的十六进制数据。\n  右键菜单项: Mark/Unmark Selected Ctrl+M\n  右键菜单项: Ignore/Unignore Selected Ctrl+D\n  右键菜单项: 设置/取消设置 时间参考 Ctrl+T\n  右键菜单项: 时间平移... Ctrl+Shift+T\n  右键菜单项: 分组注释\n  右键菜单项: 编辑解析的名称\n  右键菜单项: 作为过滤器应用\n  右键菜单项: 准备作为过滤器\n  右键菜单项: 对话过滤器\n  右键菜单项: 对话着色\n  右键菜单项: SCTP\n  高亮菜单项: 追踪流 ▶ TCP Stream Ctrl+Alt+Shift+T\n  右键菜单项: 复制\n  右键菜单项: 协议首选项\n  右键菜单项: Decode As...\n  右键菜单项: 在新窗口显示分组(W)\n  > 536 244.843536 192.168.1.159 64.12.102.142 SMTP\n  > 537 244.843640 192.168.1.159 64.12.102.142 SMTP\n  > 538 244.843728 192.168.1.159 64.12.102.142 SMTP\n  > 539 244.843806 192.168.1.159 64.12.102.142 SMTP\n  > 540 244.843886 192.168.1.159 64.12.102.142 SMTP\n  > 541 244.843963 192.168.1.159 64.12.102.142 SMTP\n  > 548 244.845748 192.168.1.159 64.12.102.142 SMTP\n  > 549 244.845858 192.168.1.159 64.12.102.142 SMTP\n  > 550 244.846152 192.168.1.159 64.12.102.142 SMTP\n  > 551 244.846262 192.168.1.159 64.12.102.142 SMTP\n  > 557 245.187450 192.168.1.159 64.12.102.142 SMTP/I...\n  > 563 246.794014 64.12.102.142 192.168.1.159 SMTP\n\n[图4 截图] 小尺寸 UI 元素，显示一个邮件文件图标与文件名\"564.eml\"，右侧日期\"2025/7/7 15:43\"及发送方标识\"E-mail Me\"，疑似邮件列表中某条目的标题栏/列。\n  文件名: 564.eml\n  日期: 2025/7/7 15:43\n  标识: E-mail Me\n  文件名: 564.eml\n  > 564.eml\n  > 2025/7/7 15:43\n  > E-mail Me\n\n（4）利用 记事本等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n[图5 截图] 显示 SMTP 会话原文（追踪流/导出邮件内容），包含 AUTH LOGIN Base64 口令片段、235 AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO 及完整邮件头与 multipart MIME 边界；底部状态栏显示 282,561 字符、Windows (CRLF)、UTF-8。\n  Base64 片段: NTU4c)AwbHo=\n  SMTP 响应: 235 AUTHENTICATION SUCCESSFUL\n  SMTP 命令: MAIL FROM: <sneakyg33k@aol.com>\n  SMTP 响应: 250 OK\n  SMTP 命令: RCPT TO: <mistersecretx@aol.com>\n  SMTP 响应: 250 OK\n  SMTP 命令: DATA\n  SMTP 响应: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Priority: 3\n  X-MSMail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  状态栏字符数: 282,561 个字符\n  状态栏: 行 1, 列 1\n  状态栏编码: 纯文本 | 100% | Windows (CRLF) | UTF-8\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, MAIL FROM, RCPT TO\n  > NTU4c)AwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <mistersecretx@aol.com>\n  > 250 OK\n  > DATA\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  > To: <mistersecretx@aol.com>\n  > Subject: rendezvous\n\n（5）完成邮件信息重建，并回答上述问题\n\n1.Ann的电邮地址 : <sneakyg33k@aol.com>\n\n→ sneakyg33k@aol.com\n\n2. Ann邮箱口令\n\nBase64密码字段：NTU4cjAwbHo=\n\n→ 558r00lz\n\n3. Ann秘密爱人的电邮地址\n\nRCPT TO: <mistersecretx@aol.com>\n\n→ mistersecretx@aol.com\n\n4. Ann要求携带的物品\n\n邮件正文明确说明：\n\n\"Bring your fake passport and a bathing suit\"\n\n→ 假护照和泳衣\n\n5. 附件名称\n\nfilename=\"secretrendezvous.docx\"\n\n→ secretrendezvous.docx\n\n6. Ann 发送给她爱人的附件的 md5 哈希值是：\n\n4b0045def1afbf208c7cbac5d723bfa7\n\n7. 他们约会地点在：\n\nPlaya del Carmen, Mexico\n\n普拉亚德尔卡门，墨西哥\n\n8.嵌入在文档中的图片的 md5 哈希值是：\n\n6d3c6ed7cb0a49ede228fd045efb3792",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "sneakyg33k@aol.com",
+      "answer_candidates": [
+        "sneakyg33k@aol.com",
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "Ann的电邮地址 : <sneakyg33k@aol.com>",
+        "Ann的电邮地址 : <sneakyg33k@aol.com>",
+        "1.Ann的电邮地址 : <sneakyg33k@aol.com>",
+        "1.Ann的电邮地址 : <sneakyg33k@aol.com>"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "Ann邮箱口令",
+      "answer_candidates": [
+        "Ann邮箱口令",
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录SMTP 协议相关的数据包；",
+        "Ann邮箱口令",
+        "Ann邮箱口令",
+        "2. Ann邮箱口令",
+        "2. Ann邮箱口令"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "Ann秘密爱人的电邮地址",
+      "answer_candidates": [
+        "Ann秘密爱人的电邮地址",
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；",
+        "Ann秘密爱人的电邮地址",
+        "Ann秘密爱人的电邮地址",
+        "3. Ann秘密爱人的电邮地址",
+        "3. Ann秘密爱人的电邮地址"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "Ann要求携带的物品",
+      "answer_candidates": [
+        "Ann要求携带的物品",
+        "利用 记事本等工具打开转储的 eml 格式文件，提取文件和邮件内容；",
+        "Ann要求携带的物品",
+        "Ann要求携带的物品",
+        "4. Ann要求携带的物品",
+        "4. Ann要求携带的物品"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "附件名称",
+      "answer_candidates": [
+        "附件名称",
+        "完成邮件信息重建，并回答上述问题",
+        "附件名称",
+        "附件名称",
+        "5. 附件名称"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "Ann 发送给她爱人的附件的 md5 哈希值是：",
+      "answer_candidates": [
+        "Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "6. Ann 发送给她爱人的附件的 md5 哈希值是：",
+        "6. Ann 发送给她爱人的附件的 md5 哈希值是："
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "他们约会地点在：",
+      "answer_candidates": [
+        "他们约会地点在：",
+        "他们约会地点在：",
+        "他们约会地点在：",
+        "7. 他们约会地点在："
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "嵌入在文档中的图片的 md5 哈希值是：",
+      "answer_candidates": [
+        "嵌入在文档中的图片的 md5 哈希值是：",
+        "嵌入在文档中的图片的 md5 哈希值是：",
+        "嵌入在文档中的图片的 md5 哈希值是：",
+        "8.嵌入在文档中的图片的 md5 哈希值是："
+      ]
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面，标题为\"逃逸事件.pcap\"，显示未应用显示过滤器时的前 28 个数据包列表，包含 Syslog、ARP、NTP、BROWSER、NBNS 等协议；下方为 Frame 1 详情与十六进制数据视图。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "过滤器输入框",
+          "value": "应用显示过滤器 ... <Ctrl-/ >"
+        },
+        {
+          "name": "列",
+          "value": "No. | Time | Source | Destination | Protocol | Length"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog",
+        "2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP",
+        "3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP",
+        "10 49.058250 192.168.1.159 192.168.1.255 BROWSER",
+        "12 49.064404 192.168.1.159 192.168.1.255 NBNS",
+        "18 53.304029 192.168.1.159 192.168.1.255 BROWSER",
+        "26 57.555687 192.168.1.159 192.168.1.255 BROWSER",
+        "28 57.556886 192.168.1.10 192.168.1.30 Syslog",
+        "Frame 1: 230 bytes on wire (1840 bits), 230 byte",
+        "Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:e",
+        "Internet Protocol Version 4, Src: 192.168.1.10,"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_filter",
+      "visible_summary": "Wireshark 主界面应用了\"smtp\"过滤器后显示 SMTP 数据包列表，主要源/目的为 64.12.102.142 与 192.168.1.159；Frame 56 详情展开，底层十六进制显示 \"...ipMO...\".\"..x O..\"\"..K ..85\"MTP mai\"。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "显示过滤器",
+          "value": "smtp"
+        },
+        {
+          "name": "列",
+          "value": "No. | smtp | Source | Destination | Protocol | Length"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP",
+        "78 83.810602 192.168.1.159 64.12.102.142 SMTP",
+        "80 83.811862 192.168.1.159 64.12.102.142 SMTP/I...",
+        "85 84.259720 64.12.102.142 192.168.1.159 SMTP",
+        "116 243.078003 64.12.102.142 192.168.1.159 SMTP",
+        "126 243.414205 192.168.1.159 64.12.102.142 SMTP",
+        "Frame 56: 134 bytes on wire (1072 bits), 134 byt",
+        "Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:e"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark SMTP 包列表（包号 536-566），第 564 行被右键单击弹出右键菜单，已选中\"追踪流\"→\"TCP Stream Ctrl+Alt+Shift+T\"子菜单项；底部详情显示 Frame 564 的十六进制数据。",
+      "fields": [
+        {
+          "name": "右键菜单项",
+          "value": "Mark/Unmark Selected Ctrl+M"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "Ignore/Unignore Selected Ctrl+D"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "设置/取消设置 时间参考 Ctrl+T"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "时间平移... Ctrl+Shift+T"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "分组注释"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "编辑解析的名称"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "作为过滤器应用"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "准备作为过滤器"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "对话过滤器"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "对话着色"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "SCTP"
+        },
+        {
+          "name": "高亮菜单项",
+          "value": "追踪流 ▶ TCP Stream Ctrl+Alt+Shift+T"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "复制"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "协议首选项"
+        },
+        {
+          "name": "右键菜单项",
+          "value": "Decode As..."
+        },
+        {
+          "name": "右键菜单项",
+          "value": "在新窗口显示分组(W)"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "536 244.843536 192.168.1.159 64.12.102.142 SMTP",
+        "537 244.843640 192.168.1.159 64.12.102.142 SMTP",
+        "538 244.843728 192.168.1.159 64.12.102.142 SMTP",
+        "539 244.843806 192.168.1.159 64.12.102.142 SMTP",
+        "540 244.843886 192.168.1.159 64.12.102.142 SMTP",
+        "541 244.843963 192.168.1.159 64.12.102.142 SMTP",
+        "548 244.845748 192.168.1.159 64.12.102.142 SMTP",
+        "549 244.845858 192.168.1.159 64.12.102.142 SMTP",
+        "550 244.846152 192.168.1.159 64.12.102.142 SMTP",
+        "551 244.846262 192.168.1.159 64.12.102.142 SMTP",
+        "557 245.187450 192.168.1.159 64.12.102.142 SMTP/I...",
+        "563 246.794014 64.12.102.142 192.168.1.159 SMTP"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_save_eml",
+      "visible_summary": "小尺寸 UI 元素，显示一个邮件文件图标与文件名\"564.eml\"，右侧日期\"2025/7/7 15:43\"及发送方标识\"E-mail Me\"，疑似邮件列表中某条目的标题栏/列。",
+      "fields": [
+        {
+          "name": "文件名",
+          "value": "564.eml"
+        },
+        {
+          "name": "日期",
+          "value": "2025/7/7 15:43"
+        },
+        {
+          "name": "标识",
+          "value": "E-mail Me"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "564.eml"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "564.eml",
+        "2025/7/7 15:43",
+        "E-mail Me"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_follow",
+      "visible_summary": "显示 SMTP 会话原文（追踪流/导出邮件内容），包含 AUTH LOGIN Base64 口令片段、235 AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO 及完整邮件头与 multipart MIME 边界；底部状态栏显示 282,561 字符、Windows (CRLF)、UTF-8。",
+      "fields": [
+        {
+          "name": "Base64 片段",
+          "value": "NTU4c)AwbHo="
+        },
+        {
+          "name": "SMTP 响应",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        },
+        {
+          "name": "SMTP 命令",
+          "value": "MAIL FROM: <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "SMTP 响应",
+          "value": "250 OK"
+        },
+        {
+          "name": "SMTP 命令",
+          "value": "RCPT TO: <mistersecretx@aol.com>"
+        },
+        {
+          "name": "SMTP 响应",
+          "value": "250 OK"
+        },
+        {
+          "name": "SMTP 命令",
+          "value": "DATA"
+        },
+        {
+          "name": "SMTP 响应",
+          "value": "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae$e93e45b0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\""
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        },
+        {
+          "name": "X-MSMail-Priority",
+          "value": "Normal"
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        },
+        {
+          "name": "X-MimeOLE",
+          "value": "Produced By Microsoft MimeOLE V6.00.2900.2180"
+        },
+        {
+          "name": "状态栏字符数",
+          "value": "282,561 个字符"
+        },
+        {
+          "name": "状态栏",
+          "value": "行 1, 列 1"
+        },
+        {
+          "name": "状态栏编码",
+          "value": "纯文本 | 100% | Windows (CRLF) | UTF-8"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "NTU4c)AwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "250 OK",
+        "RCPT TO: <mistersecretx@aol.com>",
+        "250 OK",
+        "DATA",
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>",
+        "From: \"Ann Dercover\" <sneakyg33k@aol.com>",
+        "To: <mistersecretx@aol.com>",
+        "Subject: rendezvous"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "case": "http-lab",
+  "n_students": 15,
+  "n_text_reports": 15,
+  "n_fused_evals": 15,
+  "text_only": true,
+  "release_dir": "data/release/http-lab"
+}

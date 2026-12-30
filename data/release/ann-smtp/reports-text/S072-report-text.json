@@ -1,0 +1,528 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S072",
+  "student_name": "S072",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于 Wireshark 的网络数据流逆向分析实验报告\n姓名      S072\n学号      S072\n2025年7月7日\n基于Wireshark的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n网络数据流文件：潜逃之谜.pcap 文件。\n三、实验任务\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容.\n四、实验过程\n1、利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n2、分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n录 SMTP 协议相关的数据包；\n3、利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另\n存为“.eml”格式文件；\n第一封邮件：\n第二封邮件：\n对以下包解码后得：\nAnn 的电邮地址是：sneakyg@aol.com\nAnn 邮箱口令是：558r00lz\nAnn 秘密爱人的电邮地址是:mistersecretx@aol.com\nAnn 告诉她爱人携带:fake passport and a bathing suit\nAnn 发送给她爱人的附件名称:secretrendezvous.doc\nAnn 发送给她爱人的附件的 md5 哈希值是：\n9E423E11DB88F01BBFF81172839E1923\n他们约会地点：Playa del Carmen：卡门海滩，墨西哥东南部。\n嵌入在文档中的图片的 md5 哈希值是：D2AE5E43EA5AC19701C6AE2FBA0CB4E8",
+  "fused_document_text": "四、实验过程\n\n1、利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 包列表界面，列出了多种协议的早期网络通信帧，包括 ARP、NTP、Syslog、BROWSFGet、NBNS 等。时间戳从 0.000000 到 49.811668 秒，涉及主机 192.168.1.10、192.168.1.30、192.168.1.159 等。\n  列标题: Time | Source | Destination | Protocol | Info\n  行1 Time: 0.000000\n  行1 Source: 192.168.1.10\n  行1 Destination: 192.168.1.30\n  行1 Protocol: Syslog\n  行1 Info: KERN.WARNING: Oct 10 12:33:53 gateway ke\n  行2 Time: 3.494968\n  行2 Source: Vmware_c0:00:02\n  行2 Destination: Dell_4d:4f:ae\n  行2 Protocol: ARP\n  行2 Info: Who has 192.168.1.159? Tell 192.168.1.2\n  行3 Time: 3.495261\n  行3 Source: Dell_4d:4f:ae\n  行3 Destination: Vmware_c0:00:02\n  行3 Protocol: ARP\n  行3 Info: 192.168.1.159 is at 00:21:70:4d:4f:ae\n  行4 Time: 4.998170\n  行4 Source: Vmware_9b:ee:14\n  行4 Destination: Vmware_c0:89:a6\n  行4 Protocol: ARP\n  行4 Info: Who has 192.168.1.30? Tell 192.168.1.10\n  行5 Time: 4.998409\n  行5 Source: Vmware_c0:89:a6\n  行5 Destination: Vmware_9b:ee:14\n  行5 Protocol: ARP\n  行5 Info: 192.168.1.30 is at 00:0c:29:c0:89:a6\n  行6 Time: 32.995335\n  行6 Source: 192.168.1.10\n  行6 Destination: 192.168.1.255\n  行6 Protocol: NTP\n  行6 Info: NTP broadcast\n  行10 Time: 49.058250\n  行10 Source: 192.168.1.159\n  行10 Destination: 192.168.1.255\n  行10 Protocol: BROWSFGet\n  行10 Info: Backup List Request\n  行12 Time: 49.064404\n  行12 Source: 192.168.1.159\n  行12 Destination: 192.168.1.255\n  行12 Protocol: NBNS\n  行12 Info: Name query NB WORKGROUP<1b>\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway ke\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSFGet Backup List Request\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > Time | Source | Destination | Protocol | Info\n\n2、分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n3、利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另\n\n存为“.eml”格式文件；\n\n第一封邮件：\n\n[图2 截图] 邮件客户端界面，显示一封由 Ann Dercover (sneakyg33k@aol.com) 发送给 sec558@gmail.com 的邮件，主题为取消下周午餐约会，时间戳 2009/10/10 21:35。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周六 2009/10/10 21:35\n  正文: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\n第二封邮件：\n\n[图3 截图] 邮件客户端界面，显示由 Ann Dercover (sneakyg33k@aol.com) 发送给 mistersecretrx@aol.com 的邮件，附件为 secretrendezvous.docx (203 KB)，正文提及携带假护照和泳衣。时间戳 2009/10/10 21:38。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretrx@aol.com\n  日期: 周六 2009/10/10 21:38\n  附件: secretrendezvous.docx (203 KB)\n  正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretrx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretrx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n对以下包解码后得：\n\n[图4 截图] Wireshark 包列表中的一行高亮 SMTP 客户端数据，从 192.168.1.159 发往 64.12.102.142，Info 字段显示 Base64 编码的认证数据 c25lYWt5ZzMzMzaOBhb2wuY29t。\n  Time: 63.221008\n  Source: 192.168.1.159\n  Destination: 64.12.102.142\n  Protocol: SMTP\n  Info: C: c25lYWt5ZzMzMzaOBhb2wuY29t\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c25lYWt5ZzMzMzaOBhb2wuY29t\n\n[图5 截图] Wireshark 包列表中的一行高亮 SMTP 客户端数据，从 192.168.1.159 发往 64.12.102.142，Info 字段显示 Base64 编码的认证数据 NTU4c jAWbHO=。\n  Time: 83.331953\n  Source: 192.168.1.159\n  Destination: 64.12.102.142\n  Protocol: SMTP\n  Info: C: NTU4c jAWbHO=\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4c jAWbHO=\n\nAnn 的电邮地址是：sneakyg@aol.com\n\nAnn 邮箱口令是：558r00lz\n\nAnn 秘密爱人的电邮地址是:mistersecretx@aol.com\n\n[图6 截图] 邮件客户端界面，显示由 Ann Dercover (sneakyg33k@aol.com) 发送给 mistersecretrx@aol.com 的邮件，附件为 secretrendezvous.docx (203 KB)，正文提及携带假护照和泳衣。时间戳 2009/10/10 21:38。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretrx@aol.com\n  日期: 周六 2009/10/10 21:38\n  附件: secretrendezvous.docx (203 KB)\n  正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretrx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretrx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\nAnn 告诉她爱人携带:fake passport and a bathing suit\n\nAnn 发送给她爱人的附件名称:secretrendezvous.doc\n\nAnn 发送给她爱人的附件的 md5 哈希值是：\n\n9E423E11DB88F01BBFF81172839E1923\n\n[图7 截图] Google Maps 截图，显示 Playa del Carmen 区域的地图及一个信息气泡，气泡内为地点详情面板。截图上方有学生备注文字说明约会地点。\n  标题文本(报告): Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  Place: Playa del Carmen\n  Rating: ★★☆☆☆\n  Reviews: 36 reviews\n  Link: more info »\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  City/Postal: Playa del Carmen, 77780, Mexico\n  Phone: 01 984 873 4000\n  Map controls: More... | Map | Satellite | Terrain\n  Bubble links: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  Scale: 2000 ft / 1 km\n  Map attribution: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...  Map  Satellite  Terrain\n  > Galaxia del Carmen   Misión del Carmen   Mundo Habitat\n  > Playa del Carmen\n  > ★★☆☆☆  36 reviews - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions - Search nearby\n  > Zoom here - Save to My Maps - Send\n  > Edit\n  > 2000 ft  1 km     ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n他们约会地点：Playa del Carmen：卡门海滩，墨西哥东南部。\n\n嵌入在文档中的图片的 md5 哈希值是：D2AE5E43EA5AC19701C6AE2FBA0CB4E8",
+  "process_section_text": "四、实验过程\n\n1、利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 包列表界面，列出了多种协议的早期网络通信帧，包括 ARP、NTP、Syslog、BROWSFGet、NBNS 等。时间戳从 0.000000 到 49.811668 秒，涉及主机 192.168.1.10、192.168.1.30、192.168.1.159 等。\n  列标题: Time | Source | Destination | Protocol | Info\n  行1 Time: 0.000000\n  行1 Source: 192.168.1.10\n  行1 Destination: 192.168.1.30\n  行1 Protocol: Syslog\n  行1 Info: KERN.WARNING: Oct 10 12:33:53 gateway ke\n  行2 Time: 3.494968\n  行2 Source: Vmware_c0:00:02\n  行2 Destination: Dell_4d:4f:ae\n  行2 Protocol: ARP\n  行2 Info: Who has 192.168.1.159? Tell 192.168.1.2\n  行3 Time: 3.495261\n  行3 Source: Dell_4d:4f:ae\n  行3 Destination: Vmware_c0:00:02\n  行3 Protocol: ARP\n  行3 Info: 192.168.1.159 is at 00:21:70:4d:4f:ae\n  行4 Time: 4.998170\n  行4 Source: Vmware_9b:ee:14\n  行4 Destination: Vmware_c0:89:a6\n  行4 Protocol: ARP\n  行4 Info: Who has 192.168.1.30? Tell 192.168.1.10\n  行5 Time: 4.998409\n  行5 Source: Vmware_c0:89:a6\n  行5 Destination: Vmware_9b:ee:14\n  行5 Protocol: ARP\n  行5 Info: 192.168.1.30 is at 00:0c:29:c0:89:a6\n  行6 Time: 32.995335\n  行6 Source: 192.168.1.10\n  行6 Destination: 192.168.1.255\n  行6 Protocol: NTP\n  行6 Info: NTP broadcast\n  行10 Time: 49.058250\n  行10 Source: 192.168.1.159\n  行10 Destination: 192.168.1.255\n  行10 Protocol: BROWSFGet\n  行10 Info: Backup List Request\n  行12 Time: 49.064404\n  行12 Source: 192.168.1.159\n  行12 Destination: 192.168.1.255\n  行12 Protocol: NBNS\n  行12 Info: Name query NB WORKGROUP<1b>\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway ke\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSFGet Backup List Request\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > Time | Source | Destination | Protocol | Info\n\n2、分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n3、利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另\n\n存为“.eml”格式文件；\n\n第一封邮件：\n\n[图2 截图] 邮件客户端界面，显示一封由 Ann Dercover (sneakyg33k@aol.com) 发送给 sec558@gmail.com 的邮件，主题为取消下周午餐约会，时间戳 2009/10/10 21:35。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周六 2009/10/10 21:35\n  正文: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\n第二封邮件：\n\n[图3 截图] 邮件客户端界面，显示由 Ann Dercover (sneakyg33k@aol.com) 发送给 mistersecretrx@aol.com 的邮件，附件为 secretrendezvous.docx (203 KB)，正文提及携带假护照和泳衣。时间戳 2009/10/10 21:38。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretrx@aol.com\n  日期: 周六 2009/10/10 21:38\n  附件: secretrendezvous.docx (203 KB)\n  正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretrx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretrx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n对以下包解码后得：\n\n[图4 截图] Wireshark 包列表中的一行高亮 SMTP 客户端数据，从 192.168.1.159 发往 64.12.102.142，Info 字段显示 Base64 编码的认证数据 c25lYWt5ZzMzMzaOBhb2wuY29t。\n  Time: 63.221008\n  Source: 192.168.1.159\n  Destination: 64.12.102.142\n  Protocol: SMTP\n  Info: C: c25lYWt5ZzMzMzaOBhb2wuY29t\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c25lYWt5ZzMzMzaOBhb2wuY29t\n\n[图5 截图] Wireshark 包列表中的一行高亮 SMTP 客户端数据，从 192.168.1.159 发往 64.12.102.142，Info 字段显示 Base64 编码的认证数据 NTU4c jAWbHO=。\n  Time: 83.331953\n  Source: 192.168.1.159\n  Destination: 64.12.102.142\n  Protocol: SMTP\n  Info: C: NTU4c jAWbHO=\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4c jAWbHO=\n\nAnn 的电邮地址是：sneakyg@aol.com\n\nAnn 邮箱口令是：558r00lz\n\nAnn 秘密爱人的电邮地址是:mistersecretx@aol.com\n\n[图6 截图] 邮件客户端界面，显示由 Ann Dercover (sneakyg33k@aol.com) 发送给 mistersecretrx@aol.com 的邮件，附件为 secretrendezvous.docx (203 KB)，正文提及携带假护照和泳衣。时间戳 2009/10/10 21:38。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretrx@aol.com\n  日期: 周六 2009/10/10 21:38\n  附件: secretrendezvous.docx (203 KB)\n  正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretrx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretrx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\nAnn 告诉她爱人携带:fake passport and a bathing suit\n\nAnn 发送给她爱人的附件名称:secretrendezvous.doc\n\nAnn 发送给她爱人的附件的 md5 哈希值是：\n\n9E423E11DB88F01BBFF81172839E1923\n\n[图7 截图] Google Maps 截图，显示 Playa del Carmen 区域的地图及一个信息气泡，气泡内为地点详情面板。截图上方有学生备注文字说明约会地点。\n  标题文本(报告): Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  Place: Playa del Carmen\n  Rating: ★★☆☆☆\n  Reviews: 36 reviews\n  Link: more info »\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  City/Postal: Playa del Carmen, 77780, Mexico\n  Phone: 01 984 873 4000\n  Map controls: More... | Map | Satellite | Terrain\n  Bubble links: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  Scale: 2000 ft / 1 km\n  Map attribution: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...  Map  Satellite  Terrain\n  > Galaxia del Carmen   Misión del Carmen   Mundo Habitat\n  > Playa del Carmen\n  > ★★☆☆☆  36 reviews - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions - Search nearby\n  > Zoom here - Save to My Maps - Send\n  > Edit\n  > 2000 ft  1 km     ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n他们约会地点：Playa del Carmen：卡门海滩，墨西哥东南部。\n\n嵌入在文档中的图片的 md5 哈希值是：D2AE5E43EA5AC19701C6AE2FBA0CB4E8",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+      "answer_candidates": [
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "1、利用 Wireshark 打开“潜逃之谜.pcap 文件”；"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记",
+      "answer_candidates": [
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记",
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记",
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记",
+        "2、分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右",
+      "answer_candidates": [
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右",
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右",
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右",
+        "3、利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "潜逃之谜.pcap",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 包列表界面，列出了多种协议的早期网络通信帧，包括 ARP、NTP、Syslog、BROWSFGet、NBNS 等。时间戳从 0.000000 到 49.811668 秒，涉及主机 192.168.1.10、192.168.1.30、192.168.1.159 等。",
+      "fields": [
+        {
+          "name": "列标题",
+          "value": "Time | Source | Destination | Protocol | Info"
+        },
+        {
+          "name": "行1 Time",
+          "value": "0.000000"
+        },
+        {
+          "name": "行1 Source",
+          "value": "192.168.1.10"
+        },
+        {
+          "name": "行1 Destination",
+          "value": "192.168.1.30"
+        },
+        {
+          "name": "行1 Protocol",
+          "value": "Syslog"
+        },
+        {
+          "name": "行1 Info",
+          "value": "KERN.WARNING: Oct 10 12:33:53 gateway ke"
+        },
+        {
+          "name": "行2 Time",
+          "value": "3.494968"
+        },
+        {
+          "name": "行2 Source",
+          "value": "Vmware_c0:00:02"
+        },
+        {
+          "name": "行2 Destination",
+          "value": "Dell_4d:4f:ae"
+        },
+        {
+          "name": "行2 Protocol",
+          "value": "ARP"
+        },
+        {
+          "name": "行2 Info",
+          "value": "Who has 192.168.1.159? Tell 192.168.1.2"
+        },
+        {
+          "name": "行3 Time",
+          "value": "3.495261"
+        },
+        {
+          "name": "行3 Source",
+          "value": "Dell_4d:4f:ae"
+        },
+        {
+          "name": "行3 Destination",
+          "value": "Vmware_c0:00:02"
+        },
+        {
+          "name": "行3 Protocol",
+          "value": "ARP"
+        },
+        {
+          "name": "行3 Info",
+          "value": "192.168.1.159 is at 00:21:70:4d:4f:ae"
+        },
+        {
+          "name": "行4 Time",
+          "value": "4.998170"
+        },
+        {
+          "name": "行4 Source",
+          "value": "Vmware_9b:ee:14"
+        },
+        {
+          "name": "行4 Destination",
+          "value": "Vmware_c0:89:a6"
+        },
+        {
+          "name": "行4 Protocol",
+          "value": "ARP"
+        },
+        {
+          "name": "行4 Info",
+          "value": "Who has 192.168.1.30? Tell 192.168.1.10"
+        },
+        {
+          "name": "行5 Time",
+          "value": "4.998409"
+        },
+        {
+          "name": "行5 Source",
+          "value": "Vmware_c0:89:a6"
+        },
+        {
+          "name": "行5 Destination",
+          "value": "Vmware_9b:ee:14"
+        },
+        {
+          "name": "行5 Protocol",
+          "value": "ARP"
+        },
+        {
+          "name": "行5 Info",
+          "value": "192.168.1.30 is at 00:0c:29:c0:89:a6"
+        },
+        {
+          "name": "行6 Time",
+          "value": "32.995335"
+        },
+        {
+          "name": "行6 Source",
+          "value": "192.168.1.10"
+        },
+        {
+          "name": "行6 Destination",
+          "value": "192.168.1.255"
+        },
+        {
+          "name": "行6 Protocol",
+          "value": "NTP"
+        },
+        {
+          "name": "行6 Info",
+          "value": "NTP broadcast"
+        },
+        {
+          "name": "行10 Time",
+          "value": "49.058250"
+        },
+        {
+          "name": "行10 Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "行10 Destination",
+          "value": "192.168.1.255"
+        },
+        {
+          "name": "行10 Protocol",
+          "value": "BROWSFGet"
+        },
+        {
+          "name": "行10 Info",
+          "value": "Backup List Request"
+        },
+        {
+          "name": "行12 Time",
+          "value": "49.064404"
+        },
+        {
+          "name": "行12 Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "行12 Destination",
+          "value": "192.168.1.255"
+        },
+        {
+          "name": "行12 Protocol",
+          "value": "NBNS"
+        },
+        {
+          "name": "行12 Info",
+          "value": "Name query NB WORKGROUP<1b>"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway ke",
+        "2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2",
+        "3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast",
+        "10 49.058250 192.168.1.159 192.168.1.255 BROWSFGet Backup List Request",
+        "12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>",
+        "Time | Source | Destination | Protocol | Info"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端界面，显示一封由 Ann Dercover (sneakyg33k@aol.com) 发送给 sec558@gmail.com 的邮件，主题为取消下周午餐约会，时间戳 2009/10/10 21:35。",
+      "fields": [
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009/10/10 21:35"
+        },
+        {
+          "name": "正文",
+          "value": "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "AD Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：sec558@gmail.com",
+        "周六 2009/10/10 21:35",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端界面，显示由 Ann Dercover (sneakyg33k@aol.com) 发送给 mistersecretrx@aol.com 的邮件，附件为 secretrendezvous.docx (203 KB)，正文提及携带假护照和泳衣。时间戳 2009/10/10 21:38。",
+      "fields": [
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretrx@aol.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009/10/10 21:38"
+        },
+        {
+          "name": "附件",
+          "value": "secretrendezvous.docx (203 KB)"
+        },
+        {
+          "name": "正文",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "mistersecretrx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "AD Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：mistersecretrx@aol.com",
+        "周六 2009/10/10 21:38",
+        "secretrendezvous.docx",
+        "203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 包列表中的一行高亮 SMTP 客户端数据，从 192.168.1.159 发往 64.12.102.142，Info 字段显示 Base64 编码的认证数据 c25lYWt5ZzMzMzaOBhb2wuY29t。",
+      "fields": [
+        {
+          "name": "Time",
+          "value": "63.221008"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "Destination",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        },
+        {
+          "name": "Info",
+          "value": "C: c25lYWt5ZzMzMzaOBhb2wuY29t"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c25lYWt5ZzMzMzaOBhb2wuY29t"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 包列表中的一行高亮 SMTP 客户端数据，从 192.168.1.159 发往 64.12.102.142，Info 字段显示 Base64 编码的认证数据 NTU4c jAWbHO=。",
+      "fields": [
+        {
+          "name": "Time",
+          "value": "83.331953"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "Destination",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        },
+        {
+          "name": "Info",
+          "value": "C: NTU4c jAWbHO="
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4c jAWbHO="
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端界面，显示由 Ann Dercover (sneakyg33k@aol.com) 发送给 mistersecretrx@aol.com 的邮件，附件为 secretrendezvous.docx (203 KB)，正文提及携带假护照和泳衣。时间戳 2009/10/10 21:38。",
+      "fields": [
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretrx@aol.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009/10/10 21:38"
+        },
+        {
+          "name": "附件",
+          "value": "secretrendezvous.docx (203 KB)"
+        },
+        {
+          "name": "正文",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "mistersecretrx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "AD Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：mistersecretrx@aol.com",
+        "周六 2009/10/10 21:38",
+        "secretrendezvous.docx",
+        "203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "map",
+      "visible_summary": "Google Maps 截图，显示 Playa del Carmen 区域的地图及一个信息气泡，气泡内为地点详情面板。截图上方有学生备注文字说明约会地点。",
+      "fields": [
+        {
+          "name": "标题文本(报告)",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "Place",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "Rating",
+          "value": "★★☆☆☆"
+        },
+        {
+          "name": "Reviews",
+          "value": "36 reviews"
+        },
+        {
+          "name": "Link",
+          "value": "more info »"
+        },
+        {
+          "name": "Address",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida"
+        },
+        {
+          "name": "City/Postal",
+          "value": "Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "Phone",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "Map controls",
+          "value": "More... | Map | Satellite | Terrain"
+        },
+        {
+          "name": "Bubble links",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit"
+        },
+        {
+          "name": "Scale",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "Map attribution",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "More...  Map  Satellite  Terrain",
+        "Galaxia del Carmen   Misión del Carmen   Mundo Habitat",
+        "Playa del Carmen",
+        "★★☆☆☆  36 reviews - more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions - Search nearby",
+        "Zoom here - Save to My Maps - Send",
+        "Edit",
+        "2000 ft  1 km     ©2009 Google - Map data ©2009 INEGI - Terms of Use"
+      ]
+    }
+  ]
+}

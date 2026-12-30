@@ -1,0 +1,469 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S025",
+  "student_name": "S025",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n实验报告\n姓名    S025\n学号    S025\n2025年7月7日\n基于 Wireshark 的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验材料\n网络数据流文件：潜逃之谜.pcap 文件。\n四、实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；利用检索功能，找到协议为SMTP的数据包如下图所示。\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；邮件文件内容如下：\n（5）完成邮件信息重建，并回答上述问题。\n易得，Ann的邮箱地址：sneakyg33k@aol.com\n她的爱人邮箱地址：mistersecretx@aol.com\n现分析Ann的邮箱密码，找到追踪流中登录认证过程，如下图。\n从结尾可得，用户身份认证成功，中间用户名、密码采用Base64编码，现对其解码，结果如下：\nUsername:\nsneakyg33k@aol.com\nPassword:\n558r00lz\n因此密码为558r00lz\n从文中内容可知，Ann要爱人携带fake passport and bathing suit，即假护照和泳衣。\n打开名称为“secretrendezvous”的附件文档，由图片可知约会地点为Playa del Carmen, Mexico，即墨西哥，普拉亚德尔卡曼。\n利用Windows md5生成工具得到md5码如下\n文件md5：9e423e11db88f01bbff81172839e1923\n图片md5：d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+  "fused_document_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面，显示已加载 pcap 文件「逃逸事件.pcap」的完整数据包列表，展示了 ARP、NTP、Syslog、NBNS、NBNSQUERY、BROWSER 等多种协议流量。底部展开的是 ARP 帧的详细信息面板和十六进制字节视图。\n  窗口标题: 逃逸事件.pcap\n  过滤栏: 应用显示过滤器 ... <Ctrl-/>\n  分组: 572\n  已显示: 572 (100.0%)\n  Frame: 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Internet Protocol Version 4, Src: 64.12.102.142, Dst: 192.168.1.159\n  Transmission Control Protocol, Src Port: 587, Dst Port: 1036, Seq: 1, Ack: 1, Len: 80\n  文件名: 逃逸事件.pcap\n  > No. Time Source Destination Protocol Length Info\n  > 1 0.000000 192.168.1.10 64.12.102.142 TCP 62 587 → 1036 [SYN] Seq=0 Win=64240 Len=0\n  > 2 0.486960 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 who has 192.168.1.159? Tell 192.168.1.10\n  > 7 12.996850 192.168.1.10 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 8 17.995178 VMware_c0:00:14 VMware_c0:89:a6 ARP 60 who has 192.168.1.10? Tell 192.168.1.30\n  > 9 17.995780 VMware_c0:89:a6 192.168.1.10 ARP 42 192.168.1.10 is at 00:0c:29:c0:89:a6\n  > 10 49.058250 192.168.1.10 192.168.1.255 Syslog 280 KERN_WARNING: Oct 10 12:34:42 gateway kernel: [46704.916050] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...\n  > 13 49.065300 192.168.1.10 192.168.1.30 Syslog 270 KERN_WARNING: Oct 10 12:34:42 gateway kernel: [46704.917306] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...\n  > 15 49.811665 192.168.1.159 192.168.1.255 NBNS 92 Name query NB MDRGNGROUP<1b>\n  > 17 50.555202 192.168.1.159 192.168.1.255 Syslog 278 KERN_WARNING: Oct 10 12:34:43 gateway kernel: [46705.407568] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...\n  > 18 53.300429 192.168.1.159 192.168.1.30 BROWSER 216 Get Backup List Request\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；利用检索功能，找到协议为SMTP的数据包如下图所示。\n\n[图2 截图] Wireshark 主界面，应用显示过滤器为「smtp」，列出 SMTP 会话包列表。可见 SMTP 服务的 banner、EHLO、AUTH LOGIN、AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO、DATA 等命令及响应。底部为选中 SMTP 包的协议详情树。\n  过滤栏: smtp\n  Frame: 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Internet Protocol Version 4, Src: 64.12.102.142, Dst: 192.168.1.159\n  Transmission Control Protocol, Src Port: 587, Dst Port: 1036, Seq: 1, Ack: 1, Len: 80\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, EHLO, MAIL FROM, RCPT TO, STARTTLS\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN _\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5Z2za0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 68 83.462637 192.168.1.159 64.12.102.142 SMTP 85 C: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 75 83.698197 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > 77 83.800024 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 82 84.148651 64.12.102.142 192.168.1.159 SMTP/IMF 62 S: 250 OK\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n[图3 截图] Wireshark 「追踪 TCP 流 (tcp.stream eq 1)」窗口，以 ASCII 形式显示 SMTP 会话全过程：包括服务器 banner、EHLO、认证能力列表、AUTH LOGIN 用户名/口令 Base64 串、MAIL FROM、RCPT TO 及 DATA 段开始的邮件头（From、To、Subject、Date、MIME-Version、Content-Type 等）。\n  窗口标题: Wireshark - 追踪 TCP 流 (tcp.stream eq 1) - 逃逸事件.pcap\n  分组: 128\n  客户端分组: 217\n  服务器分组: 10\n  整个对话: 286kB\n  Show data as: ASCII\n  流: 1\n  邮箱: misterseecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV-TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图4 截图] Windows 「Wireshark · Save Stream Content As...」保存对话框，路径为「桌面 > 数字取证实验资料 > 实验四」，文件名输入框填写「追踪.eml」，保存类型为 All Files，准备导出追踪的 SMTP 流内容。\n  标题: Wireshark · Save Stream Content As...\n  路径: 桌面 > 数字取证实验资料 > 实验四\n  搜索框: 在 实验四 中搜索\n  文件名(N): 追踪.eml\n  保存类型(T): All Files\n  文件 - 基于Wireshark的网络数据流逆向分析实验报...: Microsoft Word 文档, 2025/7/7 10:17, 182 K\n  文件 - 实验4 基于Wireshark的网络数据流逆向分析实...: Chrome PDF Docu..., 2025/7/7 9:12, 123 K\n  文件 - 逃逸事件: Wireshark capture f..., 2025/7/6 22:17, 328 K\n  文件名: 基于Wireshark的网络数据流逆向分析实验报告.docx, 实验4 基于Wireshark的网络数据流逆向分析实验.pdf, 追踪.eml, 逃逸事件.pcap\n  > Wireshark · Save Stream Content As...\n  > 桌面 > 数字取证实验资料 > 实验四\n  > 组织   新建文件夹\n  > Roy - 个人\n  > 桌面\n  > 下载\n  > 文档\n  > 图片\n  > 音乐\n  > 视频\n  > 基于Wireshark的网络数据流逆向分析实验报...\n  > 实验4 基于Wireshark的网络数据流逆向分析实...\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；邮件文件内容如下：\n\n[图5 截图] 邮件客户端打开主题为「rendezvous」的邮件，显示发件人 Ann Dercover <sneakyg33k@aol.com>、收件人 misterseecretx@aol.com，附件 secretrendezvous.docx（203 KB），正文为「Hi sweetheart! Bring your fake passport and a bathing suit. Address at\n  窗口标题: rendezvous - 邮件 (HTML)\n  主题: rendezvous\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: misterseecretx@aol.com\n  日期: 2009/10/10 (周六) 21:38\n  附件: secretrendezvous.docx, 203 KB\n  邮件正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: misterseecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous - 邮件 (HTML)\n  > 文件  邮件  帮助\n  > rendezvous\n  > AD  Ann Dercover <sneakyg33k@aol.com>\n  > 收件人  misterseecretx@aol.com\n  > 回复  全部答复  转发\n  > 2009/10/10 (周六) 21:38\n  > W  secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n（5）完成邮件信息重建，并回答上述问题。\n\n易得，Ann的邮箱地址：sneakyg33k@aol.com\n\n她的爱人邮箱地址：mistersecretx@aol.com\n\n现分析Ann的邮箱密码，找到追踪流中登录认证过程，如下图。\n\n[图6 截图] 截图特写 SMTP AUTH LOGIN 交互片段：服务器发 334 VXNlcm5hbWU6 提示输入用户名，客户端回复 Base64 用户名 c251YWt5Z2za0Bhb2wuY29t；服务器再发 334 UGFzc3dvcmQ6 提示输入口令，客户端回复 Base64 口令 NTU4c2pAwbHo=；服务器返回 235 AUTHENTICATION SUCCESSFUL。\n  服务器响应 1: 334 VXNlcm5hbWU6\n  客户端 Base64 用户名: c251YWt5Z2za0Bhb2wuY29t\n  服务器响应 2: 334 UGFzc3dvcmQ6\n  客户端 Base64 口令: NTU4c2pAwbHo=\n  服务器最终响应: 235 AUTHENTICATION SUCCESSFUL\n  SMTP: AUTH LOGIN\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c251YWt5Z2za0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4c2pAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n\n从结尾可得，用户身份认证成功，中间用户名、密码采用Base64编码，现对其解码，结果如下：\n\nUsername:\n\nsneakyg33k@aol.com\n\nPassword:\n\n558r00lz\n\n因此密码为558r00lz\n\n从文中内容可知，Ann要爱人携带fake passport and bathing suit，即假护照和泳衣。\n\n打开名称为“secretrendezvous”的附件文档，由图片可知约会地点为Playa del Carmen, Mexico，即墨西哥，普拉亚德尔卡曼。\n\n利用Windows md5生成工具得到md5码如下\n\n[图7 截图] Windows 命令提示符（cmd.exe）窗口，用户使用 certutil -hashfile 命令对桌面上的两个文件计算 MD5 哈希值。第一次输入路径时缺少扩展名报错，第二次成功执行。\n  窗口标题: C:\\Windows\\system32\\cmd.ex\n  系统版本: Microsoft Windows [版本 10.0.26100.4351]\n  版权信息: (c) Microsoft Corporation。保留所有权利。\n  用户名: 12557\n  错误代码: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)\n  错误信息: CertUtil: 系统找不到指定的文件。\n  MD5: 9e423e11db88f01bbff81172839e1923, d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  文件名: secretrendezvous.docx, 图片1, 图片1.png\n  > Microsoft Windows [版本 10.0.26100.4351]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1 MD5\n  > CertUtil: -hashfile 失败: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)\n  > CertUtil: 系统找不到指定的文件。\n  > C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1.png MD5\n  > MD5 的 C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1.png 哈希:\n  > d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n\n文件md5：9e423e11db88f01bbff81172839e1923\n\n图片md5：d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+  "process_section_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面，显示已加载 pcap 文件「逃逸事件.pcap」的完整数据包列表，展示了 ARP、NTP、Syslog、NBNS、NBNSQUERY、BROWSER 等多种协议流量。底部展开的是 ARP 帧的详细信息面板和十六进制字节视图。\n  窗口标题: 逃逸事件.pcap\n  过滤栏: 应用显示过滤器 ... <Ctrl-/>\n  分组: 572\n  已显示: 572 (100.0%)\n  Frame: 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Internet Protocol Version 4, Src: 64.12.102.142, Dst: 192.168.1.159\n  Transmission Control Protocol, Src Port: 587, Dst Port: 1036, Seq: 1, Ack: 1, Len: 80\n  文件名: 逃逸事件.pcap\n  > No. Time Source Destination Protocol Length Info\n  > 1 0.000000 192.168.1.10 64.12.102.142 TCP 62 587 → 1036 [SYN] Seq=0 Win=64240 Len=0\n  > 2 0.486960 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 who has 192.168.1.159? Tell 192.168.1.10\n  > 7 12.996850 192.168.1.10 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 8 17.995178 VMware_c0:00:14 VMware_c0:89:a6 ARP 60 who has 192.168.1.10? Tell 192.168.1.30\n  > 9 17.995780 VMware_c0:89:a6 192.168.1.10 ARP 42 192.168.1.10 is at 00:0c:29:c0:89:a6\n  > 10 49.058250 192.168.1.10 192.168.1.255 Syslog 280 KERN_WARNING: Oct 10 12:34:42 gateway kernel: [46704.916050] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...\n  > 13 49.065300 192.168.1.10 192.168.1.30 Syslog 270 KERN_WARNING: Oct 10 12:34:42 gateway kernel: [46704.917306] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...\n  > 15 49.811665 192.168.1.159 192.168.1.255 NBNS 92 Name query NB MDRGNGROUP<1b>\n  > 17 50.555202 192.168.1.159 192.168.1.255 Syslog 278 KERN_WARNING: Oct 10 12:34:43 gateway kernel: [46705.407568] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...\n  > 18 53.300429 192.168.1.159 192.168.1.30 BROWSER 216 Get Backup List Request\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；利用检索功能，找到协议为SMTP的数据包如下图所示。\n\n[图2 截图] Wireshark 主界面，应用显示过滤器为「smtp」，列出 SMTP 会话包列表。可见 SMTP 服务的 banner、EHLO、AUTH LOGIN、AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO、DATA 等命令及响应。底部为选中 SMTP 包的协议详情树。\n  过滤栏: smtp\n  Frame: 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Internet Protocol Version 4, Src: 64.12.102.142, Dst: 192.168.1.159\n  Transmission Control Protocol, Src Port: 587, Dst Port: 1036, Seq: 1, Ack: 1, Len: 80\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, EHLO, MAIL FROM, RCPT TO, STARTTLS\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN _\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5Z2za0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 68 83.462637 192.168.1.159 64.12.102.142 SMTP 85 C: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 75 83.698197 192.168.1.159 64.12.102.142 SMTP 60 C: DATA\n  > 77 83.800024 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 82 84.148651 64.12.102.142 192.168.1.159 SMTP/IMF 62 S: 250 OK\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n[图3 截图] Wireshark 「追踪 TCP 流 (tcp.stream eq 1)」窗口，以 ASCII 形式显示 SMTP 会话全过程：包括服务器 banner、EHLO、认证能力列表、AUTH LOGIN 用户名/口令 Base64 串、MAIL FROM、RCPT TO 及 DATA 段开始的邮件头（From、To、Subject、Date、MIME-Version、Content-Type 等）。\n  窗口标题: Wireshark - 追踪 TCP 流 (tcp.stream eq 1) - 逃逸事件.pcap\n  分组: 128\n  客户端分组: 217\n  服务器分组: 10\n  整个对话: 286kB\n  Show data as: ASCII\n  流: 1\n  邮箱: misterseecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV-TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图4 截图] Windows 「Wireshark · Save Stream Content As...」保存对话框，路径为「桌面 > 数字取证实验资料 > 实验四」，文件名输入框填写「追踪.eml」，保存类型为 All Files，准备导出追踪的 SMTP 流内容。\n  标题: Wireshark · Save Stream Content As...\n  路径: 桌面 > 数字取证实验资料 > 实验四\n  搜索框: 在 实验四 中搜索\n  文件名(N): 追踪.eml\n  保存类型(T): All Files\n  文件 - 基于Wireshark的网络数据流逆向分析实验报...: Microsoft Word 文档, 2025/7/7 10:17, 182 K\n  文件 - 实验4 基于Wireshark的网络数据流逆向分析实...: Chrome PDF Docu..., 2025/7/7 9:12, 123 K\n  文件 - 逃逸事件: Wireshark capture f..., 2025/7/6 22:17, 328 K\n  文件名: 基于Wireshark的网络数据流逆向分析实验报告.docx, 实验4 基于Wireshark的网络数据流逆向分析实验.pdf, 追踪.eml, 逃逸事件.pcap\n  > Wireshark · Save Stream Content As...\n  > 桌面 > 数字取证实验资料 > 实验四\n  > 组织   新建文件夹\n  > Roy - 个人\n  > 桌面\n  > 下载\n  > 文档\n  > 图片\n  > 音乐\n  > 视频\n  > 基于Wireshark的网络数据流逆向分析实验报...\n  > 实验4 基于Wireshark的网络数据流逆向分析实...\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；邮件文件内容如下：\n\n[图5 截图] 邮件客户端打开主题为「rendezvous」的邮件，显示发件人 Ann Dercover <sneakyg33k@aol.com>、收件人 misterseecretx@aol.com，附件 secretrendezvous.docx（203 KB），正文为「Hi sweetheart! Bring your fake passport and a bathing suit. Address at\n  窗口标题: rendezvous - 邮件 (HTML)\n  主题: rendezvous\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: misterseecretx@aol.com\n  日期: 2009/10/10 (周六) 21:38\n  附件: secretrendezvous.docx, 203 KB\n  邮件正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: misterseecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous - 邮件 (HTML)\n  > 文件  邮件  帮助\n  > rendezvous\n  > AD  Ann Dercover <sneakyg33k@aol.com>\n  > 收件人  misterseecretx@aol.com\n  > 回复  全部答复  转发\n  > 2009/10/10 (周六) 21:38\n  > W  secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n（5）完成邮件信息重建，并回答上述问题。\n\n易得，Ann的邮箱地址：sneakyg33k@aol.com\n\n她的爱人邮箱地址：mistersecretx@aol.com\n\n现分析Ann的邮箱密码，找到追踪流中登录认证过程，如下图。\n\n[图6 截图] 截图特写 SMTP AUTH LOGIN 交互片段：服务器发 334 VXNlcm5hbWU6 提示输入用户名，客户端回复 Base64 用户名 c251YWt5Z2za0Bhb2wuY29t；服务器再发 334 UGFzc3dvcmQ6 提示输入口令，客户端回复 Base64 口令 NTU4c2pAwbHo=；服务器返回 235 AUTHENTICATION SUCCESSFUL。\n  服务器响应 1: 334 VXNlcm5hbWU6\n  客户端 Base64 用户名: c251YWt5Z2za0Bhb2wuY29t\n  服务器响应 2: 334 UGFzc3dvcmQ6\n  客户端 Base64 口令: NTU4c2pAwbHo=\n  服务器最终响应: 235 AUTHENTICATION SUCCESSFUL\n  SMTP: AUTH LOGIN\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c251YWt5Z2za0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4c2pAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n\n从结尾可得，用户身份认证成功，中间用户名、密码采用Base64编码，现对其解码，结果如下：\n\nUsername:\n\nsneakyg33k@aol.com\n\nPassword:\n\n558r00lz\n\n因此密码为558r00lz\n\n从文中内容可知，Ann要爱人携带fake passport and bathing suit，即假护照和泳衣。\n\n打开名称为“secretrendezvous”的附件文档，由图片可知约会地点为Playa del Carmen, Mexico，即墨西哥，普拉亚德尔卡曼。\n\n利用Windows md5生成工具得到md5码如下\n\n[图7 截图] Windows 命令提示符（cmd.exe）窗口，用户使用 certutil -hashfile 命令对桌面上的两个文件计算 MD5 哈希值。第一次输入路径时缺少扩展名报错，第二次成功执行。\n  窗口标题: C:\\Windows\\system32\\cmd.ex\n  系统版本: Microsoft Windows [版本 10.0.26100.4351]\n  版权信息: (c) Microsoft Corporation。保留所有权利。\n  用户名: 12557\n  错误代码: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)\n  错误信息: CertUtil: 系统找不到指定的文件。\n  MD5: 9e423e11db88f01bbff81172839e1923, d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  文件名: secretrendezvous.docx, 图片1, 图片1.png\n  > Microsoft Windows [版本 10.0.26100.4351]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1 MD5\n  > CertUtil: -hashfile 失败: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)\n  > CertUtil: 系统找不到指定的文件。\n  > C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1.png MD5\n  > MD5 的 C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1.png 哈希:\n  > d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  > CertUtil: -hashfile 命令成功完成。\n  > C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n\n文件md5：9e423e11db88f01bbff81172839e1923\n\n图片md5：d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+      "answer_candidates": [
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；利用检索功能，找到协议为SMTP的数据包如下图所示。",
+      "answer_candidates": [
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；利用检索功能，找到协议为SMTP的数据包如下图所示。"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；",
+      "answer_candidates": [
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；邮件文件内容如下：",
+      "answer_candidates": [
+        "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；邮件文件内容如下："
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "潜逃之谜.pcap",
+      "answer_candidates": [
+        "完成邮件信息重建，并回答上述问题。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面，显示已加载 pcap 文件「逃逸事件.pcap」的完整数据包列表，展示了 ARP、NTP、Syslog、NBNS、NBNSQUERY、BROWSER 等多种协议流量。底部展开的是 ARP 帧的详细信息面板和十六进制字节视图。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "过滤栏",
+          "value": "应用显示过滤器 ... <Ctrl-/>"
+        },
+        {
+          "name": "分组",
+          "value": "572"
+        },
+        {
+          "name": "已显示",
+          "value": "572 (100.0%)"
+        },
+        {
+          "name": "Frame",
+          "value": "56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)"
+        },
+        {
+          "name": "Ethernet II, Src",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Internet Protocol Version 4, Src",
+          "value": "64.12.102.142, Dst: 192.168.1.159"
+        },
+        {
+          "name": "Transmission Control Protocol, Src Port",
+          "value": "587, Dst Port: 1036, Seq: 1, Ack: 1, Len: 80"
+        },
+        {
+          "name": "Simple Mail Transfer Protocol",
+          "value": ""
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "No. Time Source Destination Protocol Length Info",
+        "1 0.000000 192.168.1.10 64.12.102.142 TCP 62 587 → 1036 [SYN] Seq=0 Win=64240 Len=0",
+        "2 0.486960 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 who has 192.168.1.159? Tell 192.168.1.10",
+        "7 12.996850 192.168.1.10 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>",
+        "8 17.995178 VMware_c0:00:14 VMware_c0:89:a6 ARP 60 who has 192.168.1.10? Tell 192.168.1.30",
+        "9 17.995780 VMware_c0:89:a6 192.168.1.10 ARP 42 192.168.1.10 is at 00:0c:29:c0:89:a6",
+        "10 49.058250 192.168.1.10 192.168.1.255 Syslog 280 KERN_WARNING: Oct 10 12:34:42 gateway kernel: [46704.916050] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...",
+        "13 49.065300 192.168.1.10 192.168.1.30 Syslog 270 KERN_WARNING: Oct 10 12:34:42 gateway kernel: [46704.917306] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...",
+        "15 49.811665 192.168.1.159 192.168.1.255 NBNS 92 Name query NB MDRGNGROUP<1b>",
+        "17 50.555202 192.168.1.159 192.168.1.255 Syslog 278 KERN_WARNING: Oct 10 12:34:43 gateway kernel: [46705.407568] FIREWALL:BLOCKD IN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:08:2...",
+        "18 53.300429 192.168.1.159 192.168.1.30 BROWSER 216 Get Backup List Request"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，应用显示过滤器为「smtp」，列出 SMTP 会话包列表。可见 SMTP 服务的 banner、EHLO、AUTH LOGIN、AUTHENTICATION SUCCESSFUL、MAIL FROM、RCPT TO、DATA 等命令及响应。底部为选中 SMTP 包的协议详情树。",
+      "fields": [
+        {
+          "name": "过滤栏",
+          "value": "smtp"
+        },
+        {
+          "name": "Frame",
+          "value": "56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)"
+        },
+        {
+          "name": "Ethernet II, Src",
+          "value": "VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Internet Protocol Version 4, Src",
+          "value": "64.12.102.142, Dst: 192.168.1.159"
+        },
+        {
+          "name": "Transmission Control Protocol, Src Port",
+          "value": "587, Dst Port: 1036, Seq: 1, Ack: 1, Len: 80"
+        },
+        {
+          "name": "Simple Mail Transfer Protocol",
+          "value": ""
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTHENTICATION SUCCESSFUL",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN _",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251YWt5Z2za0Bhb2wuY29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "68 83.462637 192.168.1.159 64.12.102.142 SMTP 85 C: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "75 83.698197 192.168.1.159 64.12.102.142 SMTP 60 C: DATA",
+        "77 83.800024 64.12.102.142 192.168.1.159 SMTP 110 S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "82 84.148651 64.12.102.142 192.168.1.159 SMTP/IMF 62 S: 250 OK"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 「追踪 TCP 流 (tcp.stream eq 1)」窗口，以 ASCII 形式显示 SMTP 会话全过程：包括服务器 banner、EHLO、认证能力列表、AUTH LOGIN 用户名/口令 Base64 串、MAIL FROM、RCPT TO 及 DATA 段开始的邮件头（From、To、Subject、Date、MIME-Version、Content-Type 等）。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "Wireshark - 追踪 TCP 流 (tcp.stream eq 1) - 逃逸事件.pcap"
+        },
+        {
+          "name": "分组",
+          "value": "128"
+        },
+        {
+          "name": "客户端分组",
+          "value": "217"
+        },
+        {
+          "name": "服务器分组",
+          "value": "10"
+        },
+        {
+          "name": "整个对话",
+          "value": "286kB"
+        },
+        {
+          "name": "Show data as",
+          "value": "ASCII"
+        },
+        {
+          "name": "流",
+          "value": "1"
+        }
+      ],
+      "emails": [
+        "misterseecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV-TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_save_eml",
+      "visible_summary": "Windows 「Wireshark · Save Stream Content As...」保存对话框，路径为「桌面 > 数字取证实验资料 > 实验四」，文件名输入框填写「追踪.eml」，保存类型为 All Files，准备导出追踪的 SMTP 流内容。",
+      "fields": [
+        {
+          "name": "标题",
+          "value": "Wireshark · Save Stream Content As..."
+        },
+        {
+          "name": "路径",
+          "value": "桌面 > 数字取证实验资料 > 实验四"
+        },
+        {
+          "name": "搜索框",
+          "value": "在 实验四 中搜索"
+        },
+        {
+          "name": "文件名(N)",
+          "value": "追踪.eml"
+        },
+        {
+          "name": "保存类型(T)",
+          "value": "All Files"
+        },
+        {
+          "name": "文件 - 基于Wireshark的网络数据流逆向分析实验报...",
+          "value": "Microsoft Word 文档, 2025/7/7 10:17, 182 K"
+        },
+        {
+          "name": "文件 - 实验4 基于Wireshark的网络数据流逆向分析实...",
+          "value": "Chrome PDF Docu..., 2025/7/7 9:12, 123 K"
+        },
+        {
+          "name": "文件 - 逃逸事件",
+          "value": "Wireshark capture f..., 2025/7/6 22:17, 328 K"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "基于Wireshark的网络数据流逆向分析实验报告.docx",
+        "实验4 基于Wireshark的网络数据流逆向分析实验.pdf",
+        "追踪.eml",
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Wireshark · Save Stream Content As...",
+        "桌面 > 数字取证实验资料 > 实验四",
+        "组织   新建文件夹",
+        "Roy - 个人",
+        "桌面",
+        "下载",
+        "文档",
+        "图片",
+        "音乐",
+        "视频",
+        "基于Wireshark的网络数据流逆向分析实验报...",
+        "实验4 基于Wireshark的网络数据流逆向分析实..."
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端打开主题为「rendezvous」的邮件，显示发件人 Ann Dercover <sneakyg33k@aol.com>、收件人 misterseecretx@aol.com，附件 secretrendezvous.docx（203 KB），正文为「Hi sweetheart! Bring your fake passport and a bathing suit. Address at",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "rendezvous - 邮件 (HTML)"
+        },
+        {
+          "name": "主题",
+          "value": "rendezvous"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "misterseecretx@aol.com"
+        },
+        {
+          "name": "日期",
+          "value": "2009/10/10 (周六) 21:38"
+        },
+        {
+          "name": "附件",
+          "value": "secretrendezvous.docx, 203 KB"
+        },
+        {
+          "name": "邮件正文",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "misterseecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "rendezvous - 邮件 (HTML)",
+        "文件  邮件  帮助",
+        "rendezvous",
+        "AD  Ann Dercover <sneakyg33k@aol.com>",
+        "收件人  misterseecretx@aol.com",
+        "回复  全部答复  转发",
+        "2009/10/10 (周六) 21:38",
+        "W  secretrendezvous.docx",
+        "203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "wireshark_follow",
+      "visible_summary": "截图特写 SMTP AUTH LOGIN 交互片段：服务器发 334 VXNlcm5hbWU6 提示输入用户名，客户端回复 Base64 用户名 c251YWt5Z2za0Bhb2wuY29t；服务器再发 334 UGFzc3dvcmQ6 提示输入口令，客户端回复 Base64 口令 NTU4c2pAwbHo=；服务器返回 235 AUTHENTICATION SUCCESSFUL。",
+      "fields": [
+        {
+          "name": "AUTH LOGIN",
+          "value": ""
+        },
+        {
+          "name": "服务器响应 1",
+          "value": "334 VXNlcm5hbWU6"
+        },
+        {
+          "name": "客户端 Base64 用户名",
+          "value": "c251YWt5Z2za0Bhb2wuY29t"
+        },
+        {
+          "name": "服务器响应 2",
+          "value": "334 UGFzc3dvcmQ6"
+        },
+        {
+          "name": "客户端 Base64 口令",
+          "value": "NTU4c2pAwbHo="
+        },
+        {
+          "name": "服务器最终响应",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN"
+      ],
+      "raw_lines": [
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c251YWt5Z2za0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4c2pAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "md5_tool",
+      "visible_summary": "Windows 命令提示符（cmd.exe）窗口，用户使用 certutil -hashfile 命令对桌面上的两个文件计算 MD5 哈希值。第一次输入路径时缺少扩展名报错，第二次成功执行。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "C:\\Windows\\system32\\cmd.ex"
+        },
+        {
+          "name": "系统版本",
+          "value": "Microsoft Windows [版本 10.0.26100.4351]"
+        },
+        {
+          "name": "版权信息",
+          "value": "(c) Microsoft Corporation。保留所有权利。"
+        },
+        {
+          "name": "用户名",
+          "value": "12557"
+        },
+        {
+          "name": "错误代码",
+          "value": "0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)"
+        },
+        {
+          "name": "错误信息",
+          "value": "CertUtil: 系统找不到指定的文件。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923",
+        "d2ae5e43ea5ac19701c6ae2fba0cb4e8"
+      ],
+      "filenames": [
+        "secretrendezvous.docx",
+        "图片1",
+        "图片1.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Microsoft Windows [版本 10.0.26100.4351]",
+        "(c) Microsoft Corporation。保留所有权利。",
+        "C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1 MD5",
+        "CertUtil: -hashfile 失败: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)",
+        "CertUtil: 系统找不到指定的文件。",
+        "C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1.png MD5",
+        "MD5 的 C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\图片1.png 哈希:",
+        "d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+        "CertUtil: -hashfile 命令成功完成。",
+        "C:\\Users\\12557>certutil -hashfile C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\secretrendezvous.docx MD5",
+        "MD5 的 C:\\Users\\12557\\Desktop\\数字取证实验资料\\实验四\\secretrendezvous.docx 哈希:",
+        "9e423e11db88f01bbff81172839e1923"
+      ]
+    }
+  ]
+}

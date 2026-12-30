@@ -1,0 +1,434 @@
+@prefix fto: <http://forensic.traffic/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fto:ForensicTrafficOntology a owl:Ontology ;
+    rdfs:label "Forensic Traffic Ontology (L0–L5)"@zh ;
+    rdfs:comment "L0 byte stream; L1 packet; L2 flow; L3 session (partitioned by stream start/end); L4 protocol event; L5 content aggregate."@en .
+
+# --- L2/L1 transport ---
+
+fto:NetworkFlow a owl:Class ;
+    rdfs:label "Network flow (L2)"@en .
+
+fto:NetworkPacket a owl:Class ;
+    rdfs:label "Network packet (L1)"@en .
+
+# --- L3 session layer (partitioned by stream start/end) ---
+
+fto:SmtpSession a owl:Class ;
+    rdfs:label "SMTP session (L3, HELO/EHLO → QUIT or TCP FIN)"@en .
+
+fto:HttpSession a owl:Class ;
+    rdfs:label "HTTP session (L3, TCP SYN → TCP FIN)"@en .
+
+fto:FtpSession a owl:Class ;
+    rdfs:label "FTP session (L3, TCP SYN → TCP FIN)"@en .
+
+fto:DnsQuerySession a owl:Class ;
+    rdfs:label "DNS query session (L3, query + answer pair)"@en .
+
+fto:TlsHandshakeSession a owl:Class ;
+    rdfs:label "TLS handshake session (L3, ClientHello → Finished)"@en .
+
+# --- L4 protocol events ---
+
+fto:ApplicationLayerEvent a owl:Class ;
+    rdfs:label "Protocol event (L4, command/response per state machine)"@en .
+
+fto:SMTPHeloEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP HELO/EHLO event"@en .
+
+fto:SMTPAuthEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP AUTH event"@en .
+
+fto:SMTPMailFromEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP MAIL FROM event"@en .
+
+fto:SMTPRcptToEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP RCPT TO event"@en .
+
+fto:SMTPDataStartEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP DATA start event"@en .
+
+fto:SMTPMailDataEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP mail data (DATA payload) event"@en .
+
+fto:SMTPResponseEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP response event"@en .
+
+fto:SMTPQuitEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP QUIT event"@en .
+
+fto:SMTPCommandEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 SMTP other command event (RSET/VRFY/...)"@en .
+
+fto:HTTPRequestEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 HTTP request event"@en .
+
+fto:HTTPPostEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 HTTP POST event"@en .
+
+fto:HTTPResponseEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 HTTP response event"@en .
+
+fto:hasHttpResponse a owl:ObjectProperty ;
+    rdfs:domain fto:ApplicationLayerEvent ;
+    rdfs:range fto:HTTPResponseEvent ;
+    rdfs:comment "L4 HTTP request/POST —hasHttpResponse→ matching HTTP response (1:1 within a stream)"@en ;
+    owl:inverseOf fto:respondsTo .
+
+fto:respondsTo a owl:ObjectProperty ;
+    rdfs:domain fto:HTTPResponseEvent ;
+    rdfs:range fto:ApplicationLayerEvent ;
+    rdfs:comment "L4 HTTP response —respondsTo→ the request/POST it answers"@en ;
+    owl:inverseOf fto:hasHttpResponse .
+
+fto:DNSQueryEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 DNS query event"@en .
+
+fto:DNSAnswerEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 DNS answer event"@en .
+
+fto:FTPCommandEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 FTP command event"@en .
+
+fto:FTPResponseEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 FTP response event"@en .
+
+fto:TelnetCommandEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 Telnet command event"@en .
+
+fto:YMSGEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 YMSG event"@en .
+
+fto:TLSConnectionEvent a owl:Class ;
+    rdfs:subClassOf fto:ApplicationLayerEvent ;
+    rdfs:label "L4 TLS connection event (SNI extracted from ClientHello)"@en .
+
+fto:Email a owl:Class ;
+    rdfs:label "Email message (L5)"@en .
+
+fto:EmailAddress a owl:Class ;
+    rdfs:label "Mailbox address (L5); data property emailAddress holds the address string"@en .
+
+fto:Credential a owl:Class ;
+    rdfs:label "Decoded account credential (L5)"@en .
+
+fto:DocxArtifact a owl:Class ;
+    rdfs:label "Docx artifact (L5)"@en .
+
+fto:Image a owl:Class ;
+    rdfs:label "Image (L5), e.g. embedded in a Docx artifact"@en ;
+    rdfs:comment "Attributes: hasImagePath, hasMd5, sizeBytes, visualDescription (VLM/OCR description of visible content)"@en .
+
+fto:HttpArtifact a owl:Class ;
+    rdfs:label "HTTP-exported web object (L5)"@en ;
+    rdfs:comment "File reconstructed from an HTTP response body: html/css/js/png/ico/…; attrs: hasFileName, artifactKind, hasContentType, hasMd5, sizeBytes, hasURL, hasHost, textContent"@en .
+
+fto:HtmlArtifact a owl:Class ;
+    rdfs:subClassOf fto:HttpArtifact ;
+    rdfs:label "HTML page artifact (L5)"@en .
+
+# --- Shared object / data properties (L1–L4) ---
+
+fto:hasSourceIP a owl:DatatypeProperty .
+
+fto:hasDestIP a owl:DatatypeProperty .
+
+fto:hasSourcePort a owl:DatatypeProperty .
+
+fto:hasDestPort a owl:DatatypeProperty .
+
+fto:hasProtocol a owl:DatatypeProperty .
+
+fto:hasTimestamp a owl:DatatypeProperty .
+
+fto:hasPlaintext a owl:DatatypeProperty .
+
+fto:belongsToFlow a owl:ObjectProperty ;
+    rdfs:comment "L1 packet belongs to L2 flow (N:1)"@en .
+
+fto:hasPacketCount a owl:DatatypeProperty .
+
+fto:hasByteCount a owl:DatatypeProperty .
+
+fto:hasPayloadBytes a owl:DatatypeProperty .
+
+fto:hasFlowDuration a owl:DatatypeProperty .
+
+fto:hasTcpFlagsSeen a owl:DatatypeProperty .
+
+fto:hasTlsSni a owl:DatatypeProperty .
+
+fto:hasSourceMAC a owl:DatatypeProperty .
+
+fto:hasDestMAC a owl:DatatypeProperty .
+
+fto:hasIpTTL a owl:DatatypeProperty .
+
+fto:hasIpTos a owl:DatatypeProperty .
+
+fto:hasIpId a owl:DatatypeProperty .
+
+fto:hasIpFlags a owl:DatatypeProperty .
+
+fto:hasTcpFlags a owl:DatatypeProperty .
+
+fto:hasTcpSeq a owl:DatatypeProperty .
+
+fto:hasPacketLength a owl:DatatypeProperty .
+
+fto:hasPayloadLength a owl:DatatypeProperty .
+
+fto:httpMethod a owl:DatatypeProperty .
+
+fto:hasURL a owl:DatatypeProperty .
+
+fto:hasParam a owl:DatatypeProperty .
+
+fto:hasPostData a owl:DatatypeProperty .
+
+fto:hasBody a owl:DatatypeProperty .
+
+fto:hasCookie a owl:DatatypeProperty .
+
+fto:hasFileName a owl:DatatypeProperty .
+
+fto:hasHost a owl:DatatypeProperty .
+
+fto:hasUserAgent a owl:DatatypeProperty .
+
+fto:hasStatusCode a owl:DatatypeProperty .
+
+fto:hasStatusText a owl:DatatypeProperty .
+
+fto:hasContentType a owl:DatatypeProperty .
+
+fto:dnsQueryDomain a owl:DatatypeProperty .
+
+fto:dnsQueryType a owl:DatatypeProperty .
+
+fto:dnsAnswerIP a owl:DatatypeProperty .
+
+fto:ftpCommand a owl:DatatypeProperty .
+
+fto:ftpArgument a owl:DatatypeProperty .
+
+fto:ftpUser a owl:DatatypeProperty .
+
+fto:ftpPass a owl:DatatypeProperty .
+
+fto:ftpResponse a owl:DatatypeProperty .
+
+fto:ftpResponseCode a owl:DatatypeProperty .
+
+fto:telnetCommand a owl:DatatypeProperty .
+
+fto:telnetEcho a owl:DatatypeProperty .
+
+fto:mailFrom a owl:DatatypeProperty .
+
+fto:mailTo a owl:DatatypeProperty .
+
+fto:mailSubject a owl:DatatypeProperty .
+
+fto:mailBody a owl:DatatypeProperty .
+
+fto:smtpCommand a owl:DatatypeProperty .
+
+fto:smtpResponse a owl:DatatypeProperty .
+
+fto:smtpResponseCode a owl:DatatypeProperty .
+
+fto:smtpHelo a owl:DatatypeProperty .
+
+fto:smtpAuth a owl:DatatypeProperty .
+
+fto:smtpAuthRole a owl:DatatypeProperty ;
+    rdfs:comment "AUTH LOGIN credential line role: username | password (wire Base64 in rawLine)"@en .
+
+fto:rawLine a owl:DatatypeProperty ;
+    rdfs:comment "Original protocol line as observed on the wire"@en .
+
+fto:smtpUser a owl:DatatypeProperty ;
+    rdfs:comment "Optional decoded AUTH username (not written by default protocol extract)"@en .
+
+fto:smtpPass a owl:DatatypeProperty ;
+    rdfs:comment "Optional decoded AUTH password (not written by default protocol extract)"@en .
+
+fto:mailHeadersJson a owl:DatatypeProperty ;
+    rdfs:comment "JSON object of MIME headers from SMTP DATA block"@en .
+
+fto:ymsgService a owl:DatatypeProperty .
+
+fto:ymsgUsername a owl:DatatypeProperty .
+
+fto:ymsgMessage a owl:DatatypeProperty .
+
+fto:ymsgRecipient a owl:DatatypeProperty .
+
+fto:ymsgStatusMessage a owl:DatatypeProperty .
+
+# --- L5 properties ---
+
+fto:contentLayerSchema a owl:DatatypeProperty .
+
+fto:generatedAt a owl:DatatypeProperty .
+
+fto:hasEmail a owl:ObjectProperty .
+
+fto:hasEmailAddress a owl:ObjectProperty .
+
+fto:hasCredential a owl:ObjectProperty .
+
+fto:hasDocxArtifact a owl:ObjectProperty .
+
+fto:hasImage a owl:ObjectProperty ;
+    rdfs:comment "DocxArtifact —hasImage→ Image (embedded image inside the document)"@en .
+
+fto:hasSender a owl:ObjectProperty ;
+    rdfs:comment "Email —hasSender→ EmailAddress (发件人邮箱)"@en .
+
+fto:hasRecipient a owl:ObjectProperty ;
+    rdfs:comment "Email —hasRecipient→ EmailAddress (收件人邮箱)"@en .
+
+fto:emailAddress a owl:DatatypeProperty ;
+    rdfs:comment "Data property on EmailAddress: the mailbox string"@en .
+
+fto:mailIndex a owl:DatatypeProperty .
+
+fto:mailBodyExcerpt a owl:DatatypeProperty .
+
+fto:hasMd5 a owl:DatatypeProperty .
+
+fto:sizeBytes a owl:DatatypeProperty .
+
+fto:textContent a owl:DatatypeProperty ;
+    rdfs:comment "DocxArtifact data property: extracted plain text content"@en .
+
+fto:hasTextExcerpt a owl:DatatypeProperty .
+
+fto:hasFocusExcerpt a owl:DatatypeProperty ;
+    rdfs:comment "Keyword-focused visible text excerpt (e.g. account-limited copy) extracted from HTML body"@en .
+
+fto:hasImagePath a owl:DatatypeProperty .
+
+fto:username a owl:DatatypeProperty .
+
+fto:password a owl:DatatypeProperty .
+
+fto:usernameB64 a owl:DatatypeProperty .
+
+fto:passwordB64 a owl:DatatypeProperty .
+
+fto:senderAddress a owl:DatatypeProperty ;
+    rdfs:comment "Email data property: sender mailbox string (also linked via hasSender)"@en .
+
+fto:recipientAddress a owl:DatatypeProperty ;
+    rdfs:comment "Email data property: recipient mailbox string (also linked via hasRecipient)"@en .
+
+fto:attachmentFileNames a owl:DatatypeProperty ;
+    rdfs:comment "Email data property: attachment filenames listed in the message header"@en .
+
+fto:visualDescription a owl:DatatypeProperty ;
+    rdfs:comment "Image data property: VLM/LLM description of image content"@en .
+
+fto:visualText a owl:DatatypeProperty ;
+    rdfs:comment "Alias of key readable text from image (often equals or subset of visualDescription)"@en .
+
+fto:summaryJson a owl:DatatypeProperty .
+
+fto:protocolSummaryJson a owl:DatatypeProperty .
+
+fto:evidenceAnchorsJson a owl:DatatypeProperty .
+
+fto:hasClient a owl:DatatypeProperty .
+
+fto:hasClientIP a owl:DatatypeProperty .
+
+fto:hasSmtpServerIP a owl:DatatypeProperty .
+
+fto:smtpAuthUsername a owl:DatatypeProperty .
+
+fto:smtpAuthPassword a owl:DatatypeProperty .
+
+fto:hasAttachmentFlag a owl:DatatypeProperty .
+
+fto:isRendezvous a owl:DatatypeProperty .
+
+fto:embeddedImagesJson a owl:DatatypeProperty .
+
+fto:rendezvousBodyExcerpt a owl:DatatypeProperty .
+
+fto:hasProtocolSummary a owl:DatatypeProperty .
+
+# --- Cross-layer object properties (L1 ↔ L2 ↔ L3 ↔ L4 ↔ L5) ---
+# 均为可多重的实体—实体边：同一主体可连多个客体，同一客体亦可被多个主体指向。
+# 属性（datatype）本身不直接连边；若上层实体由下层某字段导出，在证据流上将该边
+# 标注为「经属性 φ」（见论文定义 1 的 N^{attr}）。
+
+fto:hasPacket a owl:ObjectProperty ;
+    rdfs:comment "L2 flow contains L1 packet (1:N; reverse of fto:belongsToFlow)"@en .
+
+fto:hasSession a owl:ObjectProperty ;
+    rdfs:comment "L2 flow is partitioned into L3 sessions (1:N)"@en .
+
+fto:hasProtocolEvent a owl:ObjectProperty ;
+    rdfs:comment "L3 session has L4 protocol event (1:N; forward of fto:inSession)"@en ;
+    owl:inverseOf fto:inSession .
+
+fto:inSession a owl:ObjectProperty ;
+    rdfs:comment "L4 protocol event is in L3 session (N:1; reverse of fto:hasProtocolEvent)"@en ;
+    owl:inverseOf fto:hasProtocolEvent .
+
+fto:sessionStartEvent a owl:ObjectProperty ;
+    rdfs:comment "L3 session start event (e.g. SMTPHeloEvent, TCP SYN)"@en .
+
+fto:sessionEndEvent a owl:ObjectProperty ;
+    rdfs:comment "L3 session end event (e.g. SMTPQuitEvent, TCP FIN)"@en .
+
+fto:hasSourceEvent a owl:ObjectProperty ;
+    rdfs:comment "REMOVED. Do not emit. Use extractedAsEml / decodedByBase64 / extractedAsHttpObject."@en .
+
+fto:aggregatesEvent a owl:ObjectProperty ;
+    rdfs:comment "REMOVED. Do not emit. Use specialised L4↔L5 bridges only."@en .
+
+fto:extractedAsEml a owl:ObjectProperty ;
+    rdfs:comment "L4 SMTPMailDataEvent DATA (RFC822) extracted as L5 Email (cannot skip DATA)"@en .
+
+fto:extractedAsHttpObject a owl:ObjectProperty ;
+    rdfs:comment "L4 HTTPResponseEvent body extracted as L5 HttpArtifact (html/css/js/png/ico/…)"@en .
+
+fto:extractedAsHtml a owl:ObjectProperty ;
+    rdfs:subPropertyOf fto:extractedAsHttpObject ;
+    rdfs:comment "L4 HTTPResponseEvent —extractedAsHtml→ L5 HtmlArtifact"@en .
+
+fto:hashedAs a owl:DatatypeProperty ;
+    rdfs:comment "L5 artifact MD5 digest as data property companion edge (value also on fto:hasMd5)"@en .
+
+fto:artifactKind a owl:DatatypeProperty ;
+    rdfs:comment "HttpArtifact kind: html | css | js | png | ico | …"@en .
+
+fto:decodedByBase64 a owl:ObjectProperty ;
+    rdfs:comment "L4 AUTH password_b64 / username_b64 decodes to L5 Credential field"@en .

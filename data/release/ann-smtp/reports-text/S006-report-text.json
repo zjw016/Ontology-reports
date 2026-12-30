@@ -1,0 +1,793 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S006",
+  "student_name": "S006",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析实验报告\n姓名      S006\n学号    S006\n2025年7月7日\n基于Wireshark的网络数据流逆向分析\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n1.筛选smtp包\n重建 Email 流内容\n用记事本打开eml文件进行分析\n根据文件内容回答问题：\n（1）Ann 的电邮地址是什么？\n答：sneakyg33k@aol.com\n（2）Ann 邮箱口令是什么？\n解码得口令为：558r00lz\n（3）Ann 秘密爱人的电邮地址是什么？\n答：sec558@gmail.com\n过滤带附件的邮件\n重建分析\n（4）Ann 告诉她爱人携带哪两个东西？\n答：假护照(fake passport)和泳衣(bathing suit)\n（5）Ann 发送给她爱人的附件名称是什么？\n答：secretrendezvous.docx\n将附件内容保存为.txt文件后利用python进行解码\n解码得到的文件：\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n将附件部分另存为attachment.bin文件后通过命令行计算MD5值为：\n5fb921c02f1c1005a64d0b4fa3976149\n（7）他们约会地点在哪个国家、哪个城市？\n答：墨西哥，卡门海滩\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n通过命令行计算图片的MD5哈希值为：\naadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "四、实验过程\n\n1.筛选smtp包\n\n[图1 截图] Wireshark 主界面，应用显示过滤器 smtp 后显示邮件事件包列表，包括 ESMTP 横幅、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 片段等行。\n  Title: 选逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  File: D:\\HuaweiMoveData\\Users\\06135...\n  Packets: 572 Displayed: 247 Marked: 0 Load time: 0:00.006\n  Display Filter: smtp\n  Columns: No. / Time / Source / Destination / Protocol / Length / Info\n  邮箱: mistersecret@aol.com, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, MAIL FROM, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <mistersecret@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN XAOL-UAS-MB | 250-AUTH LOGIN PLAIN\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: c25lYwt5ZzMza0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 68 83.381953 192.168.1.159 64.12.102.142 SMTP 68 C: NTU4cjAwbHo=\n  > 69 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 64.12.102.142 192.168.1.159 SMTP 81 S: 250 OK\n  > 73 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 80 83.811862 192.168.1.159 64.12.102.142 SMTP 134 C: DATA fragment, 1348 bytes\n  > 80 83.811862 192.168.1.159 64.12.102.142 SMTP 59 From: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: Lunch next week,\n\n重建 Email 流内容\n\n[图2 截图] Wireshark Follow TCP Stream 窗口，ASCII 显示模式，展示一个完整 SMTP 会话：EHLO、AUTH LOGIN Base64 凭据、MAIL FROM、RCPT TO、DATA 与邮件头。\n  Window Title: Follow TCP Stream\n  Display Mode: ASCII (selected), EBCDIC / Hex Dump / C Arrays / Raw\n  Stream Size: Entire conversation (2002 bytes)\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM, RCPT TO, STARTTLS\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYwt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n\n用记事本打开eml文件进行分析\n\n[图3 截图] 文本编辑器打开的 smtp1.eml 邮件源文件，显示邮件头部；学生用红框标出 From 与 To 字段并附中文注释 \"Ann的地址\" 与 \"秘密爱人的地址\"。\n  Tab: smtp1.eml\n  Other Tabs: 视频转码助手.bat / 使用说明.txt / 官网logo插件网址和\n  Menu: 文件 / 编辑 / 查看\n  Status Bar: 行 1, 列 1 | 1,954 个字符 | 纯文本 | 100% | Windows (CRLF) | UTF-8\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: smtp1.eml\n  SMTP: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, DATA\n  > 250 OK\n  > DATA\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>    Ann的地址\n  > To: <sec558@gmail.com>    秘密爱人的地址\n  > Subject: lunch next week\n  > Date: Sat, 10 Oct 2009 07:35:30 -0600\n  > MIME-Version: 1.0\n  > Content-Type: multipart/alternative;\n  > boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  > X-Priority: 3\n\n根据文件内容回答问题：\n\n答：sneakyg33k@aol.com\n\n[图4 截图] 学生截取的 SMTP AUTH LOGIN 片段，红色框标注 334 服务器质询字符串 UGFzc3dvcmQ6，黄色下划线标注客户端响应 NTU4cjAwbHo=，旁边有图标标注。\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, MAIL FROM, RCPT TO\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYwt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <sec558@gmail.com>\n  > 250 OK\n\n[图5] （未转写）\n\n解码得口令为：558r00lz\n\n答：sec558@gmail.com\n\n过滤带附件的邮件\n\n[图6] （未转写）\n\n重建分析\n\n[图7 截图] Wireshark Follow TCP Stream 窗口显示 SMTP 会话原文，右侧为\"Save Stream As\"对话框，将流保存为 3.eml。展示了 SMTP AUTH LOGIN 鉴权过程及邮件头信息。\n  Stream Content: 220-c1a-mc07.mx.aol.com ESMTP mail_c1a-mc07; Sat, 10 Oct 2009 15:3?\n  250-AUTH: LOGIN PLAIN XAOL-UAS-MB\n  AUTH LOGIN: 334 vXNlcm5hbWU6\n  C25lYWt5Z3Mza0Bhb2wuY29t: (Base64 encoded username)\n  U6Fzc3JldA==: (Base64 encoded password)\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  Message-ID: <001101ca49ae5e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  Save As Name: 3.eml\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: 3.eml, smtp1.eml\n  SMTP: 220 ESMTP, 250 HELP, 250-AUTH, 250-BINARYMIME, 250-CHUNKING, 250-STARTTLS, 250-X-AOL-FWD-BY-REF, 250-X-AOL-GTV-TAGS, 250-X-AOL-OUTBOX-COPY, AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, MAIL FROM, RCPT TO\n  > 220-c1a-mc07.mx.aol.com ESMTP mail_c1a-mc07; Sat, 10 Oct 2009 15:3?\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-GTV-TAGS\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 vXNlcm5hbWU6\n  > C25lYWt5Z3Mza0Bhb2wuY29t\n\n[图8 截图] 邮件原始头与 MIME 正文，显示发件人/收件人/主题及 multipart/alternative 中的 text/plain 纯文本正文，被红框圈出并标注\"正文内容\"、\"含附件\"。\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  X-Priority: 3\n  X-MSMail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  Content-Type (alt): multipart/alternative;\n  boundary (alt): ----=_NextPart_001_000E_01CA497C.9DEC1E70\n  Content-Type (text/plain): text/plain; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding: quoted-printable\n  Content-Type (text/html): text/html; charset=\"iso-8859-1\"\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  > Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  > To: <mistersecretx@aol.com>\n  > Subject: rendezvous\n  > Date: Sat, 10 Oct 2009 07:38:10 -0600\n  > MIME-Version: 1.0\n  > Content-Type: multipart/mixed;\n  > boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  > X-Priority: 3\n  > X-MSMail-Priority: Normal\n  > X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  > X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n答：假护照(fake passport)和泳衣(bathing suit)\n\n[图9 截图] 邮件 MIME 多部分结构中附件段的 Content-Type 与 Content-Disposition，红框标注附件文件名 secretrendezvous.docx。\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  Content-Type: application/octet-stream;\n  name: secretrendezvous.docx\n  Content-Transfer-Encoding: base64\n  Content-Disposition: attachment;\n  filename: secretrendezvous.docx\n  文件名: secretrendezvous.docx\n  > ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  > Content-Type: application/octet-stream;\n  > name=\"secretrendezvous.docx\"\n  > Content-Transfer-Encoding: base64\n  > Content-Disposition: attachment;\n  > filename=\"secretrendezvous.docx\"\n\n答：secretrendezvous.docx\n\n将附件内容保存为.txt文件后利用python进行解码\n\n[图10 截图] 文本编辑器打开文件\"附件.txt\"，内容为 Base64 编码字符串（OOXML 文档 base64 形式），末尾包含部分明文 token 及 PKZIP 起始。状态栏显示 280,605 字符，纯文本，UTF-8。\n  文件名(标签): 附件.txt\n  字符数: 280,605\n  格式: 纯文本\n  行/列: 行 1, 列 1\n  编码: UTF-8\n  换行: Windows (CRLF)\n  缩放: 100%\n  文件名: 附件.txt\n  > UEsDBBQABgAIAAAAIQDleUAGfwEAANCFAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAACAAAAAAAAAAAAAAAAA\n  > （多行连续的 AAAAAAAAAAAAAAAAAAAAAAAAA... base64 填充）\n  > VMluwjAQvVfqP0S+VsTQQ1VVBA5dji1S6QcYexKsepNttr/vOEBEKQSpwCVSPH7LPI/dHy61yubgg7SmlL28Szlw3AppqoJ8jd86jyQLkRnBlDVQkBUEMhzc3vTHKwchQ7QJBZnG6J4oDXwKmoXcQjBYKa3XLOKvr6hj/JtVQQ+73QfKrYlgYicmDjLov0DJZipmr0tcXjtxpilZ83pfkiql1Amf1ulBhAcV9iDMOSU5i9gbnRux56uz8ZQjst4TptKFOzR+RCFVfnvaFdjgPjBMLwVkl+bjO9PonC6sF1RYPtPYdd5Oc8CnLUvJocEnNucthxDwlLTKm4pm0mz9H/VhZnoCHpGXN9JQnzQR4kpBuLyDNW+bPIY18tYJimd3tj6kgRUgOngeDnyU0MzP0fwDxljpX6P5DXNb+/UoRrymQOtv7+wMapqTkiVe5TGbKDhb78/4N9QnTSxg8nm19HfI24w088et/0cY2zcroQ9MHa2f5cEPAAAA//8DAFBLAwQUAAYACAAAACEAHpEat/MAAABOAgAACwAIAI9yZWxzLy5yZWxzIAAAAgAAAIAAAAAAAAAAAAAAAAAAAAAAA\n  > AAA\n\n[图11 截图] VS Code 中显示 Python 脚本 import base64.py，将 附件.txt 的 Base64 内容解码后写入 秘密计划.docx，用于还原附件原始文件。\n  文件名: import base64.py\n  输入文件: 附件.txt\n  输出文件: 秘密计划.docx\n  文件名: import base64.py, 秘密计划.docx, 附件.txt\n  > import base64\n  > with open(\"附件.txt\", \"r\") as f:\n  > b64_data = f.read()\n  > decoded = base64.b64decode(b64_data)\n  > with open(\"秘密计划.docx\", \"wb\") as f:\n  > f.write(decoded)\n\n解码得到的文件：\n\n[图12 截图] Google 地图显示 Playa del Carmen 区域，标记地址信息气泡，包含评论、电话与坐标，地图上方文字说明约会地点与见面安排。\n  标题: Playa del Carmen\n  评分: ★★★★ 38 reviews · more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  操作: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图控件: More... · Map · Satellite · Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★★ 38 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  > More... · Map · Satellite · Terrain\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n[图13 截图] Wireshark Follow TCP Stream 对话框，Raw 显示模式，展示一段含多段 MIME Base64 编码大块（蓝色高亮，服务器→客户端方向），末尾显示 SMTP 会话结束：250 OK、QUIT、221 SERVICE CLOSING CHANNEL；底部显示整段会话大小 286285 字节。\n  Window Title: Follow TCP Stream\n  Display Filter: Stream Content\n  Drop-down: Entire conversation (286285 bytes)\n  Radio: Raw (selected)\n  Radio (unselected): ASCII / EBCDIC / Hex Dump / C Arrays\n  Boundary: =_NextPart_000_000D_01CA497C.9DEC1E70\n  SMTP Response 1: 250 OK\n  SMTP Command: QUIT\n  SMTP Response 2: 221 SERVICE CLOSING CHANNEL\n  SMTP: QUIT\n  > xBmnLWc6F3oqpmFXua7TCm+deunRurWo6O8VvhLaFtsLPzUsx47LA/1v09appC8+NkfPgqvOsPcG\n  > COwPJmfMWke9qKaOaByBaXSPsubwRMQGdhjlXFQjEEE8utMwvRTUiSd5DAEVSoLziaEbFjfDGKyB2\n  > Vn7XkrjoOiruBw+K9Luo8hLBvmxRVQRNx6Qip+KbtqoOEbCuALsAfv8mbmJiq8DgmI8vOzARRfUe\n  > EHcIabAb0cxxHGh5QEuUuffH/4tEuyuIZiIbLVuUBggZLbF0qG8mAjY8UZKPJcG/OjXyAeVm09wVy\n  > kGsZnBem4KiBE+fqhhPIfcc3pX+IhediBW2jlExOBqcz/ui6drOHe+TDJ8QG/4wPvnG3aV3ePDwP\n  > Zkh/OrTfelA8mC+f8/FnCbHlHcGW53lq9x4Qd+x2MOlMxh27w/ZU83cilLdTj+FL1fDgr+Rs26BTj\n  > JZ2ekPwNAAD//wMAUEsBAi0AFAAGAAgAAAAAAhAOV5QAZ/AQAAlwUAABMAAAAAAAAAAAAAAAAAAAAAA\n  > AFtdb25OZw50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAHpEat/MAAABOAqAACwAAAAAAAAAAAA\n  > AAAAAAAAAC4AwAAx3jlBHmVLnJ1bHNQSwECLQAUAAYACAAAACEApOAquCABAAAA6BAAAHAAAAAAAAAA\n  > AAAAAAADcBgAAd29yZC9fcmVscy9kb2N1bWVudC54bWxQSwECLQAUAAYACAAAACEAKaqU6bQAIIiP+g4\n  > FQQAAFgkAAA RAAAAAAAAAAAAAAAAAAD4JAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAAoAAAAAAAAAAAAA\n  > IQBg7VaATPYCAE22AgAVAAAAAAAAAAAAAAAAAAIINAAB3b3JkL2RlbW9fcGxheWxpc3QueG1sUEsBAi0AFA\n\n[图14 截图] Windows PowerShell 中使用 CertUtil -hashfile 命令计算 attachment.bin 的 MD5 哈希值。\n  Prompt: PS C:\\Users\\86135>\n  Command: cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  Command: CertUtil -hashfile attachment.bin MD5\n  Output Label: MD5 的 attachment.bin 哈希:\n  MD5 Hash: 5fb921c02f1c1005a64d0b4fa3976149\n  Status: CertUtil: -hashfile 命令成功完成。\n  MD5: 5fb921c02f1c1005a64d0b4fa3976149\n  文件名: attachment.bin\n  > PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  > PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile attachment.bin MD5\n  > MD5 的 attachment.bin 哈希:\n  > 5fb921c02f1c1005a64d0b4fa3976149\n  > CertUtil: -hashfile 命令成功完成。\n\n将附件部分另存为attachment.bin文件后通过命令行计算MD5值为：\n\n5fb921c02f1c1005a64d0b4fa3976149\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n答：墨西哥，卡门海滩\n\n[图15 截图] Windows PowerShell 中使用 CertUtil -hashfile 命令计算 1.png 的 MD5 哈希值。\n  Prompt: PS C:\\Users\\86135>\n  Command: cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  Command: CertUtil -hashfile 1.png MD5\n  Output Label: MD5 的 1.png 哈希:\n  MD5 Hash: aadeace50997b1ba24b09ac2ef1940b7\n  Status: CertUtil: -hashfile 命令成功完成。\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: 1.png\n  > PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  > PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile 1.png MD5\n  > MD5 的 1.png 哈希:\n  > aadeace50997b1ba24b09ac2ef1940b7\n  > CertUtil: -hashfile 命令成功完成。\n\n通过命令行计算图片的MD5哈希值为：\n\naadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "四、实验过程\n\n1.筛选smtp包\n\n[图1 截图] Wireshark 主界面，应用显示过滤器 smtp 后显示邮件事件包列表，包括 ESMTP 横幅、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 片段等行。\n  Title: 选逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]\n  File: D:\\HuaweiMoveData\\Users\\06135...\n  Packets: 572 Displayed: 247 Marked: 0 Load time: 0:00.006\n  Display Filter: smtp\n  Columns: No. / Time / Source / Destination / Protocol / Length / Info\n  邮箱: mistersecret@aol.com, sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, MAIL FROM, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <mistersecret@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN XAOL-UAS-MB | 250-AUTH LOGIN PLAIN\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: c25lYwt5ZzMza0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 68 83.381953 192.168.1.159 64.12.102.142 SMTP 68 C: NTU4cjAwbHo=\n  > 69 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 64.12.102.142 192.168.1.159 SMTP 81 S: 250 OK\n  > 73 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n  > 80 83.811862 192.168.1.159 64.12.102.142 SMTP 134 C: DATA fragment, 1348 bytes\n  > 80 83.811862 192.168.1.159 64.12.102.142 SMTP 59 From: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: Lunch next week,\n\n重建 Email 流内容\n\n[图2 截图] Wireshark Follow TCP Stream 窗口，ASCII 显示模式，展示一个完整 SMTP 会话：EHLO、AUTH LOGIN Base64 凭据、MAIL FROM、RCPT TO、DATA 与邮件头。\n  Window Title: Follow TCP Stream\n  Display Mode: ASCII (selected), EBCDIC / Hex Dump / C Arrays / Raw\n  Stream Size: Entire conversation (2002 bytes)\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTH LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM, RCPT TO, STARTTLS\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYwt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n\n用记事本打开eml文件进行分析\n\n[图3 截图] 文本编辑器打开的 smtp1.eml 邮件源文件，显示邮件头部；学生用红框标出 From 与 To 字段并附中文注释 \"Ann的地址\" 与 \"秘密爱人的地址\"。\n  Tab: smtp1.eml\n  Other Tabs: 视频转码助手.bat / 使用说明.txt / 官网logo插件网址和\n  Menu: 文件 / 编辑 / 查看\n  Status Bar: 行 1, 列 1 | 1,954 个字符 | 纯文本 | 100% | Windows (CRLF) | UTF-8\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: smtp1.eml\n  SMTP: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, DATA\n  > 250 OK\n  > DATA\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>    Ann的地址\n  > To: <sec558@gmail.com>    秘密爱人的地址\n  > Subject: lunch next week\n  > Date: Sat, 10 Oct 2009 07:35:30 -0600\n  > MIME-Version: 1.0\n  > Content-Type: multipart/alternative;\n  > boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"\n  > X-Priority: 3\n\n根据文件内容回答问题：\n\n答：sneakyg33k@aol.com\n\n[图4 截图] 学生截取的 SMTP AUTH LOGIN 片段，红色框标注 334 服务器质询字符串 UGFzc3dvcmQ6，黄色下划线标注客户端响应 NTU4cjAwbHo=，旁边有图标标注。\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, MAIL FROM, RCPT TO\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYwt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <sec558@gmail.com>\n  > 250 OK\n\n[图5] （未转写）\n\n解码得口令为：558r00lz\n\n答：sec558@gmail.com\n\n过滤带附件的邮件\n\n[图6] （未转写）\n\n重建分析\n\n[图7 截图] Wireshark Follow TCP Stream 窗口显示 SMTP 会话原文，右侧为\"Save Stream As\"对话框，将流保存为 3.eml。展示了 SMTP AUTH LOGIN 鉴权过程及邮件头信息。\n  Stream Content: 220-c1a-mc07.mx.aol.com ESMTP mail_c1a-mc07; Sat, 10 Oct 2009 15:3?\n  250-AUTH: LOGIN PLAIN XAOL-UAS-MB\n  AUTH LOGIN: 334 vXNlcm5hbWU6\n  C25lYWt5Z3Mza0Bhb2wuY29t: (Base64 encoded username)\n  U6Fzc3JldA==: (Base64 encoded password)\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  Message-ID: <001101ca49ae5e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  Save As Name: 3.eml\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: 3.eml, smtp1.eml\n  SMTP: 220 ESMTP, 250 HELP, 250-AUTH, 250-BINARYMIME, 250-CHUNKING, 250-STARTTLS, 250-X-AOL-FWD-BY-REF, 250-X-AOL-GTV-TAGS, 250-X-AOL-OUTBOX-COPY, AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, MAIL FROM, RCPT TO\n  > 220-c1a-mc07.mx.aol.com ESMTP mail_c1a-mc07; Sat, 10 Oct 2009 15:3?\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-GTV-TAGS\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 vXNlcm5hbWU6\n  > C25lYWt5Z3Mza0Bhb2wuY29t\n\n[图8 截图] 邮件原始头与 MIME 正文，显示发件人/收件人/主题及 multipart/alternative 中的 text/plain 纯文本正文，被红框圈出并标注\"正文内容\"、\"含附件\"。\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  X-Priority: 3\n  X-MSMail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  Content-Type (alt): multipart/alternative;\n  boundary (alt): ----=_NextPart_001_000E_01CA497C.9DEC1E70\n  Content-Type (text/plain): text/plain; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding: quoted-printable\n  Content-Type (text/html): text/html; charset=\"iso-8859-1\"\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  > Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  > From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  > To: <mistersecretx@aol.com>\n  > Subject: rendezvous\n  > Date: Sat, 10 Oct 2009 07:38:10 -0600\n  > MIME-Version: 1.0\n  > Content-Type: multipart/mixed;\n  > boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  > X-Priority: 3\n  > X-MSMail-Priority: Normal\n  > X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  > X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n答：假护照(fake passport)和泳衣(bathing suit)\n\n[图9 截图] 邮件 MIME 多部分结构中附件段的 Content-Type 与 Content-Disposition，红框标注附件文件名 secretrendezvous.docx。\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  Content-Type: application/octet-stream;\n  name: secretrendezvous.docx\n  Content-Transfer-Encoding: base64\n  Content-Disposition: attachment;\n  filename: secretrendezvous.docx\n  文件名: secretrendezvous.docx\n  > ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  > Content-Type: application/octet-stream;\n  > name=\"secretrendezvous.docx\"\n  > Content-Transfer-Encoding: base64\n  > Content-Disposition: attachment;\n  > filename=\"secretrendezvous.docx\"\n\n答：secretrendezvous.docx\n\n将附件内容保存为.txt文件后利用python进行解码\n\n[图10 截图] 文本编辑器打开文件\"附件.txt\"，内容为 Base64 编码字符串（OOXML 文档 base64 形式），末尾包含部分明文 token 及 PKZIP 起始。状态栏显示 280,605 字符，纯文本，UTF-8。\n  文件名(标签): 附件.txt\n  字符数: 280,605\n  格式: 纯文本\n  行/列: 行 1, 列 1\n  编码: UTF-8\n  换行: Windows (CRLF)\n  缩放: 100%\n  文件名: 附件.txt\n  > UEsDBBQABgAIAAAAIQDleUAGfwEAANCFAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAACAAAAAAAAAAAAAAAAA\n  > （多行连续的 AAAAAAAAAAAAAAAAAAAAAAAAA... base64 填充）\n  > VMluwjAQvVfqP0S+VsTQQ1VVBA5dji1S6QcYexKsepNttr/vOEBEKQSpwCVSPH7LPI/dHy61yubgg7SmlL28Szlw3AppqoJ8jd86jyQLkRnBlDVQkBUEMhzc3vTHKwchQ7QJBZnG6J4oDXwKmoXcQjBYKa3XLOKvr6hj/JtVQQ+73QfKrYlgYicmDjLov0DJZipmr0tcXjtxpilZ83pfkiql1Amf1ulBhAcV9iDMOSU5i9gbnRux56uz8ZQjst4TptKFOzR+RCFVfnvaFdjgPjBMLwVkl+bjO9PonC6sF1RYPtPYdd5Oc8CnLUvJocEnNucthxDwlLTKm4pm0mz9H/VhZnoCHpGXN9JQnzQR4kpBuLyDNW+bPIY18tYJimd3tj6kgRUgOngeDnyU0MzP0fwDxljpX6P5DXNb+/UoRrymQOtv7+wMapqTkiVe5TGbKDhb78/4N9QnTSxg8nm19HfI24w088et/0cY2zcroQ9MHa2f5cEPAAAA//8DAFBLAwQUAAYACAAAACEAHpEat/MAAABOAgAACwAIAI9yZWxzLy5yZWxzIAAAAgAAAIAAAAAAAAAAAAAAAAAAAAAAA\n  > AAA\n\n[图11 截图] VS Code 中显示 Python 脚本 import base64.py，将 附件.txt 的 Base64 内容解码后写入 秘密计划.docx，用于还原附件原始文件。\n  文件名: import base64.py\n  输入文件: 附件.txt\n  输出文件: 秘密计划.docx\n  文件名: import base64.py, 秘密计划.docx, 附件.txt\n  > import base64\n  > with open(\"附件.txt\", \"r\") as f:\n  > b64_data = f.read()\n  > decoded = base64.b64decode(b64_data)\n  > with open(\"秘密计划.docx\", \"wb\") as f:\n  > f.write(decoded)\n\n解码得到的文件：\n\n[图12 截图] Google 地图显示 Playa del Carmen 区域，标记地址信息气泡，包含评论、电话与坐标，地图上方文字说明约会地点与见面安排。\n  标题: Playa del Carmen\n  评分: ★★★★ 38 reviews · more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  操作: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图控件: More... · Map · Satellite · Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★★ 38 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  > More... · Map · Satellite · Terrain\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n[图13 截图] Wireshark Follow TCP Stream 对话框，Raw 显示模式，展示一段含多段 MIME Base64 编码大块（蓝色高亮，服务器→客户端方向），末尾显示 SMTP 会话结束：250 OK、QUIT、221 SERVICE CLOSING CHANNEL；底部显示整段会话大小 286285 字节。\n  Window Title: Follow TCP Stream\n  Display Filter: Stream Content\n  Drop-down: Entire conversation (286285 bytes)\n  Radio: Raw (selected)\n  Radio (unselected): ASCII / EBCDIC / Hex Dump / C Arrays\n  Boundary: =_NextPart_000_000D_01CA497C.9DEC1E70\n  SMTP Response 1: 250 OK\n  SMTP Command: QUIT\n  SMTP Response 2: 221 SERVICE CLOSING CHANNEL\n  SMTP: QUIT\n  > xBmnLWc6F3oqpmFXua7TCm+deunRurWo6O8VvhLaFtsLPzUsx47LA/1v09appC8+NkfPgqvOsPcG\n  > COwPJmfMWke9qKaOaByBaXSPsubwRMQGdhjlXFQjEEE8utMwvRTUiSd5DAEVSoLziaEbFjfDGKyB2\n  > Vn7XkrjoOiruBw+K9Luo8hLBvmxRVQRNx6Qip+KbtqoOEbCuALsAfv8mbmJiq8DgmI8vOzARRfUe\n  > EHcIabAb0cxxHGh5QEuUuffH/4tEuyuIZiIbLVuUBggZLbF0qG8mAjY8UZKPJcG/OjXyAeVm09wVy\n  > kGsZnBem4KiBE+fqhhPIfcc3pX+IhediBW2jlExOBqcz/ui6drOHe+TDJ8QG/4wPvnG3aV3ePDwP\n  > Zkh/OrTfelA8mC+f8/FnCbHlHcGW53lq9x4Qd+x2MOlMxh27w/ZU83cilLdTj+FL1fDgr+Rs26BTj\n  > JZ2ekPwNAAD//wMAUEsBAi0AFAAGAAgAAAAAAhAOV5QAZ/AQAAlwUAABMAAAAAAAAAAAAAAAAAAAAAA\n  > AFtdb25OZw50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAHpEat/MAAABOAqAACwAAAAAAAAAAAA\n  > AAAAAAAAAC4AwAAx3jlBHmVLnJ1bHNQSwECLQAUAAYACAAAACEApOAquCABAAAA6BAAAHAAAAAAAAAA\n  > AAAAAAADcBgAAd29yZC9fcmVscy9kb2N1bWVudC54bWxQSwECLQAUAAYACAAAACEAKaqU6bQAIIiP+g4\n  > FQQAAFgkAAA RAAAAAAAAAAAAAAAAAAD4JAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAAoAAAAAAAAAAAAA\n  > IQBg7VaATPYCAE22AgAVAAAAAAAAAAAAAAAAAAIINAAB3b3JkL2RlbW9fcGxheWxpc3QueG1sUEsBAi0AFA\n\n[图14 截图] Windows PowerShell 中使用 CertUtil -hashfile 命令计算 attachment.bin 的 MD5 哈希值。\n  Prompt: PS C:\\Users\\86135>\n  Command: cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  Command: CertUtil -hashfile attachment.bin MD5\n  Output Label: MD5 的 attachment.bin 哈希:\n  MD5 Hash: 5fb921c02f1c1005a64d0b4fa3976149\n  Status: CertUtil: -hashfile 命令成功完成。\n  MD5: 5fb921c02f1c1005a64d0b4fa3976149\n  文件名: attachment.bin\n  > PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  > PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile attachment.bin MD5\n  > MD5 的 attachment.bin 哈希:\n  > 5fb921c02f1c1005a64d0b4fa3976149\n  > CertUtil: -hashfile 命令成功完成。\n\n将附件部分另存为attachment.bin文件后通过命令行计算MD5值为：\n\n5fb921c02f1c1005a64d0b4fa3976149\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n答：墨西哥，卡门海滩\n\n[图15 截图] Windows PowerShell 中使用 CertUtil -hashfile 命令计算 1.png 的 MD5 哈希值。\n  Prompt: PS C:\\Users\\86135>\n  Command: cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  Command: CertUtil -hashfile 1.png MD5\n  Output Label: MD5 的 1.png 哈希:\n  MD5 Hash: aadeace50997b1ba24b09ac2ef1940b7\n  Status: CertUtil: -hashfile 命令成功完成。\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: 1.png\n  > PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  > PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile 1.png MD5\n  > MD5 的 1.png 哈希:\n  > aadeace50997b1ba24b09ac2ef1940b7\n  > CertUtil: -hashfile 命令成功完成。\n\n通过命令行计算图片的MD5哈希值为：\n\naadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "筛选smtp包",
+      "answer_candidates": [
+        "筛选smtp包",
+        "筛选smtp包",
+        "筛选smtp包",
+        "1.筛选smtp包"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "答：假护照(fake passport)和泳衣(bathing suit)",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "5fb921c02f1c1005a64d0b4fa3976149",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "墨西哥",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {
+    "4": "（4）Ann 告诉她爱人携带哪两个东西？\n\n答：假护照(fake passport)和泳衣(bathing suit)\n\n[图9 截图] 邮件 MIME 多部分结构中附件段的 Content-Type 与 Content-Disposition，红框标注附件文件名 secretrendezvous.docx。\n  boundary: ----=_NextPart_000_000D_01CA497C.9DEC1E70\n  Content-Type: application/octet-stream;\n  name: secretrendezvous.docx\n  Content-Transfer-Encoding: base64\n  Content-Disposition: attachment;\n  filename: secretrendezvous.docx\n  文件名: secretrendezvous.docx\n  > ------=_NextPart_000_000D_01CA497C.9DEC1E70\n  > Content-Type: application/octet-stream;\n  > name=\"secretrendezvous.docx\"\n  > Content-Transfer-Encoding: base64\n  > Content-Disposition: attachment;\n  > filename=\"secretrendezvous.docx\"\n\n答：secretrendezvous.docx\n\n将附件内容保存为.txt文件后利用python进行解码\n\n[图10 截图] 文本编辑器打开文件\"附件.txt\"，内容为 Base64 编码字符串（OOXML 文档 base64 形式），末尾包含部分明文 token 及 PKZIP 起始。状态栏显示 280,605 字符，纯文本，UTF-8。\n  文件名(标签): 附件.txt\n  字符数: 280,605\n  格式: 纯文本\n  行/列: 行 1, 列 1\n  编码: UTF-8\n  换行: Windows (CRLF)\n  缩放: 100%\n  文件名: 附件.txt\n  > UEsDBBQABgAIAAAAIQDleUAGfwEAANCFAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAACAAAAAAAAAAAAAAAAA\n  > （多行连续的 AAAAAAAAAAAAAAAAAAAAAAAAA... base64 填充）\n  > VMluwjAQvVfqP0S+VsTQQ1VVBA5dji1S6QcYexKsepNttr/vOEBEKQSpwCVSPH7LPI/dHy61yubgg7SmlL28Szlw3AppqoJ8jd86jyQLkRnBlDVQkBUEMhzc3vTHKwchQ7QJBZnG6J4oDXwKmoXcQjBYKa3XLOKvr6hj/JtVQQ+73QfKrYlgYicmDjLov0DJZipmr0tcXjtxpilZ83pfkiql1Amf1ulBhAcV9iDMOSU5i9gbnRux56uz8ZQjst4TptKFOzR+RCFVfnvaFdjgPjBMLwVkl+bjO9PonC6sF1RYPtPYdd5Oc8CnLUvJocEnNucthxDwlLTKm4pm0mz9H/VhZnoCHpGXN9JQnzQR4kpBuLyDNW+bPIY18tYJimd3tj6kgRUgOngeDnyU0MzP0fwDxljpX6P5DXNb+/UoRrymQOtv7+wMapqTkiVe5TGbKDhb78/4N9QnTSxg8nm19HfI24w088et/0cY2zcroQ9MHa2f5cEPAAAA//8DAFBLAwQUAAYACAAAACEAHpEat/MAAABOAgAACwAIAI9yZWxzLy5yZWxzIAAAAgAAAIAAAAAAAAAAAAAAAAAAAAAAA\n  > AAA\n\n[图11 截图] VS Code 中显示 Python 脚本 import base64.py，将 附件.txt 的 Base64 内容解码后写入 秘密计划.docx，用于还原附件原始文件。\n  文件名: import base64.py\n  输入文件: 附件.txt\n  输出文件: 秘密计划.docx\n  文件名: import base64.py, 秘密计划.docx, 附件.txt\n  > import base64\n  > with open(\"附件.txt\", \"r\") as f:\n  > b64_data = f.read()\n  > decoded = base64.b64decode(b64_data)\n  > with open(\"秘密计划.docx\", \"wb\") as f:\n  > f.write(decoded)\n\n解码得到的文件：\n\n[图12 截图] Google 地图显示 Playa del Carmen 区域，标记地址信息气泡，包含评论、电话与坐标，地图上方文字说明约会地点与见面安排。\n  标题: Playa del Carmen\n  评分: ★★★★ 38 reviews · more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  城市/邮编: Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  操作: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图控件: More... · Map · Satellite · Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★★ 38 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  > More... · Map · Satellite · Terrain\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n[图13 截图] Wireshark Follow TCP Stream 对话框，Raw 显示模式，展示一段含多段 MIME Base64 编码大块（蓝色高亮，服务器→客户端方向），末尾显示 SMTP 会话结束：250 OK、QUIT、221 SERVICE CLOSING CHANNEL；底部显示整段会话大小 286285 字节。\n  Window Title: Follow TCP Stream\n  Display Filter: Stream Content\n  Drop-down: Entire conversation (286285 bytes)\n  Radio: Raw (selected)\n  Radio (unselected): ASCII / EBCDIC / Hex Dump / C Arrays\n  Boundary: =_NextPart_000_000D_01CA497C.9DEC1E70\n  SMTP Response 1: 250 OK\n  SMTP Command: QUIT\n  SMTP Response 2: 221 SERVICE CLOSING CHANNEL\n  SMTP: QUIT\n  > xBmnLWc6F3oqpmFXua7TCm+deunRurWo6O8VvhLaFtsLPzUsx47LA/1v09appC8+NkfPgqvOsPcG\n  > COwPJmfMWke9qKaOaByBaXSPsubwRMQGdhjlXFQjEEE8utMwvRTUiSd5DAEVSoLziaEbFjfDGKyB2\n  > Vn7XkrjoOiruBw+K9Luo8hLBvmxRVQRNx6Qip+KbtqoOEbCuALsAfv8mbmJiq8DgmI8vOzARRfUe\n  > EHcIabAb0cxxHGh5QEuUuffH/4tEuyuIZiIbLVuUBggZLbF0qG8mAjY8UZKPJcG/OjXyAeVm09wVy\n  > kGsZnBem4KiBE+fqhhPIfcc3pX+IhediBW2jlExOBqcz/ui6drOHe+TDJ8QG/4wPvnG3aV3ePDwP\n  > Zkh/OrTfelA8mC+f8/FnCbHlHcGW53lq9x4Qd+x2MOlMxh27w/ZU83cilLdTj+FL1fDgr+Rs26BTj\n  > JZ2ekPwNAAD//wMAUEsBAi0AFAAGAAgAAAAAAhAOV5QAZ/AQAAlwUAABMAAAAAAAAAAAAAAAAAAAAAA\n  > AFtdb25OZw50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAHpEat/MAAABOAqAACwAAAAAAAAAAAA\n  > AAAAAAAAAC4AwAAx3jlBHmVLnJ1bHNQSwECLQAUAAYACAAAACEApOAquCABAAAA6BAAAHAAAAAAAAAA\n  > AAAAAAADcBgAAd29yZC9fcmVscy9kb2N1bWVudC54bWxQSwECLQAUAAYACAAAACEAKaqU6bQAIIiP+g4\n  > FQQAAFgkAAA RAAAAAAAAAAAAAAAAAAD4JAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAAoAAAAAAAAAAAAA\n  > IQBg7VaATPYCAE22AgAVAAAAAAAAAAAAAAAAAAIINAAB3b3JkL2RlbW9fcGxheWxpc3QueG1sUEsBAi0AFA\n\n[图14 截图] Windows PowerShell 中使用 CertUtil -hashfile 命令计算 attachment.bin 的 MD5 哈希值。\n  Prompt: PS C:\\Users\\86135>\n  Command: cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  Command: CertUtil -hashfile attachment.bin MD5\n  Output Label: MD5 的 attachment.bin 哈希:\n  MD5 Hash: 5fb921c02f1c1005a64d0b4fa3976149\n  Status: CertUtil: -hashfile 命令成功完成。\n  MD5: 5fb921c02f1c1005a64d0b4fa3976149\n  文件名: attachment.bin\n  > PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  > PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile attachment.bin MD5\n  > MD5 的 attachment.bin 哈希:\n  > 5fb921c02f1c1005a64d0b4fa3976149\n  > CertUtil: -hashfile 命令成功完成。\n\n将附件部分另存为attachment.bin文件后通过命令行计算MD5值为：\n\n5fb921c02f1c1005a64d0b4fa3976149",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\n答：墨西哥，卡门海滩\n\n[图15 截图] Windows PowerShell 中使用 CertUtil -hashfile 命令计算 1.png 的 MD5 哈希值。\n  Prompt: PS C:\\Users\\86135>\n  Command: cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  Command: CertUtil -hashfile 1.png MD5\n  Output Label: MD5 的 1.png 哈希:\n  MD5 Hash: aadeace50997b1ba24b09ac2ef1940b7\n  Status: CertUtil: -hashfile 命令成功完成。\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: 1.png\n  > PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4\n  > PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile 1.png MD5\n  > MD5 的 1.png 哈希:\n  > aadeace50997b1ba24b09ac2ef1940b7\n  > CertUtil: -hashfile 命令成功完成。\n\n通过命令行计算图片的MD5哈希值为：\n\naadeace50997b1ba24b09ac2ef1940b7"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，应用显示过滤器 smtp 后显示邮件事件包列表，包括 ESMTP 横幅、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 片段等行。",
+      "fields": [
+        {
+          "name": "Title",
+          "value": "选逸事件.pcap [Wireshark 1.8.4 (SVN Rev 46250 from /trunk-1.8)]"
+        },
+        {
+          "name": "File",
+          "value": "D:\\HuaweiMoveData\\Users\\06135..."
+        },
+        {
+          "name": "Packets",
+          "value": "572 Displayed: 247 Marked: 0 Load time: 0:00.006"
+        },
+        {
+          "name": "Display Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Columns",
+          "value": "No. / Time / Source / Destination / Protocol / Length / Info"
+        }
+      ],
+      "emails": [
+        "mistersecret@aol.com",
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "MAIL FROM",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "RCPT TO: <mistersecret@aol.com>",
+        "RCPT TO: <sec558@gmail.com>"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN XAOL-UAS-MB | 250-AUTH LOGIN PLAIN",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: c25lYwt5ZzMza0Bhb2wuY29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "68 83.381953 192.168.1.159 64.12.102.142 SMTP 68 C: NTU4cjAwbHo=",
+        "69 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 83.579698 64.12.102.142 192.168.1.159 SMTP 81 S: 250 OK",
+        "73 83.697311 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK",
+        "80 83.811862 192.168.1.159 64.12.102.142 SMTP 134 C: DATA fragment, 1348 bytes",
+        "80 83.811862 192.168.1.159 64.12.102.142 SMTP 59 From: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: Lunch next week,"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口，ASCII 显示模式，展示一个完整 SMTP 会话：EHLO、AUTH LOGIN Base64 凭据、MAIL FROM、RCPT TO、DATA 与邮件头。",
+      "fields": [
+        {
+          "name": "Window Title",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "Display Mode",
+          "value": "ASCII (selected), EBCDIC / Hex Dump / C Arrays / Raw"
+        },
+        {
+          "name": "Stream Size",
+          "value": "Entire conversation (2002 bytes)"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 oct 2009 15:35:16 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c25lYwt5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4cjAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_smtp",
+      "visible_summary": "文本编辑器打开的 smtp1.eml 邮件源文件，显示邮件头部；学生用红框标出 From 与 To 字段并附中文注释 \"Ann的地址\" 与 \"秘密爱人的地址\"。",
+      "fields": [
+        {
+          "name": "Tab",
+          "value": "smtp1.eml"
+        },
+        {
+          "name": "Other Tabs",
+          "value": "视频转码助手.bat / 使用说明.txt / 官网logo插件网址和"
+        },
+        {
+          "name": "Menu",
+          "value": "文件 / 编辑 / 查看"
+        },
+        {
+          "name": "Status Bar",
+          "value": "行 1, 列 1 | 1,954 个字符 | 纯文本 | 100% | Windows (CRLF) | UTF-8"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "smtp1.eml"
+      ],
+      "smtp_commands": [
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "DATA"
+      ],
+      "raw_lines": [
+        "250 OK",
+        "DATA",
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>",
+        "From: \"Ann Dercover\" <sneakyg33k@aol.com>    Ann的地址",
+        "To: <sec558@gmail.com>    秘密爱人的地址",
+        "Subject: lunch next week",
+        "Date: Sat, 10 Oct 2009 07:35:30 -0600",
+        "MIME-Version: 1.0",
+        "Content-Type: multipart/alternative;",
+        "boundary=\"----=_NextPart_000_0006_01CA497C.3E4B6020\"",
+        "X-Priority: 3"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "学生截取的 SMTP AUTH LOGIN 片段，红色框标注 334 服务器质询字符串 UGFzc3dvcmQ6，黄色下划线标注客户端响应 NTU4cjAwbHo=，旁边有图标标注。",
+      "fields": [],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c25lYwt5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4cjAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "250 OK",
+        "RCPT TO: <sec558@gmail.com>",
+        "250 OK"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口显示 SMTP 会话原文，右侧为\"Save Stream As\"对话框，将流保存为 3.eml。展示了 SMTP AUTH LOGIN 鉴权过程及邮件头信息。",
+      "fields": [
+        {
+          "name": "Stream Content",
+          "value": "220-c1a-mc07.mx.aol.com ESMTP mail_c1a-mc07; Sat, 10 Oct 2009 15:3?"
+        },
+        {
+          "name": "250-AUTH",
+          "value": "LOGIN PLAIN XAOL-UAS-MB"
+        },
+        {
+          "name": "AUTH LOGIN",
+          "value": "334 vXNlcm5hbWU6"
+        },
+        {
+          "name": "C25lYWt5Z3Mza0Bhb2wuY29t",
+          "value": "(Base64 encoded username)"
+        },
+        {
+          "name": "U6Fzc3JldA==",
+          "value": "(Base64 encoded password)"
+        },
+        {
+          "name": "235 AUTHENTICATION SUCCESSFUL",
+          "value": ""
+        },
+        {
+          "name": "MAIL FROM",
+          "value": "<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "RCPT TO",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae5e93e45b0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed;"
+        },
+        {
+          "name": "Save As Name",
+          "value": "3.eml"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "3.eml",
+        "smtp1.eml"
+      ],
+      "smtp_commands": [
+        "220 ESMTP",
+        "250 HELP",
+        "250-AUTH",
+        "250-BINARYMIME",
+        "250-CHUNKING",
+        "250-STARTTLS",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-GTV-TAGS",
+        "250-X-AOL-OUTBOX-COPY",
+        "AUTH LOGIN",
+        "AUTHENTICATION SUCCESSFUL",
+        "DATA",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220-c1a-mc07.mx.aol.com ESMTP mail_c1a-mc07; Sat, 10 Oct 2009 15:3?",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-GTV-TAGS",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP",
+        "AUTH LOGIN",
+        "334 vXNlcm5hbWU6",
+        "C25lYWt5Z3Mza0Bhb2wuY29t"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "wireshark_smtp",
+      "visible_summary": "邮件原始头与 MIME 正文，显示发件人/收件人/主题及 multipart/alternative 中的 text/plain 纯文本正文，被红框圈出并标注\"正文内容\"、\"含附件\"。",
+      "fields": [
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae$e93e45b0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed;"
+        },
+        {
+          "name": "boundary",
+          "value": "----=_NextPart_000_000D_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        },
+        {
+          "name": "X-MSMail-Priority",
+          "value": "Normal"
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        },
+        {
+          "name": "X-MimeOLE",
+          "value": "Produced By Microsoft MimeOLE V6.00.2900.2180"
+        },
+        {
+          "name": "Content-Type (alt)",
+          "value": "multipart/alternative;"
+        },
+        {
+          "name": "boundary (alt)",
+          "value": "----=_NextPart_001_000E_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "Content-Type (text/plain)",
+          "value": "text/plain; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Content-Transfer-Encoding",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "Content-Type (text/html)",
+          "value": "text/html; charset=\"iso-8859-1\""
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>",
+        "From: \"Ann Dercover\" <sneakyg33k@aol.com>",
+        "To: <mistersecretx@aol.com>",
+        "Subject: rendezvous",
+        "Date: Sat, 10 Oct 2009 07:38:10 -0600",
+        "MIME-Version: 1.0",
+        "Content-Type: multipart/mixed;",
+        "boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"",
+        "X-Priority: 3",
+        "X-MSMail-Priority: Normal",
+        "X-Mailer: Microsoft Outlook Express 6.00.2900.2180",
+        "X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "wireshark_smtp",
+      "visible_summary": "邮件 MIME 多部分结构中附件段的 Content-Type 与 Content-Disposition，红框标注附件文件名 secretrendezvous.docx。",
+      "fields": [
+        {
+          "name": "boundary",
+          "value": "----=_NextPart_000_000D_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/octet-stream;"
+        },
+        {
+          "name": "name",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "Content-Transfer-Encoding",
+          "value": "base64"
+        },
+        {
+          "name": "Content-Disposition",
+          "value": "attachment;"
+        },
+        {
+          "name": "filename",
+          "value": "secretrendezvous.docx"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "------=_NextPart_000_000D_01CA497C.9DEC1E70",
+        "Content-Type: application/octet-stream;",
+        "name=\"secretrendezvous.docx\"",
+        "Content-Transfer-Encoding: base64",
+        "Content-Disposition: attachment;",
+        "filename=\"secretrendezvous.docx\""
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "docx_view",
+      "visible_summary": "文本编辑器打开文件\"附件.txt\"，内容为 Base64 编码字符串（OOXML 文档 base64 形式），末尾包含部分明文 token 及 PKZIP 起始。状态栏显示 280,605 字符，纯文本，UTF-8。",
+      "fields": [
+        {
+          "name": "文件名(标签)",
+          "value": "附件.txt"
+        },
+        {
+          "name": "字符数",
+          "value": "280,605"
+        },
+        {
+          "name": "格式",
+          "value": "纯文本"
+        },
+        {
+          "name": "行/列",
+          "value": "行 1, 列 1"
+        },
+        {
+          "name": "编码",
+          "value": "UTF-8"
+        },
+        {
+          "name": "换行",
+          "value": "Windows (CRLF)"
+        },
+        {
+          "name": "缩放",
+          "value": "100%"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "附件.txt"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "UEsDBBQABgAIAAAAIQDleUAGfwEAANCFAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAACAAAAAAAAAAAAAAAAA",
+        "（多行连续的 AAAAAAAAAAAAAAAAAAAAAAAAA... base64 填充）",
+        "VMluwjAQvVfqP0S+VsTQQ1VVBA5dji1S6QcYexKsepNttr/vOEBEKQSpwCVSPH7LPI/dHy61yubgg7SmlL28Szlw3AppqoJ8jd86jyQLkRnBlDVQkBUEMhzc3vTHKwchQ7QJBZnG6J4oDXwKmoXcQjBYKa3XLOKvr6hj/JtVQQ+73QfKrYlgYicmDjLov0DJZipmr0tcXjtxpilZ83pfkiql1Amf1ulBhAcV9iDMOSU5i9gbnRux56uz8ZQjst4TptKFOzR+RCFVfnvaFdjgPjBMLwVkl+bjO9PonC6sF1RYPtPYdd5Oc8CnLUvJocEnNucthxDwlLTKm4pm0mz9H/VhZnoCHpGXN9JQnzQR4kpBuLyDNW+bPIY18tYJimd3tj6kgRUgOngeDnyU0MzP0fwDxljpX6P5DXNb+/UoRrymQOtv7+wMapqTkiVe5TGbKDhb78/4N9QnTSxg8nm19HfI24w088et/0cY2zcroQ9MHa2f5cEPAAAA//8DAFBLAwQUAAYACAAAACEAHpEat/MAAABOAgAACwAIAI9yZWxzLy5yZWxzIAAAAgAAAIAAAAAAAAAAAAAAAAAAAAAAA",
+        "AAA"
+      ]
+    },
+    {
+      "figure": "图11",
+      "scene": "other",
+      "visible_summary": "VS Code 中显示 Python 脚本 import base64.py，将 附件.txt 的 Base64 内容解码后写入 秘密计划.docx，用于还原附件原始文件。",
+      "fields": [
+        {
+          "name": "文件名",
+          "value": "import base64.py"
+        },
+        {
+          "name": "输入文件",
+          "value": "附件.txt"
+        },
+        {
+          "name": "输出文件",
+          "value": "秘密计划.docx"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "import base64.py",
+        "秘密计划.docx",
+        "附件.txt"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "import base64",
+        "with open(\"附件.txt\", \"r\") as f:",
+        "b64_data = f.read()",
+        "decoded = base64.b64decode(b64_data)",
+        "with open(\"秘密计划.docx\", \"wb\") as f:",
+        "f.write(decoded)"
+      ]
+    },
+    {
+      "figure": "图12",
+      "scene": "map_or_large_ui",
+      "visible_summary": "Google 地图显示 Playa del Carmen 区域，标记地址信息气泡，包含评论、电话与坐标，地图上方文字说明约会地点与见面安排。",
+      "fields": [
+        {
+          "name": "标题",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★★★ 38 reviews · more info »"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida"
+        },
+        {
+          "name": "城市/邮编",
+          "value": "Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "操作",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit"
+        },
+        {
+          "name": "地图控件",
+          "value": "More... · Map · Satellite · Terrain"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "★★★★ 38 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit",
+        "More... · Map · Satellite · Terrain",
+        "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+      ]
+    },
+    {
+      "figure": "图13",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 对话框，Raw 显示模式，展示一段含多段 MIME Base64 编码大块（蓝色高亮，服务器→客户端方向），末尾显示 SMTP 会话结束：250 OK、QUIT、221 SERVICE CLOSING CHANNEL；底部显示整段会话大小 286285 字节。",
+      "fields": [
+        {
+          "name": "Window Title",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "Display Filter",
+          "value": "Stream Content"
+        },
+        {
+          "name": "Drop-down",
+          "value": "Entire conversation (286285 bytes)"
+        },
+        {
+          "name": "Radio",
+          "value": "Raw (selected)"
+        },
+        {
+          "name": "Radio (unselected)",
+          "value": "ASCII / EBCDIC / Hex Dump / C Arrays"
+        },
+        {
+          "name": "Boundary",
+          "value": "=_NextPart_000_000D_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "SMTP Response 1",
+          "value": "250 OK"
+        },
+        {
+          "name": "SMTP Command",
+          "value": "QUIT"
+        },
+        {
+          "name": "SMTP Response 2",
+          "value": "221 SERVICE CLOSING CHANNEL"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "QUIT"
+      ],
+      "raw_lines": [
+        "xBmnLWc6F3oqpmFXua7TCm+deunRurWo6O8VvhLaFtsLPzUsx47LA/1v09appC8+NkfPgqvOsPcG",
+        "COwPJmfMWke9qKaOaByBaXSPsubwRMQGdhjlXFQjEEE8utMwvRTUiSd5DAEVSoLziaEbFjfDGKyB2",
+        "Vn7XkrjoOiruBw+K9Luo8hLBvmxRVQRNx6Qip+KbtqoOEbCuALsAfv8mbmJiq8DgmI8vOzARRfUe",
+        "EHcIabAb0cxxHGh5QEuUuffH/4tEuyuIZiIbLVuUBggZLbF0qG8mAjY8UZKPJcG/OjXyAeVm09wVy",
+        "kGsZnBem4KiBE+fqhhPIfcc3pX+IhediBW2jlExOBqcz/ui6drOHe+TDJ8QG/4wPvnG3aV3ePDwP",
+        "Zkh/OrTfelA8mC+f8/FnCbHlHcGW53lq9x4Qd+x2MOlMxh27w/ZU83cilLdTj+FL1fDgr+Rs26BTj",
+        "JZ2ekPwNAAD//wMAUEsBAi0AFAAGAAgAAAAAAhAOV5QAZ/AQAAlwUAABMAAAAAAAAAAAAAAAAAAAAAA",
+        "AFtdb25OZw50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAHpEat/MAAABOAqAACwAAAAAAAAAAAA",
+        "AAAAAAAAAC4AwAAx3jlBHmVLnJ1bHNQSwECLQAUAAYACAAAACEApOAquCABAAAA6BAAAHAAAAAAAAAA",
+        "AAAAAAADcBgAAd29yZC9fcmVscy9kb2N1bWVudC54bWxQSwECLQAUAAYACAAAACEAKaqU6bQAIIiP+g4",
+        "FQQAAFgkAAA RAAAAAAAAAAAAAAAAAAD4JAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAAoAAAAAAAAAAAAA",
+        "IQBg7VaATPYCAE22AgAVAAAAAAAAAAAAAAAAAAIINAAB3b3JkL2RlbW9fcGxheWxpc3QueG1sUEsBAi0AFA"
+      ]
+    },
+    {
+      "figure": "图14",
+      "scene": "md5_tool",
+      "visible_summary": "Windows PowerShell 中使用 CertUtil -hashfile 命令计算 attachment.bin 的 MD5 哈希值。",
+      "fields": [
+        {
+          "name": "Prompt",
+          "value": "PS C:\\Users\\86135>"
+        },
+        {
+          "name": "Command",
+          "value": "cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4"
+        },
+        {
+          "name": "Command",
+          "value": "CertUtil -hashfile attachment.bin MD5"
+        },
+        {
+          "name": "Output Label",
+          "value": "MD5 的 attachment.bin 哈希:"
+        },
+        {
+          "name": "MD5 Hash",
+          "value": "5fb921c02f1c1005a64d0b4fa3976149"
+        },
+        {
+          "name": "Status",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "5fb921c02f1c1005a64d0b4fa3976149"
+      ],
+      "filenames": [
+        "attachment.bin"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4",
+        "PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile attachment.bin MD5",
+        "MD5 的 attachment.bin 哈希:",
+        "5fb921c02f1c1005a64d0b4fa3976149",
+        "CertUtil: -hashfile 命令成功完成。"
+      ]
+    },
+    {
+      "figure": "图15",
+      "scene": "md5_tool",
+      "visible_summary": "Windows PowerShell 中使用 CertUtil -hashfile 命令计算 1.png 的 MD5 哈希值。",
+      "fields": [
+        {
+          "name": "Prompt",
+          "value": "PS C:\\Users\\86135>"
+        },
+        {
+          "name": "Command",
+          "value": "cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4"
+        },
+        {
+          "name": "Command",
+          "value": "CertUtil -hashfile 1.png MD5"
+        },
+        {
+          "name": "Output Label",
+          "value": "MD5 的 1.png 哈希:"
+        },
+        {
+          "name": "MD5 Hash",
+          "value": "aadeace50997b1ba24b09ac2ef1940b7"
+        },
+        {
+          "name": "Status",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "aadeace50997b1ba24b09ac2ef1940b7"
+      ],
+      "filenames": [
+        "1.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PS C:\\Users\\86135> cd D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4",
+        "PS D:\\HuaweiMoveData\\Users\\86135\\Desktop\\大三\\数字取证技术\\实验\\4> CertUtil -hashfile 1.png MD5",
+        "MD5 的 1.png 哈希:",
+        "aadeace50997b1ba24b09ac2ef1940b7",
+        "CertUtil: -hashfile 命令成功完成。"
+      ]
+    }
+  ]
+}

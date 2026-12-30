@@ -1,0 +1,1131 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S014",
+  "student_name": "S014",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP网络数据流逆向分析实验\n一、实验目的\n1.掌握使用Wireshark对明文HTTP抓包进行会话定位、对象导出与内容还原的基本方法。\n2.理解钓鱼站点在流量中的典型表现：可疑域名、仿冒登录页、表单凭据外泄、登录后欺诈文案。\n3.学会从PCAP中还原HTML页面，核对页面标题，并对导出对象计算MD5，形成可复核的取证结论。\n4.能根据HTTP请求／响应与POST表单字段，还原用户在钓鱼页上的关键操作链条，并用截图与文字说明支撑结论。\n二、实验要求\n1.独立完成：须基于给定PCAP自行分析；禁止直接抄袭他人报告答案而无过程截图。\n2.工具使用：以Wireshark为主；可用记事本／浏览器（建议离线/隔离环境）查看导出的HTML；可用系统自带工具计算MD5。\n3.安全与伦理：本实验材料为公开教学用模拟流量，含演示用账号密码；不得将导出页面在联网环境打开或访问真实钓鱼域名；报告中的凭证仅用于本实验说明。\n4.报告规范：\n按实验过程各步骤顺序书写，每题须有对应过程截图（过滤条件、跟流、Export Objects、哈希命令、页面内容等）。截图须清晰可读，关键字段可用红框标注。文末单独给出实验结果／答案汇总表。 评分侧重过程分看操作是否可复核（能否看出你如何得到该结论）；答案分看 5 道题结论是否正确、完整。\n围绕以下问题展开调查，提取相关证据\n（1）钓鱼站点的HTTP Host域名是什么？\n（2）受害者打开的钓鱼登录页，其HTML的<title>标题是什么？\n（3）可以在PCAP中提取几张PNG的图片？\n（4）受害者提交登录表单时，填写的账号（邮箱）与密码分别是什么？\n（5）登录后账户摘要页向用户展示的“账户受限”相关文案是什么？\n三、实验材料\n案件背景（简述）：\n某内网主机访问了一个仿冒支付（PayPal风格）的网站。流量为HTTP明文。请你作为取证分析员，从抓包中还原钓鱼域名、登录页信息、用户提交的凭证，以及登录后诱导用户的「账户受限」文案。\n网络数据流文件：Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n实验过程\n题目1：钓鱼站点的 HTTP Host 域名\n操作步骤：\n1.在Wireshark中打开Wireshark-tutorial-extracting-objects-5-pcaps.pcap文件，查看全部流量。\n2.在顶部过滤栏中输入http，按回车键应用过滤，仅显示HTTP协议的报文。\n3.查看过滤后报文列表中各HTTP请求的Host信息。\n4.经过统计，发现所有核心业务请求（登录页、登录提交、账户详情等）的Host均为www.paypalaccountsloginn.myddns.com；另有少量静态资源请求指向www.paypalobjects.com\n5.www.paypalaccountsloginn.myddns.com使用了.myddns.com动态域名服务，这是钓鱼攻击的常见特征——攻击者利用免费动态域名搭建仿冒站点，逃避域名黑名单检测。\n结论：\n钓鱼站点的HTTP Host域名为www.paypalaccountsloginn.myddns.com\n题目2：钓鱼登录页的HTML标题\n操作步骤：\n1.在http过滤的报文列表中，找到GET/webapps/b68f0/websrc HTTP/1.1这条请求，这是受害者访问钓鱼登录页面的GET请求。\n2.右键点击该报文，在弹出菜单中选择Follow→TCP Stream，打开TCP流追踪窗口。\n3.在Follow TCP Stream窗口中，服务器返回的内容（蓝色部分）即为完整的HTTP响应。向下滚动，找到HTML中的<title>标签：\n4.将该登录页HTML保存到本地后，用浏览器打开，可以看到页面是一个PayPal风格的登录界面，包含Email输入框、Password输入框和Log In按钮，视觉上高度仿冒官方PayPal登录页。\n5.通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。\ncertutil -hashfile websrc.html MD5\nMD5哈希值：4b526bdd61a36e18adef44b8ab3bec40\n结论：\n钓鱼登录页的HTML标题为：Log in to your PayPal account\n题目3：PCAP中可提取的PNG图片数量\n操作步骤：\n1.在过滤栏中输入png进行精确过滤，只显示PNG图片的响应。\n2.经确认，PCAP中共有2张PNG图片：\n（1）logo_paypal_106x27.png — PayPal Logo图片，大小约2787字节\nMD5：8db04a2ae28b516528bcba1a0092ad9e\n（2）sprite_ia.png — 页面精灵图（sprite sheet），大小约18929字节\nMD5：d3d430c0a59f1c8594e6ae5a961c435e\n3.选中PNG响应报文，在下方详情面板中找到Portable Network Graphics部分，右键选择Export selected packet bytes即可将PNG文件保存到本地。\n结论：\nPCAP中可以提取2张PNG图片。\n题目4：受害者提交的登录账号与密码\n操作步骤：\n1.在http过滤的报文列表中，找到POST方法的请求。其中POST/webapps/b68f0/webscr?cmd=_login-run&dispatch=...这条请求是登录表单提交请求。\n2.点击该报文，在中间的详情面板中展开Line-based text data: application/x-www-form-urlencoded可以看到所有表单字段的键值对列表。\n3.在表单字段中找到以下关键字段：\nlogin_email=ronald.mcdonald@mcdonalds.com\nlogin_password=imahappyclown\n结论：\n受害者提交的登录邮箱为：ronald.mcdonald@mcdonalds.com\n受害者提交的登录密码为：imahappyclown\n题目5：账户受限相关文案\n操作步骤：\n1.在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。\n2.点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。\n3.在页面HTML中定位到账户受限相关文案\n关键内容如下：\nAccount Limited\nPayPal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your access to sensitive account features will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience.\nYour account will be limited for more than 15 days.\nWhy is my account access limited?\nYour account access has been limited for the following reason(s):\nJun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\nHow can I get my account access restored?\nTo help us with this and to find out what you can and can't do with your account until the issue is resolved, go to the Resolution Center.\n4.将该页面HTML导出后计算MD5哈希值：\ncertutil-hashfile account_details.html MD5\nMD5哈希值：6648d3cebd0bd0fd470000c1bfd19744\n结论：\n登录后账户摘要页向用户展示的\"账户受限\"相关文案为：标题为Account Limited，正文说明PayPal正在定期审查账户，在收集到所需信息前对敏感账户功能限制访问，账户将受限超过15天，受限原因为2019年6月需要核实账户是否被未授权登录，并引导用户前往Resolution Center提供更多信息以恢复访问。\n实验结果汇总表（须填写）：\n题号\n调查内容\n你的结论\n1\n钓鱼站点域名（Host）\nwww.paypalaccountsloginn.myddns.com\n2\n登录页 HTML 标题\nLog in to your PayPal account\n3\nPNG的图片的数量\n2张（logo_paypal_106x27.png、sprite_ia.png）\n4\n登录账号／密码\n邮箱：ronald.mcdonald@mcdonalds.com\n密码：imahappyclown\n5\n账户受限相关文案\n标题：Account Limited；正文称PayPal审查账户，敏感功能受限超过15天，需前往Resolution Center提供信息以恢复访问",
+  "fused_document_text": "实验过程\n\n题目1：钓鱼站点的 HTTP Host 域名\n\n操作步骤：\n\n1.在Wireshark中打开Wireshark-tutorial-extracting-objects-5-pcaps.pcap文件，查看全部流量。\n\n[图1 截图] Wireshark packet list and details pane show DNS and TCP traffic leading to an HTTP request.\n  Selected packet: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  > 1 0.000000 10.6.29.101 10.6.29.1 DNS 95 Standard query 0xc9d4 A www.paypalaccountsslogin.myddns.com\n  > 2 0.095284 10.6.29.1 10.6.29.101 DNS 111 Standard query response 0xc9d4 A 116.203.71.114\n  > 3 0.096719 10.6.29.101 116.203.71.114 TCP 66 49239 > http [SYN] Seq=0 Win=8192 Len=0 MSS=1460 WS=256 SACK_PERM=1\n  > 4 0.268416 116.203.71.114 10.6.29.101 TCP 58 http > 49239 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460\n  > 5 0.268737 10.6.29.101 116.203.71.114 TCP 54 49239 > http [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 7 0.269015 116.203.71.114 10.6.29.101 TCP 54 http > 49239 [ACK] Seq=1 Ack=299 Win=64240 Len=0\n  > 8 0.935153 116.203.71.114 10.6.29.101 TCP 1514 [TCP segment of a reassembled PDU]\n  > 9 0.935175 116.203.71.114 10.6.29.101 TCP 1490 [TCP segment of a reassembled PDU]\n  > Frame 6: 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: Hewlett-_1c47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Internet Protocol Version 4, Src: 10.6.29.101 (10.6.29.101), Dst: 116.203.71.114 (116.203.71.114)\n\n2.在顶部过滤栏中输入http，按回车键应用过滤，仅显示HTTP协议的报文。\n\n[图2 截图] Wireshark applies the display filter “http” and lists HTTP requests, redirects, errors, and responses.\n  Filter: http\n  Selected packet: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalog/pp_jscode_080706.js HTTP/1.1\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently\n  > 93 1.027935 23.77.86.54 10.6.29.101 HTTP 478 HTTP/1.1 301 Moved Permanently\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > 636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/html)\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n\n3.查看过滤后报文列表中各HTTP请求的Host信息。\n\n[图3 截图] Wireshark shows the same “http” filtered packet list, including HTTP requests and response status lines.\n  Filter: http\n  Selected packet: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalog/pp_jscode_080706.js HTTP/1.1\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently\n  > 93 1.027935 23.77.86.54 10.6.29.101 HTTP 478 HTTP/1.1 301 Moved Permanently\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1\n  > 640 34.647821 116.203.71.114 10.6.29.101 HTTP 592 HTTP/1.1 404 Not Found (text/html)\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n\n4.经过统计，发现所有核心业务请求（登录页、登录提交、账户详情等）的Host均为www.paypalaccountsloginn.myddns.com；另有少量静态资源请求指向www.paypalobjects.com\n\n[图4 截图] The HTTP request details for packet 6 are expanded, exposing request headers and the full request URI.\n  Filter: http\n  Selected packet: 6\n  HTTP method: GET\n  Request path: /webapps/b68f0/websrc\n  Host: www.paypalaccountsslogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsslogin.myddns.com\n  > DNT: 1\n  > Connection: Keep-Alive\n  > [Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc]\n  > Ethernet II, Src: Hewlett-_1c47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Transmission Control Protocol, Src Port: 49239 (49239), Dst Port: http (80), Seq: 1, Ack: 1, Len: 298\n\n[图5 截图] An HTTP 301 redirect response for packet 91 is expanded, revealing server and redirect-related headers.\n  Filter: http\n  Selected packet: 91\n  Status line: HTTP/1.1 301 Moved Permanently\n  Server: AkamaiGHost\n  Location: https://www.palpalobjects.com/js/site_catalog/pp_jscode_080706.js\n  Content-Length: 0\n  Cache-Control: max-age=7776000\n  Access-Control-Allow-Headers: x-csrf-token\n  Access-Control-Allow-Methods: GET\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n  > HTTP/1.1 301 Moved Permanently\n  > Server: AkamaiGHost\n  > Content-Length: 0\n  > Location: https://www.palpalobjects.com/js/site_catalog/pp_jscode_080706.js\n  > Cache-Control: max-age=7776000\n  > Expires: Fri, 27 Sep 2019 00:02:28 GMT\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Connection: keep-alive\n  > Access-Control-Allow-Headers: x-csrf-token\n  > Access-Control-Allow-Methods: GET\n  > Access-Control-Allow-Origin: *\n  > Vary: Accept-Encoding\n\n5.www.paypalaccountsloginn.myddns.com使用了.myddns.com动态域名服务，这是钓鱼攻击的常见特征——攻击者利用免费动态域名搭建仿冒站点，逃避域名黑名单检测。\n\n结论：\n\n钓鱼站点的HTTP Host域名为www.paypalaccountsloginn.myddns.com\n\n题目2：钓鱼登录页的HTML标题\n\n操作步骤：\n\n1.在http过滤的报文列表中，找到GET/webapps/b68f0/websrc HTTP/1.1这条请求，这是受害者访问钓鱼登录页面的GET请求。\n\n[图6 截图] The HTTP request details for packet 6 are expanded again, showing its request line, headers, and full URI.\n  Filter: http\n  Selected packet: 6\n  HTTP method: GET\n  Request path: /webapps/b68f0/websrc\n  Host: www.paypalaccountsslogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsslogin.myddns.com\n  > DNT: 1\n  > Connection: Keep-Alive\n  > [Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc]\n  > Frame 6: 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Internet Protocol Version 4, Src: 10.6.29.101 (10.6.29.101), Dst: 116.203.71.114 (116.203.71.114)\n  > Transmission Control Protocol, Src Port: 49239 (49239), Dst Port: http (80), Seq: 1, Ack: 1, Len: 298\n\n2.右键点击该报文，在弹出菜单中选择Follow→TCP Stream，打开TCP流追踪窗口。\n\n[图7 截图] Wireshark HTTP packet list with a right-click context menu; Follow TCP Stream is highlighted.\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  wireshark_version: 1.8.4 (SVN Rev 46250 from /trunk-1.8)\n  filter: http\n  selected_frame: 6\n  selected_source: 10.6.29.101\n  selected_destination: 116.203.71.114\n  selected_protocol: HTTP\n  selected_length: 352\n  request: GET /webapps/b68f0/websrc HTTP/1.1\n  host: www.paypalaccountsloginn.myddns.com\n  > No. Time Source Destination Protocol Length Info\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/we...\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1...\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_analyst/pp...\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Per...\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychall...\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/w...\n  > 636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/h...\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.i...\n  > 640 34.647821 116.203.71.114 10.6.29.101 HTTP 592 HTTP/1.1 404 Not Found\n  > 642 34.654121 10.6.29.101 116.203.71.114 HTTP 991 GET /favicon.ico HTTP/1.1\n\n3.在Follow TCP Stream窗口中，服务器返回的内容（蓝色部分）即为完整的HTTP响应。向下滚动，找到HTML中的<title>标签：\n\n[图8 截图] Wireshark Follow TCP Stream window displays raw HTML for a PayPal login page.\n  window_title: Follow TCP Stream\n  conversation: Entire conversation (17453 bytes)\n  display_mode: Raw\n  html_title: Log in to your PayPal account\n  application_name: PayPal\n  msapplication_task_1: name=My Account; action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_account\n  msapplication_task_2: name=Send Money; action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_send_money\n  msapplication_task_3: name=Request Money; action-uri=https://personal.paypal.com/cgi-bin/?cmd=_render-content\n  keywords: transfer money, email money transfer, international money transfer\n  > <!DOCTYPE html>\n  > <html lang=\"en\" class=\"no-js lower-than-ie10 ie\">\n  > <html class=\" js \" lang=\"en\">\n  > <head>\n  > <script info: script: node, template:, date: Jul 3, 2016 17:28:47 -07:00, country: US, language: en web version:\n  > <meta charset=\"utf-8\">\n  > <title>Log in to your PayPal account</title>\n  > <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n  > <meta name=\"application-name\" content=\"PayPal\">\n  > <meta name=\"msapplication-task\" content=\"name=My Account;action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_account;icon-uri=http://www.paypalobjects.com/en_US/i/icon/pp_favicon_x.ico\">\n  > <meta name=\"keywords\" content=\"transfer money, email money transfer, international money transfer\">\n  > Find | Save As | Print | ASCII | EBCDIC | Hex Dump | C Arrays | Raw\n\n4.将该登录页HTML保存到本地后，用浏览器打开，可以看到页面是一个PayPal风格的登录界面，包含Email输入框、Password输入框和Log In按钮，视觉上高度仿冒官方PayPal登录页。\n\n[图9 截图] PayPal login page with empty Email and Password fields, plus Log In and Sign Up controls.\n  email_field: Email\n  password_field: Password\n  login_button: Log In\n  help_link: Having trouble logging in?\n  signup_button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n5.通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。\n\n[图10 截图] Wireshark File menu with Export Objects submenu open and HTTP selected for object export.\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  wireshark_version: 1.8.4 (SVN Rev 46250 from /trunk-1.8)\n  selected_frame: 52\n  selected_source: 10.6.29.101\n  selected_destination: 23.77.86.54\n  selected_protocol: HTTP\n  selected_length: 399\n  request: GET /pa/js/pa.js HTTP/1.1\n  export_object_type: HTTP\n  > File | Edit | View | Go | Capture | Analyze | Statistics | Telephony | Tools | Internals | Help\n  > Open... Ctrl+O\n  > Open Recent\n  > Merge...\n  > Import...\n  > Close Ctrl+W\n  > Save Ctrl+S\n  > Save As... Shift+Ctrl+S\n  > Export Specified Packets...\n  > Export Packet Dissections\n  > Export Selected Packet Bytes... Ctrl+H\n  > Export SSL Session Keys...\n\ncertutil -hashfile websrc.html MD5\n\nMD5哈希值：4b526bdd61a36e18adef44b8ab3bec40\n\n结论：\n\n钓鱼登录页的HTML标题为：Log in to your PayPal account\n\n题目3：PCAP中可提取的PNG图片数量\n\n操作步骤：\n\n1.在过滤栏中输入png进行精确过滤，只显示PNG图片的响应。\n\n[图11 截图] Wireshark is filtered to PNG and shows two HTTP 200 responses with image/png content.\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  wireshark_version: 1.8.4 (SVN Rev 46250 from /trunk-1.8)\n  filter: png\n  selected_frame: 964\n  selected_source: 116.203.71.114\n  selected_destination: 10.6.29.101\n  selected_protocol: HTTP\n  selected_length: 187\n  response: HTTP/1.1 200 OK (PNG)\n  content_type: image/png\n  > Filter: png\n  > No. Time Source Destination Protocol Length Info\n  > 964 36.264865 116.203.71.114 10.6.29.101 HTTP 187 HTTP/1.1 200 OK (PNG)\n  > 1335 36.824267 116.203.71.114 10.6.29.101 HTTP 390 HTTP/1.1 200 OK (PNG)\n  > Frame 964: 187 bytes on wire (1496 bits), 187 bytes captured (1496 bits)\n  > Ethernet II, Src: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1), Dst: Hewlett-_1c:47:ae (00:08:02:1c:47:ae)\n  > Internet Protocol Version 4, Src: 116.203.71.114 (116.203.71.114), Dst: 10.6.29.101 (10.6.29.101)\n  > Transmission Control Protocol, Src Port: http (80), Dst Port: 49266 (49266), Seq: 13698, Ack: 2394, Len: 133\n  > 3 Reassembled TCP Segments (3029 bytes): #962(1460), #963(1436), #964(133)\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:04 GMT\n  > Content-Type: image/png\n\n2.经确认，PCAP中共有2张PNG图片：\n\n（1）logo_paypal_106x27.png — PayPal Logo图片，大小约2787字节\n\n[图12 截图] A cropped PayPal logo image showing the blue PayPal wordmark and P symbol.\n  > PayPal\n\nMD5：8db04a2ae28b516528bcba1a0092ad9e\n\n[图13 截图] A mostly blank language-selection interface displays country flags and a DEPT selection tab.\n  tab: DEPT\n  > DEPT\n\n（2）sprite_ia.png — 页面精灵图（sprite sheet），大小约18929字节\n\nMD5：d3d430c0a59f1c8594e6ae5a961c435e\n\n3.选中PNG响应报文，在下方详情面板中找到Portable Network Graphics部分，右键选择Export selected packet bytes即可将PNG文件保存到本地。\n\n[图14 截图] Wireshark displays PNG-filtered HTTP packets and an open packet context menu. The highlighted action is Export Selected Packet Bytes.\n  capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Wireshark version: 1.8.4 (SVN Rev 46250 from /trunk-1.8/)\n  Filter: png\n  selected packet: 1335\n  selected length: 390\n  selected info: HTTP/1.1 200 OK (PNG)\n  protocol: Portable Network Graphics\n  > 964 36.264865 116.203.71.114 187 HTTP/1.1 200 OK (PNG)\n  > 1335 36.824267 116.203.71.114 390 HTTP/1.1 200 OK (PNG)\n  > Expand Subtrees\n  > Expand All\n  > Collapse All\n  > Apply as Column\n  > Apply as Filter\n  > Prepare a Filter\n  > Colorize with Filter\n  > Follow TCP Stream\n  > Copy\n  > Export Selected Packet Bytes...\n\n结论：\n\nPCAP中可以提取2张PNG图片。\n\n题目4：受害者提交的登录账号与密码\n\n操作步骤：\n\n1.在http过滤的报文列表中，找到POST方法的请求。其中POST/webapps/b68f0/webscr?cmd=_login-run&dispatch=...这条请求是登录表单提交请求。\n\n[图15 截图] Wireshark packet list filtered by HTTP. A POST request to a PayPal web application is selected for inspection.\n  capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Wireshark version: 1.8.4 (SVN Rev 46250 from /trunk-1.8/)\n  Filter: http\n  selected packet: 627\n  selected source: 10.6.29.101\n  selected destination: 116.203.71.114\n  selected protocol: HTTP\n  selected length: 1259\n  selected info: POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalyst/pp.jscode_080706.js HTTP/1.1\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1\n  > 638 34.49578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon.x.ico HTTP/1.1\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1\n  > Frame 627: 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)\n\n2.点击该报文，在中间的详情面板中展开Line-based text data: application/x-www-form-urlencoded可以看到所有表单字段的键值对列表。\n\n[图16 截图] Wireshark HTTP details show request headers, the full request URI, and form-encoded body containing login fields.\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountsloginn.myddns.com\n  Content-Length: 1205\n  DNT: 1\n  Connection: Keep-Alive\n  Cache-Control: no-cache\n  Full request URI: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc\n  line-based text data: application/x-www-form-urlencoded\n  login_email: ronald.mcdonald@mcdonalds.com\n  login_password: imahapyclown\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsloginn.myddns.com\n  > Content-Length: 1205\n  > DNT: 1\n  > Connection: Keep-Alive\n  > Cache-Control: no-cache\n  > Full request URI: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc\n  > line-based text data: application/x-www-form-urlencoded\n  > [truncated] _csrf=acSpvh36coEL4FdLjIbUklhvXpr2sI%2FbdMVKo%3D&locale.x=en_US&processSignin=main&login_email=ronald.mcdonald@mcdonalds.com&login_password=imahapyclown&btnLogin=Login\n\n3.在表单字段中找到以下关键字段：\n\nlogin_email=ronald.mcdonald@mcdonalds.com\n\nlogin_password=imahappyclown\n\n结论：\n\n受害者提交的登录邮箱为：ronald.mcdonald@mcdonalds.com\n\n受害者提交的登录密码为：imahappyclown\n\n题目5：账户受限相关文案\n\n操作步骤：\n\n1.在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。\n\n[图17 截图] Wireshark HTTP list and packet details show a selected request to /myaccount/6ee06/home with account, session, and dispatch parameters.\n  selected packet: 662\n  selected source: 10.6.29.101\n  selected destination: 116.203.71.114\n  selected protocol: HTTP\n  selected length: 1301\n  selected request: GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f5144f92b489f5&dispatch=8f02f2cdfe9577f2d4d2d9deff793009c61c8af HTTP/1.1\n  Accept: text/html, application/xhtml+xml, */*\n  Referer: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc\n  > 650 35.157267 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1\n  > 652 35.311004 116.203.71.114 10.6.29.101 HTTP 260 HTTP/1.1 302 Found\n  > 654 35.314965 10.6.29.101 116.203.71.114 HTTP 1184 GET /myaccount/6ee06 HTTP/1.1\n  > 656 35.463465 116.203.71.114 10.6.29.101 HTTP 600 HTTP/1.1 301 Moved Permanently (text/html)\n  > 658 35.468308 10.6.29.101 116.203.71.114 HTTP 1185 GET /myaccount/6ee06/ HTTP/1.1\n  > 662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f5144f92b489f5&dispatch=8f02f2cdfe9577f2d4d2d9deff793009c61c8af HTTP/1.1\n  > 674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1\n  > 688 35.931348 10.6.29.101 116.203.71.114 HTTP 1225 GET /myaccount/css/summary.css HTTP/1.1\n  > 692 35.947458 10.6.29.101 116.203.71.114 HTTP 1228 GET /myaccount/css/coreLayout.css HTTP/1.1\n  > 696 35.948040 10.6.29.101 116.203.71.114 HTTP 1224 GET /myaccount/css/global.css HTTP/1.1\n  > 713 35.955937 10.6.29.101 116.203.71.114 HTTP 1227 GET /myaccount/css/eightball.css HTTP/1.1\n  > 717 35.956544 10.6.29.101 116.203.71.114 HTTP 1246 GET /myaccount/js/jquery.min.js HTTP/1.1\n\n2.点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。\n\n[图18 截图] Wireshark shows an HTTP response and its HTML body. The selected response is HTTP/1.1 200 OK with text/html content.\n  selected packet: 686\n  selected source: 116.203.71.114\n  selected destination: 10.6.29.101\n  selected protocol: HTTP\n  selected length: 485\n  selected info: HTTP/1.1 200 OK (text/html)\n  line-based text data: text/html\n  HTML title: Summary Limited\n  Content-Type: text/html; charset=UTF-8\n  robots: noindex\n  X-UA-Compatible: IE=9\n  > 686 35.930655 116.203.71.114 10.6.29.101 HTTP 485 HTTP/1.1 200 OK (text/html)\n  > Frame 686: 485 bytes on wire (3880 bits), 485 bytes captured (3880 bits)\n  > Internet Protocol Version 4, Src: 116.203.71.114 (116.203.71.114), Dst: 10.6.29.101 (10.6.29.101)\n  > Transmission Control Protocol, Src Port: http (80), Dst Port: 49262 (49262), Seq: 20621, Ack: 10079, Len: 431\n  > Hypertext Transfer Protocol\n  > Line-based text data: text/html\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n  > <html lang=\"en\">\n  > <head>\n  > <title>Summary Limited</title>\n  > <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  > <meta name=\"robots\" content=\"noindex\">\n\n3.在页面HTML中定位到账户受限相关文案\n\n[图19 截图] A document or browser view displaying HTML source for an account-access restriction notice.\n  > </style>\n  > <div class=\"layout1\">\n  > <p> &Rho;ay&Rhoal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your\n  > access to sensitive account features will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience. </p>\n  > <div class=\"overDue\"><strong>Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds. </strong></div>\n  > <hr>\n  > <p><strong>Why is my account access limited?</strong></p>\n  > <p>Your account access has been limited for the following reason(s):</p>\n  > <li>\n  > <p><strong>Jun, 2019: </strong>We want to check with you to make sure that no one has logged in to your account without your permission.\n  > <br>Please take a look at your account information and recent transactions. Make sure that your account information (address, phone number, etc.) hasn't changed and that you recognize all of your recent transactions.\n\n关键内容如下：\n\nAccount Limited\n\nPayPal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your access to sensitive account features will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience.\n\nYour account will be limited for more than 15 days.\n\nWhy is my account access limited?\n\nYour account access has been limited for the following reason(s):\n\nJun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n\nHow can I get my account access restored?\n\nTo help us with this and to find out what you can and can't do with your account until the issue is resolved, go to the Resolution Center.\n\n4.将该页面HTML导出后计算MD5哈希值：\n\ncertutil-hashfile account_details.html MD5\n\nMD5哈希值：6648d3cebd0bd0fd470000c1bfd19744\n\n结论：\n\n登录后账户摘要页向用户展示的\"账户受限\"相关文案为：标题为Account Limited，正文说明PayPal正在定期审查账户，在收集到所需信息前对敏感账户功能限制访问，账户将受限超过15天，受限原因为2019年6月需要核实账户是否被未授权登录，并引导用户前往Resolution Center提供更多信息以恢复访问。\n\n实验结果汇总表（须填写）：\n\n题号\n\n调查内容\n\n你的结论\n\n1\n\n钓鱼站点域名（Host）\n\nwww.paypalaccountsloginn.myddns.com\n\n2\n\n登录页 HTML 标题\n\nLog in to your PayPal account\n\n3\n\nPNG的图片的数量\n\n2张（logo_paypal_106x27.png、sprite_ia.png）\n\n4\n\n登录账号／密码\n\n邮箱：ronald.mcdonald@mcdonalds.com\n\n密码：imahappyclown\n\n5\n\n账户受限相关文案\n\n标题：Account Limited；正文称PayPal审查账户，敏感功能受限超过15天，需前往Resolution Center提供信息以恢复访问",
+  "process_section_text": "实验过程\n\n题目1：钓鱼站点的 HTTP Host 域名\n\n操作步骤：\n\n1.在Wireshark中打开Wireshark-tutorial-extracting-objects-5-pcaps.pcap文件，查看全部流量。\n\n[图1 截图] Wireshark packet list and details pane show DNS and TCP traffic leading to an HTTP request.\n  Selected packet: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  > 1 0.000000 10.6.29.101 10.6.29.1 DNS 95 Standard query 0xc9d4 A www.paypalaccountsslogin.myddns.com\n  > 2 0.095284 10.6.29.1 10.6.29.101 DNS 111 Standard query response 0xc9d4 A 116.203.71.114\n  > 3 0.096719 10.6.29.101 116.203.71.114 TCP 66 49239 > http [SYN] Seq=0 Win=8192 Len=0 MSS=1460 WS=256 SACK_PERM=1\n  > 4 0.268416 116.203.71.114 10.6.29.101 TCP 58 http > 49239 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460\n  > 5 0.268737 10.6.29.101 116.203.71.114 TCP 54 49239 > http [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 7 0.269015 116.203.71.114 10.6.29.101 TCP 54 http > 49239 [ACK] Seq=1 Ack=299 Win=64240 Len=0\n  > 8 0.935153 116.203.71.114 10.6.29.101 TCP 1514 [TCP segment of a reassembled PDU]\n  > 9 0.935175 116.203.71.114 10.6.29.101 TCP 1490 [TCP segment of a reassembled PDU]\n  > Frame 6: 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: Hewlett-_1c47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Internet Protocol Version 4, Src: 10.6.29.101 (10.6.29.101), Dst: 116.203.71.114 (116.203.71.114)\n\n2.在顶部过滤栏中输入http，按回车键应用过滤，仅显示HTTP协议的报文。\n\n[图2 截图] Wireshark applies the display filter “http” and lists HTTP requests, redirects, errors, and responses.\n  Filter: http\n  Selected packet: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalog/pp_jscode_080706.js HTTP/1.1\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently\n  > 93 1.027935 23.77.86.54 10.6.29.101 HTTP 478 HTTP/1.1 301 Moved Permanently\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > 636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/html)\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n\n3.查看过滤后报文列表中各HTTP请求的Host信息。\n\n[图3 截图] Wireshark shows the same “http” filtered packet list, including HTTP requests and response status lines.\n  Filter: http\n  Selected packet: 6\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalog/pp_jscode_080706.js HTTP/1.1\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently\n  > 93 1.027935 23.77.86.54 10.6.29.101 HTTP 478 HTTP/1.1 301 Moved Permanently\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1\n  > 640 34.647821 116.203.71.114 10.6.29.101 HTTP 592 HTTP/1.1 404 Not Found (text/html)\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n\n4.经过统计，发现所有核心业务请求（登录页、登录提交、账户详情等）的Host均为www.paypalaccountsloginn.myddns.com；另有少量静态资源请求指向www.paypalobjects.com\n\n[图4 截图] The HTTP request details for packet 6 are expanded, exposing request headers and the full request URI.\n  Filter: http\n  Selected packet: 6\n  HTTP method: GET\n  Request path: /webapps/b68f0/websrc\n  Host: www.paypalaccountsslogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsslogin.myddns.com\n  > DNT: 1\n  > Connection: Keep-Alive\n  > [Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc]\n  > Ethernet II, Src: Hewlett-_1c47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Transmission Control Protocol, Src Port: 49239 (49239), Dst Port: http (80), Seq: 1, Ack: 1, Len: 298\n\n[图5 截图] An HTTP 301 redirect response for packet 91 is expanded, revealing server and redirect-related headers.\n  Filter: http\n  Selected packet: 91\n  Status line: HTTP/1.1 301 Moved Permanently\n  Server: AkamaiGHost\n  Location: https://www.palpalobjects.com/js/site_catalog/pp_jscode_080706.js\n  Content-Length: 0\n  Cache-Control: max-age=7776000\n  Access-Control-Allow-Headers: x-csrf-token\n  Access-Control-Allow-Methods: GET\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n  > HTTP/1.1 301 Moved Permanently\n  > Server: AkamaiGHost\n  > Content-Length: 0\n  > Location: https://www.palpalobjects.com/js/site_catalog/pp_jscode_080706.js\n  > Cache-Control: max-age=7776000\n  > Expires: Fri, 27 Sep 2019 00:02:28 GMT\n  > Date: Sat, 29 Jun 2019 00:02:28 GMT\n  > Connection: keep-alive\n  > Access-Control-Allow-Headers: x-csrf-token\n  > Access-Control-Allow-Methods: GET\n  > Access-Control-Allow-Origin: *\n  > Vary: Accept-Encoding\n\n5.www.paypalaccountsloginn.myddns.com使用了.myddns.com动态域名服务，这是钓鱼攻击的常见特征——攻击者利用免费动态域名搭建仿冒站点，逃避域名黑名单检测。\n\n结论：\n\n钓鱼站点的HTTP Host域名为www.paypalaccountsloginn.myddns.com\n\n题目2：钓鱼登录页的HTML标题\n\n操作步骤：\n\n1.在http过滤的报文列表中，找到GET/webapps/b68f0/websrc HTTP/1.1这条请求，这是受害者访问钓鱼登录页面的GET请求。\n\n[图6 截图] The HTTP request details for packet 6 are expanded again, showing its request line, headers, and full URI.\n  Filter: http\n  Selected packet: 6\n  HTTP method: GET\n  Request path: /webapps/b68f0/websrc\n  Host: www.paypalaccountsslogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Accept-Encoding: gzip, deflate\n  Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > GET /webapps/b68f0/websrc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsslogin.myddns.com\n  > DNT: 1\n  > Connection: Keep-Alive\n  > [Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc]\n  > Frame 6: 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Internet Protocol Version 4, Src: 10.6.29.101 (10.6.29.101), Dst: 116.203.71.114 (116.203.71.114)\n  > Transmission Control Protocol, Src Port: 49239 (49239), Dst Port: http (80), Seq: 1, Ack: 1, Len: 298\n\n2.右键点击该报文，在弹出菜单中选择Follow→TCP Stream，打开TCP流追踪窗口。\n\n[图7 截图] Wireshark HTTP packet list with a right-click context menu; Follow TCP Stream is highlighted.\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  wireshark_version: 1.8.4 (SVN Rev 46250 from /trunk-1.8)\n  filter: http\n  selected_frame: 6\n  selected_source: 10.6.29.101\n  selected_destination: 116.203.71.114\n  selected_protocol: HTTP\n  selected_length: 352\n  request: GET /webapps/b68f0/websrc HTTP/1.1\n  host: www.paypalaccountsloginn.myddns.com\n  > No. Time Source Destination Protocol Length Info\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/we...\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1...\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_analyst/pp...\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Per...\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychall...\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/w...\n  > 636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/h...\n  > 638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.i...\n  > 640 34.647821 116.203.71.114 10.6.29.101 HTTP 592 HTTP/1.1 404 Not Found\n  > 642 34.654121 10.6.29.101 116.203.71.114 HTTP 991 GET /favicon.ico HTTP/1.1\n\n3.在Follow TCP Stream窗口中，服务器返回的内容（蓝色部分）即为完整的HTTP响应。向下滚动，找到HTML中的<title>标签：\n\n[图8 截图] Wireshark Follow TCP Stream window displays raw HTML for a PayPal login page.\n  window_title: Follow TCP Stream\n  conversation: Entire conversation (17453 bytes)\n  display_mode: Raw\n  html_title: Log in to your PayPal account\n  application_name: PayPal\n  msapplication_task_1: name=My Account; action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_account\n  msapplication_task_2: name=Send Money; action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_send_money\n  msapplication_task_3: name=Request Money; action-uri=https://personal.paypal.com/cgi-bin/?cmd=_render-content\n  keywords: transfer money, email money transfer, international money transfer\n  > <!DOCTYPE html>\n  > <html lang=\"en\" class=\"no-js lower-than-ie10 ie\">\n  > <html class=\" js \" lang=\"en\">\n  > <head>\n  > <script info: script: node, template:, date: Jul 3, 2016 17:28:47 -07:00, country: US, language: en web version:\n  > <meta charset=\"utf-8\">\n  > <title>Log in to your PayPal account</title>\n  > <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n  > <meta name=\"application-name\" content=\"PayPal\">\n  > <meta name=\"msapplication-task\" content=\"name=My Account;action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_account;icon-uri=http://www.paypalobjects.com/en_US/i/icon/pp_favicon_x.ico\">\n  > <meta name=\"keywords\" content=\"transfer money, email money transfer, international money transfer\">\n  > Find | Save As | Print | ASCII | EBCDIC | Hex Dump | C Arrays | Raw\n\n4.将该登录页HTML保存到本地后，用浏览器打开，可以看到页面是一个PayPal风格的登录界面，包含Email输入框、Password输入框和Log In按钮，视觉上高度仿冒官方PayPal登录页。\n\n[图9 截图] PayPal login page with empty Email and Password fields, plus Log In and Sign Up controls.\n  email_field: Email\n  password_field: Password\n  login_button: Log In\n  help_link: Having trouble logging in?\n  signup_button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n5.通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。\n\n[图10 截图] Wireshark File menu with Export Objects submenu open and HTTP selected for object export.\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  wireshark_version: 1.8.4 (SVN Rev 46250 from /trunk-1.8)\n  selected_frame: 52\n  selected_source: 10.6.29.101\n  selected_destination: 23.77.86.54\n  selected_protocol: HTTP\n  selected_length: 399\n  request: GET /pa/js/pa.js HTTP/1.1\n  export_object_type: HTTP\n  > File | Edit | View | Go | Capture | Analyze | Statistics | Telephony | Tools | Internals | Help\n  > Open... Ctrl+O\n  > Open Recent\n  > Merge...\n  > Import...\n  > Close Ctrl+W\n  > Save Ctrl+S\n  > Save As... Shift+Ctrl+S\n  > Export Specified Packets...\n  > Export Packet Dissections\n  > Export Selected Packet Bytes... Ctrl+H\n  > Export SSL Session Keys...\n\ncertutil -hashfile websrc.html MD5\n\nMD5哈希值：4b526bdd61a36e18adef44b8ab3bec40\n\n结论：\n\n钓鱼登录页的HTML标题为：Log in to your PayPal account\n\n题目3：PCAP中可提取的PNG图片数量\n\n操作步骤：\n\n1.在过滤栏中输入png进行精确过滤，只显示PNG图片的响应。\n\n[图11 截图] Wireshark is filtered to PNG and shows two HTTP 200 responses with image/png content.\n  capture_file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  wireshark_version: 1.8.4 (SVN Rev 46250 from /trunk-1.8)\n  filter: png\n  selected_frame: 964\n  selected_source: 116.203.71.114\n  selected_destination: 10.6.29.101\n  selected_protocol: HTTP\n  selected_length: 187\n  response: HTTP/1.1 200 OK (PNG)\n  content_type: image/png\n  > Filter: png\n  > No. Time Source Destination Protocol Length Info\n  > 964 36.264865 116.203.71.114 10.6.29.101 HTTP 187 HTTP/1.1 200 OK (PNG)\n  > 1335 36.824267 116.203.71.114 10.6.29.101 HTTP 390 HTTP/1.1 200 OK (PNG)\n  > Frame 964: 187 bytes on wire (1496 bits), 187 bytes captured (1496 bits)\n  > Ethernet II, Src: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1), Dst: Hewlett-_1c:47:ae (00:08:02:1c:47:ae)\n  > Internet Protocol Version 4, Src: 116.203.71.114 (116.203.71.114), Dst: 10.6.29.101 (10.6.29.101)\n  > Transmission Control Protocol, Src Port: http (80), Dst Port: 49266 (49266), Seq: 13698, Ack: 2394, Len: 133\n  > 3 Reassembled TCP Segments (3029 bytes): #962(1460), #963(1436), #964(133)\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:04 GMT\n  > Content-Type: image/png\n\n2.经确认，PCAP中共有2张PNG图片：\n\n（1）logo_paypal_106x27.png — PayPal Logo图片，大小约2787字节\n\n[图12 截图] A cropped PayPal logo image showing the blue PayPal wordmark and P symbol.\n  > PayPal\n\nMD5：8db04a2ae28b516528bcba1a0092ad9e\n\n[图13 截图] A mostly blank language-selection interface displays country flags and a DEPT selection tab.\n  tab: DEPT\n  > DEPT\n\n（2）sprite_ia.png — 页面精灵图（sprite sheet），大小约18929字节\n\nMD5：d3d430c0a59f1c8594e6ae5a961c435e\n\n3.选中PNG响应报文，在下方详情面板中找到Portable Network Graphics部分，右键选择Export selected packet bytes即可将PNG文件保存到本地。\n\n[图14 截图] Wireshark displays PNG-filtered HTTP packets and an open packet context menu. The highlighted action is Export Selected Packet Bytes.\n  capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Wireshark version: 1.8.4 (SVN Rev 46250 from /trunk-1.8/)\n  Filter: png\n  selected packet: 1335\n  selected length: 390\n  selected info: HTTP/1.1 200 OK (PNG)\n  protocol: Portable Network Graphics\n  > 964 36.264865 116.203.71.114 187 HTTP/1.1 200 OK (PNG)\n  > 1335 36.824267 116.203.71.114 390 HTTP/1.1 200 OK (PNG)\n  > Expand Subtrees\n  > Expand All\n  > Collapse All\n  > Apply as Column\n  > Apply as Filter\n  > Prepare a Filter\n  > Colorize with Filter\n  > Follow TCP Stream\n  > Copy\n  > Export Selected Packet Bytes...\n\n结论：\n\nPCAP中可以提取2张PNG图片。\n\n题目4：受害者提交的登录账号与密码\n\n操作步骤：\n\n1.在http过滤的报文列表中，找到POST方法的请求。其中POST/webapps/b68f0/webscr?cmd=_login-run&dispatch=...这条请求是登录表单提交请求。\n\n[图15 截图] Wireshark packet list filtered by HTTP. A POST request to a PayPal web application is selected for inspection.\n  capture file: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Wireshark version: 1.8.4 (SVN Rev 46250 from /trunk-1.8/)\n  Filter: http\n  selected packet: 627\n  selected source: 10.6.29.101\n  selected destination: 116.203.71.114\n  selected protocol: HTTP\n  selected length: 1259\n  selected info: POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1\n  > 60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalyst/pp.jscode_080706.js HTTP/1.1\n  > 91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)\n  > 409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1\n  > 638 34.49578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon.x.ico HTTP/1.1\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1\n  > Frame 627: 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)\n\n2.点击该报文，在中间的详情面板中展开Line-based text data: application/x-www-form-urlencoded可以看到所有表单字段的键值对列表。\n\n[图16 截图] Wireshark HTTP details show request headers, the full request URI, and form-encoded body containing login fields.\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountsloginn.myddns.com\n  Content-Length: 1205\n  DNT: 1\n  Connection: Keep-Alive\n  Cache-Control: no-cache\n  Full request URI: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc\n  line-based text data: application/x-www-form-urlencoded\n  login_email: ronald.mcdonald@mcdonalds.com\n  login_password: imahapyclown\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsloginn.myddns.com\n  > Content-Length: 1205\n  > DNT: 1\n  > Connection: Keep-Alive\n  > Cache-Control: no-cache\n  > Full request URI: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc\n  > line-based text data: application/x-www-form-urlencoded\n  > [truncated] _csrf=acSpvh36coEL4FdLjIbUklhvXpr2sI%2FbdMVKo%3D&locale.x=en_US&processSignin=main&login_email=ronald.mcdonald@mcdonalds.com&login_password=imahapyclown&btnLogin=Login\n\n3.在表单字段中找到以下关键字段：\n\nlogin_email=ronald.mcdonald@mcdonalds.com\n\nlogin_password=imahappyclown\n\n结论：\n\n受害者提交的登录邮箱为：ronald.mcdonald@mcdonalds.com\n\n受害者提交的登录密码为：imahappyclown\n\n题目5：账户受限相关文案\n\n操作步骤：\n\n1.在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。\n\n[图17 截图] Wireshark HTTP list and packet details show a selected request to /myaccount/6ee06/home with account, session, and dispatch parameters.\n  selected packet: 662\n  selected source: 10.6.29.101\n  selected destination: 116.203.71.114\n  selected protocol: HTTP\n  selected length: 1301\n  selected request: GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f5144f92b489f5&dispatch=8f02f2cdfe9577f2d4d2d9deff793009c61c8af HTTP/1.1\n  Accept: text/html, application/xhtml+xml, */*\n  Referer: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc\n  > 650 35.157267 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1\n  > 652 35.311004 116.203.71.114 10.6.29.101 HTTP 260 HTTP/1.1 302 Found\n  > 654 35.314965 10.6.29.101 116.203.71.114 HTTP 1184 GET /myaccount/6ee06 HTTP/1.1\n  > 656 35.463465 116.203.71.114 10.6.29.101 HTTP 600 HTTP/1.1 301 Moved Permanently (text/html)\n  > 658 35.468308 10.6.29.101 116.203.71.114 HTTP 1185 GET /myaccount/6ee06/ HTTP/1.1\n  > 662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f5144f92b489f5&dispatch=8f02f2cdfe9577f2d4d2d9deff793009c61c8af HTTP/1.1\n  > 674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1\n  > 688 35.931348 10.6.29.101 116.203.71.114 HTTP 1225 GET /myaccount/css/summary.css HTTP/1.1\n  > 692 35.947458 10.6.29.101 116.203.71.114 HTTP 1228 GET /myaccount/css/coreLayout.css HTTP/1.1\n  > 696 35.948040 10.6.29.101 116.203.71.114 HTTP 1224 GET /myaccount/css/global.css HTTP/1.1\n  > 713 35.955937 10.6.29.101 116.203.71.114 HTTP 1227 GET /myaccount/css/eightball.css HTTP/1.1\n  > 717 35.956544 10.6.29.101 116.203.71.114 HTTP 1246 GET /myaccount/js/jquery.min.js HTTP/1.1\n\n2.点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。\n\n[图18 截图] Wireshark shows an HTTP response and its HTML body. The selected response is HTTP/1.1 200 OK with text/html content.\n  selected packet: 686\n  selected source: 116.203.71.114\n  selected destination: 10.6.29.101\n  selected protocol: HTTP\n  selected length: 485\n  selected info: HTTP/1.1 200 OK (text/html)\n  line-based text data: text/html\n  HTML title: Summary Limited\n  Content-Type: text/html; charset=UTF-8\n  robots: noindex\n  X-UA-Compatible: IE=9\n  > 686 35.930655 116.203.71.114 10.6.29.101 HTTP 485 HTTP/1.1 200 OK (text/html)\n  > Frame 686: 485 bytes on wire (3880 bits), 485 bytes captured (3880 bits)\n  > Internet Protocol Version 4, Src: 116.203.71.114 (116.203.71.114), Dst: 10.6.29.101 (10.6.29.101)\n  > Transmission Control Protocol, Src Port: http (80), Dst Port: 49262 (49262), Seq: 20621, Ack: 10079, Len: 431\n  > Hypertext Transfer Protocol\n  > Line-based text data: text/html\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n  > <html lang=\"en\">\n  > <head>\n  > <title>Summary Limited</title>\n  > <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  > <meta name=\"robots\" content=\"noindex\">\n\n3.在页面HTML中定位到账户受限相关文案\n\n[图19 截图] A document or browser view displaying HTML source for an account-access restriction notice.\n  > </style>\n  > <div class=\"layout1\">\n  > <p> &Rho;ay&Rhoal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your\n  > access to sensitive account features will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience. </p>\n  > <div class=\"overDue\"><strong>Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds. </strong></div>\n  > <hr>\n  > <p><strong>Why is my account access limited?</strong></p>\n  > <p>Your account access has been limited for the following reason(s):</p>\n  > <li>\n  > <p><strong>Jun, 2019: </strong>We want to check with you to make sure that no one has logged in to your account without your permission.\n  > <br>Please take a look at your account information and recent transactions. Make sure that your account information (address, phone number, etc.) hasn't changed and that you recognize all of your recent transactions.\n\n关键内容如下：\n\nAccount Limited\n\nPayPal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your access to sensitive account features will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience.\n\nYour account will be limited for more than 15 days.\n\nWhy is my account access limited?\n\nYour account access has been limited for the following reason(s):\n\nJun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n\nHow can I get my account access restored?\n\nTo help us with this and to find out what you can and can't do with your account until the issue is resolved, go to the Resolution Center.\n\n4.将该页面HTML导出后计算MD5哈希值：\n\ncertutil-hashfile account_details.html MD5\n\nMD5哈希值：6648d3cebd0bd0fd470000c1bfd19744\n\n结论：\n\n登录后账户摘要页向用户展示的\"账户受限\"相关文案为：标题为Account Limited，正文说明PayPal正在定期审查账户，在收集到所需信息前对敏感账户功能限制访问，账户将受限超过15天，受限原因为2019年6月需要核实账户是否被未授权登录，并引导用户前往Resolution Center提供更多信息以恢复访问。",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。",
+      "answer_candidates": [
+        "在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。",
+        "在Wireshark中打开Wireshark-tutorial-extracting-objects-5-pcaps.pcap文件，查看全部流量。",
+        "在Wireshark中打开Wireshark-tutorial-extracting-objects-5-pcaps.pcap文件，查看全部流量。",
+        "在http过滤的报文列表中，找到GET/webapps/b68f0/websrc HTTP/1.1这条请求，这是受害者访问钓鱼登录页面的GET请求。",
+        "在http过滤的报文列表中，找到GET/webapps/b68f0/websrc HTTP/1.1这条请求，这是受害者访问钓鱼登录页面的GET请求。",
+        "在过滤栏中输入png进行精确过滤，只显示PNG图片的响应。",
+        "在过滤栏中输入png进行精确过滤，只显示PNG图片的响应。",
+        "logo_paypal_106x27.png — PayPal Logo图片，大小约2787字节",
+        "在http过滤的报文列表中，找到POST方法的请求。其中POST/webapps/b68f0/webscr?cmd=_login-run&dispatch=...这条请求是登录表单提交请求。",
+        "在http过滤的报文列表中，找到POST方法的请求。其中POST/webapps/b68f0/webscr?cmd=_login-run&dispatch=...这条请求是登录表单提交请求。",
+        "在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。",
+        "在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。",
+        "1.在Wireshark中打开Wireshark-tutorial-extracting-objects-5-pcaps.pcap文件，查看全部流量。",
+        "1.在http过滤的报文列表中，找到GET/webapps/b68f0/websrc HTTP/1.1这条请求，这是受害者访问钓鱼登录页面的GET请求。",
+        "1.在过滤栏中输入png进行精确过滤，只显示PNG图片的响应。",
+        "1.在http过滤的报文列表中，找到POST方法的请求。其中POST/webapps/b68f0/webscr?cmd=_login-run&dispatch=...这条请求是登录表单提交请求。",
+        "1.在http过滤的报文列表中，找到GET/myaccount/6ee06/home?cmd=_account-details&session=...这条请求，这是登录成功后跳转到的账户详情页面。"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。",
+      "answer_candidates": [
+        "点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。",
+        "在顶部过滤栏中输入http，按回车键应用过滤，仅显示HTTP协议的报文。",
+        "在顶部过滤栏中输入http，按回车键应用过滤，仅显示HTTP协议的报文。",
+        "右键点击该报文，在弹出菜单中选择Follow→TCP Stream，打开TCP流追踪窗口。",
+        "右键点击该报文，在弹出菜单中选择Follow→TCP Stream，打开TCP流追踪窗口。",
+        "经确认，PCAP中共有2张PNG图片：",
+        "经确认，PCAP中共有2张PNG图片：",
+        "sprite_ia.png — 页面精灵图（sprite sheet），大小约18929字节",
+        "点击该报文，在中间的详情面板中展开Line-based text data: application/x-www-form-urlencoded可以看到所有表单字段的键值对列表。",
+        "点击该报文，在中间的详情面板中展开Line-based text data: application/x-www-form-urlencoded可以看到所有表单字段的键值对列表。",
+        "点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。",
+        "点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。",
+        "2.在顶部过滤栏中输入http，按回车键应用过滤，仅显示HTTP协议的报文。",
+        "2.右键点击该报文，在弹出菜单中选择Follow→TCP Stream，打开TCP流追踪窗口。",
+        "2.经确认，PCAP中共有2张PNG图片：",
+        "2.点击该报文，在中间的详情面板中展开Line-based text data: application/x-www-form-urlencoded可以看到所有表单字段的键值对列表。",
+        "2.点击该请求对应的响应报文（状态码200OK），在详情面板中查看HTML响应内容。"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "在页面HTML中定位到账户受限相关文案",
+      "answer_candidates": [
+        "在页面HTML中定位到账户受限相关文案",
+        "查看过滤后报文列表中各HTTP请求的Host信息。",
+        "查看过滤后报文列表中各HTTP请求的Host信息。",
+        "在Follow TCP Stream窗口中，服务器返回的内容（蓝色部分）即为完整的HTTP响应。向下滚动，找到HTML中的<title>标签：",
+        "在Follow TCP Stream窗口中，服务器返回的内容（蓝色部分）即为完整的HTTP响应。向下滚动，找到HTML中的<title>标签：",
+        "选中PNG响应报文，在下方详情面板中找到Portable Network Graphics部分，右键选择Export selected packet bytes即可将PNG文件保存到本地。",
+        "选中PNG响应报文，在下方详情面板中找到Portable Network Graphics部分，右键选择Export selected packet bytes即可将PNG文件保存到本地。",
+        "在表单字段中找到以下关键字段：",
+        "在表单字段中找到以下关键字段：",
+        "在页面HTML中定位到账户受限相关文案",
+        "在页面HTML中定位到账户受限相关文案",
+        "3.查看过滤后报文列表中各HTTP请求的Host信息。",
+        "3.在Follow TCP Stream窗口中，服务器返回的内容（蓝色部分）即为完整的HTTP响应。向下滚动，找到HTML中的<title>标签：",
+        "3.选中PNG响应报文，在下方详情面板中找到Portable Network Graphics部分，右键选择Export selected packet bytes即可将PNG文件保存到本地。",
+        "3.在表单字段中找到以下关键字段：",
+        "3.在页面HTML中定位到账户受限相关文案"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "将该页面HTML导出后计算MD5哈希值：",
+      "answer_candidates": [
+        "将该页面HTML导出后计算MD5哈希值：",
+        "经过统计，发现所有核心业务请求（登录页、登录提交、账户详情等）的Host均为www.paypalaccountsloginn.myddns.com；另有少量静态资源请求指向www.paypalobjects.com",
+        "经过统计，发现所有核心业务请求（登录页、登录提交、账户详情等）的Host均为www.paypalaccountsloginn.myddns.com；另有少量静态资源请求指向www.paypalobjects.com",
+        "将该登录页HTML保存到本地后，用浏览器打开，可以看到页面是一个PayPal风格的登录界面，包含Email输入框、Password输入框和Log In按钮，视觉上高度仿冒官方PayPal登录页。",
+        "将该登录页HTML保存到本地后，用浏览器打开，可以看到页面是一个PayPal风格的登录界面，包含Email输入框、Password输入框和Log In按钮，视觉上高度仿冒官方PayPal登录页。",
+        "将该页面HTML导出后计算MD5哈希值：",
+        "将该页面HTML导出后计算MD5哈希值：",
+        "4.经过统计，发现所有核心业务请求（登录页、登录提交、账户详情等）的Host均为www.paypalaccountsloginn.myddns.com；另有少量静态资源请求指向www.paypalobjects.com",
+        "4.将该登录页HTML保存到本地后，用浏览器打开，可以看到页面是一个PayPal风格的登录界面，包含Email输入框、Password输入框和Log In按钮，视觉上高度仿冒官方PayPal登录页。",
+        "4.将该页面HTML导出后计算MD5哈希值："
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。",
+      "answer_candidates": [
+        "通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。",
+        "www.paypalaccountsloginn.myddns.com使用了.myddns.com动态域名服务，这是钓鱼攻击的常见特征——攻击者利用免费动态域名搭建仿冒站点，逃避域名黑名单检测。",
+        "www.paypalaccountsloginn.myddns.com使用了.myddns.com动态域名服务，这是钓鱼攻击的常见特征——攻击者利用免费动态域名搭建仿冒站点，逃避域名黑名单检测。",
+        "通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。",
+        "通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。",
+        "5.www.paypalaccountsloginn.myddns.com使用了.myddns.com动态域名服务，这是钓鱼攻击的常见特征——攻击者利用免费动态域名搭建仿冒站点，逃避域名黑名单检测。",
+        "5.通过File→Export Objects→HTTP导出该登录页HTML文件，并用certutil命令计算MD5哈希值，用于证据完整性校验。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": [
+        "7.png — PayPal Logo图片，大小约2787字节",
+        "7.png、sprite_ia.png）"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list and details pane show DNS and TCP traffic leading to an HTTP request.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": ""
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "352"
+        },
+        {
+          "name": "Info",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 10.6.29.101 10.6.29.1 DNS 95 Standard query 0xc9d4 A www.paypalaccountsslogin.myddns.com",
+        "2 0.095284 10.6.29.1 10.6.29.101 DNS 111 Standard query response 0xc9d4 A 116.203.71.114",
+        "3 0.096719 10.6.29.101 116.203.71.114 TCP 66 49239 > http [SYN] Seq=0 Win=8192 Len=0 MSS=1460 WS=256 SACK_PERM=1",
+        "4 0.268416 116.203.71.114 10.6.29.101 TCP 58 http > 49239 [SYN, ACK] Seq=0 Ack=1 Win=64240 Len=0 MSS=1460",
+        "5 0.268737 10.6.29.101 116.203.71.114 TCP 54 49239 > http [ACK] Seq=1 Ack=1 Win=64240 Len=0",
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "7 0.269015 116.203.71.114 10.6.29.101 TCP 54 http > 49239 [ACK] Seq=1 Ack=299 Win=64240 Len=0",
+        "8 0.935153 116.203.71.114 10.6.29.101 TCP 1514 [TCP segment of a reassembled PDU]",
+        "9 0.935175 116.203.71.114 10.6.29.101 TCP 1490 [TCP segment of a reassembled PDU]",
+        "Frame 6: 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)",
+        "Ethernet II, Src: Hewlett-_1c47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)",
+        "Internet Protocol Version 4, Src: 10.6.29.101 (10.6.29.101), Dst: 116.203.71.114 (116.203.71.114)"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "filter",
+      "visible_summary": "Wireshark applies the display filter “http” and lists HTTP requests, redirects, errors, and responses.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "352"
+        },
+        {
+          "name": "Info",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1",
+        "60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalog/pp_jscode_080706.js HTTP/1.1",
+        "91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently",
+        "93 1.027935 23.77.86.54 10.6.29.101 HTTP 478 HTTP/1.1 301 Moved Permanently",
+        "185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)",
+        "409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)",
+        "636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/html)",
+        "638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1",
+        "646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "filter",
+      "visible_summary": "Wireshark shows the same “http” filtered packet list, including HTTP requests and response status lines.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "352"
+        },
+        {
+          "name": "Info",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1",
+        "60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalog/pp_jscode_080706.js HTTP/1.1",
+        "91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently",
+        "93 1.027935 23.77.86.54 10.6.29.101 HTTP 478 HTTP/1.1 301 Moved Permanently",
+        "185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)",
+        "409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)",
+        "638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.ico HTTP/1.1",
+        "640 34.647821 116.203.71.114 10.6.29.101 HTTP 592 HTTP/1.1 404 Not Found (text/html)",
+        "646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "protocol_view",
+      "visible_summary": "The HTTP request details for packet 6 are expanded, exposing request headers and the full request URI.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "HTTP method",
+          "value": "GET"
+        },
+        {
+          "name": "Request path",
+          "value": "/webapps/b68f0/websrc"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsslogin.myddns.com"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "GET /webapps/b68f0/websrc HTTP/1.1",
+        "Accept: text/html, application/xhtml+xml, */*",
+        "Accept-Language: en-US",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountsslogin.myddns.com",
+        "DNT: 1",
+        "Connection: Keep-Alive",
+        "[Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc]",
+        "Ethernet II, Src: Hewlett-_1c47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)",
+        "Transmission Control Protocol, Src Port: 49239 (49239), Dst Port: http (80), Seq: 1, Ack: 1, Len: 298"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "protocol_view",
+      "visible_summary": "An HTTP 301 redirect response for packet 91 is expanded, revealing server and redirect-related headers.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "91"
+        },
+        {
+          "name": "Status line",
+          "value": "HTTP/1.1 301 Moved Permanently"
+        },
+        {
+          "name": "Server",
+          "value": "AkamaiGHost"
+        },
+        {
+          "name": "Location",
+          "value": "https://www.palpalobjects.com/js/site_catalog/pp_jscode_080706.js"
+        },
+        {
+          "name": "Content-Length",
+          "value": "0"
+        },
+        {
+          "name": "Cache-Control",
+          "value": "max-age=7776000"
+        },
+        {
+          "name": "Access-Control-Allow-Headers",
+          "value": "x-csrf-token"
+        },
+        {
+          "name": "Access-Control-Allow-Methods",
+          "value": "GET"
+        },
+        {
+          "name": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "name": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "HTTP/1.1 301 Moved Permanently",
+        "Server: AkamaiGHost",
+        "Content-Length: 0",
+        "Location: https://www.palpalobjects.com/js/site_catalog/pp_jscode_080706.js",
+        "Cache-Control: max-age=7776000",
+        "Expires: Fri, 27 Sep 2019 00:02:28 GMT",
+        "Date: Sat, 29 Jun 2019 00:02:28 GMT",
+        "Connection: keep-alive",
+        "Access-Control-Allow-Headers: x-csrf-token",
+        "Access-Control-Allow-Methods: GET",
+        "Access-Control-Allow-Origin: *",
+        "Vary: Accept-Encoding"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "protocol_view",
+      "visible_summary": "The HTTP request details for packet 6 are expanded again, showing its request line, headers, and full URI.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "HTTP method",
+          "value": "GET"
+        },
+        {
+          "name": "Request path",
+          "value": "/webapps/b68f0/websrc"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsslogin.myddns.com"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "GET /webapps/b68f0/websrc HTTP/1.1",
+        "Accept: text/html, application/xhtml+xml, */*",
+        "Accept-Language: en-US",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountsslogin.myddns.com",
+        "DNT: 1",
+        "Connection: Keep-Alive",
+        "[Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc]",
+        "Frame 6: 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)",
+        "Internet Protocol Version 4, Src: 10.6.29.101 (10.6.29.101), Dst: 116.203.71.114 (116.203.71.114)",
+        "Transmission Control Protocol, Src Port: 49239 (49239), Dst Port: http (80), Seq: 1, Ack: 1, Len: 298"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark HTTP packet list with a right-click context menu; Follow TCP Stream is highlighted.",
+      "fields": [
+        {
+          "name": "capture_file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "wireshark_version",
+          "value": "1.8.4 (SVN Rev 46250 from /trunk-1.8)"
+        },
+        {
+          "name": "filter",
+          "value": "http"
+        },
+        {
+          "name": "selected_frame",
+          "value": "6"
+        },
+        {
+          "name": "selected_source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected_destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "selected_protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected_length",
+          "value": "352"
+        },
+        {
+          "name": "request",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "host",
+          "value": "www.paypalaccountsloginn.myddns.com"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "No. Time Source Destination Protocol Length Info",
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/we...",
+        "52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1...",
+        "60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_analyst/pp...",
+        "91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Per...",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychall...",
+        "409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/w...",
+        "636 34.318418 116.203.71.114 10.6.29.101 HTTP 948 HTTP/1.1 200 OK (text/h...",
+        "638 34.496578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon_x.i...",
+        "640 34.647821 116.203.71.114 10.6.29.101 HTTP 592 HTTP/1.1 404 Not Found",
+        "642 34.654121 10.6.29.101 116.203.71.114 HTTP 991 GET /favicon.ico HTTP/1.1"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark Follow TCP Stream window displays raw HTML for a PayPal login page.",
+      "fields": [
+        {
+          "name": "window_title",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "conversation",
+          "value": "Entire conversation (17453 bytes)"
+        },
+        {
+          "name": "display_mode",
+          "value": "Raw"
+        },
+        {
+          "name": "html_title",
+          "value": "Log in to your PayPal account"
+        },
+        {
+          "name": "application_name",
+          "value": "PayPal"
+        },
+        {
+          "name": "msapplication_task_1",
+          "value": "name=My Account; action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_account"
+        },
+        {
+          "name": "msapplication_task_2",
+          "value": "name=Send Money; action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_send_money"
+        },
+        {
+          "name": "msapplication_task_3",
+          "value": "name=Request Money; action-uri=https://personal.paypal.com/cgi-bin/?cmd=_render-content"
+        },
+        {
+          "name": "keywords",
+          "value": "transfer money, email money transfer, international money transfer"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\" class=\"no-js lower-than-ie10 ie\">",
+        "<html class=\" js \" lang=\"en\">",
+        "<head>",
+        "<script info: script: node, template:, date: Jul 3, 2016 17:28:47 -07:00, country: US, language: en web version:",
+        "<meta charset=\"utf-8\">",
+        "<title>Log in to your PayPal account</title>",
+        "<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">",
+        "<meta name=\"application-name\" content=\"PayPal\">",
+        "<meta name=\"msapplication-task\" content=\"name=My Account;action-uri=https://www.paypal.com/us/cgi-bin/webscr?cmd=_account;icon-uri=http://www.paypalobjects.com/en_US/i/icon/pp_favicon_x.ico\">",
+        "<meta name=\"keywords\" content=\"transfer money, email money transfer, international money transfer\">",
+        "Find | Save As | Print | ASCII | EBCDIC | Hex Dump | C Arrays | Raw"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "mail_client",
+      "visible_summary": "PayPal login page with empty Email and Password fields, plus Log In and Sign Up controls.",
+      "fields": [
+        {
+          "name": "email_field",
+          "value": "Email"
+        },
+        {
+          "name": "password_field",
+          "value": "Password"
+        },
+        {
+          "name": "login_button",
+          "value": "Log In"
+        },
+        {
+          "name": "help_link",
+          "value": "Having trouble logging in?"
+        },
+        {
+          "name": "signup_button",
+          "value": "Sign Up"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal",
+        "Email",
+        "Password",
+        "Log In",
+        "Having trouble logging in?",
+        "Sign Up"
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "other",
+      "visible_summary": "Wireshark File menu with Export Objects submenu open and HTTP selected for object export.",
+      "fields": [
+        {
+          "name": "capture_file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "wireshark_version",
+          "value": "1.8.4 (SVN Rev 46250 from /trunk-1.8)"
+        },
+        {
+          "name": "selected_frame",
+          "value": "52"
+        },
+        {
+          "name": "selected_source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected_destination",
+          "value": "23.77.86.54"
+        },
+        {
+          "name": "selected_protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected_length",
+          "value": "399"
+        },
+        {
+          "name": "request",
+          "value": "GET /pa/js/pa.js HTTP/1.1"
+        },
+        {
+          "name": "export_object_type",
+          "value": "HTTP"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "File | Edit | View | Go | Capture | Analyze | Statistics | Telephony | Tools | Internals | Help",
+        "Open... Ctrl+O",
+        "Open Recent",
+        "Merge...",
+        "Import...",
+        "Close Ctrl+W",
+        "Save Ctrl+S",
+        "Save As... Shift+Ctrl+S",
+        "Export Specified Packets...",
+        "Export Packet Dissections",
+        "Export Selected Packet Bytes... Ctrl+H",
+        "Export SSL Session Keys..."
+      ]
+    },
+    {
+      "figure": "图11",
+      "scene": "filter",
+      "visible_summary": "Wireshark is filtered to PNG and shows two HTTP 200 responses with image/png content.",
+      "fields": [
+        {
+          "name": "capture_file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "wireshark_version",
+          "value": "1.8.4 (SVN Rev 46250 from /trunk-1.8)"
+        },
+        {
+          "name": "filter",
+          "value": "png"
+        },
+        {
+          "name": "selected_frame",
+          "value": "964"
+        },
+        {
+          "name": "selected_source",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "selected_destination",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected_protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected_length",
+          "value": "187"
+        },
+        {
+          "name": "response",
+          "value": "HTTP/1.1 200 OK (PNG)"
+        },
+        {
+          "name": "content_type",
+          "value": "image/png"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Filter: png",
+        "No. Time Source Destination Protocol Length Info",
+        "964 36.264865 116.203.71.114 10.6.29.101 HTTP 187 HTTP/1.1 200 OK (PNG)",
+        "1335 36.824267 116.203.71.114 10.6.29.101 HTTP 390 HTTP/1.1 200 OK (PNG)",
+        "Frame 964: 187 bytes on wire (1496 bits), 187 bytes captured (1496 bits)",
+        "Ethernet II, Src: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1), Dst: Hewlett-_1c:47:ae (00:08:02:1c:47:ae)",
+        "Internet Protocol Version 4, Src: 116.203.71.114 (116.203.71.114), Dst: 10.6.29.101 (10.6.29.101)",
+        "Transmission Control Protocol, Src Port: http (80), Dst Port: 49266 (49266), Seq: 13698, Ack: 2394, Len: 133",
+        "3 Reassembled TCP Segments (3029 bytes): #962(1460), #963(1436), #964(133)",
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:03:04 GMT",
+        "Content-Type: image/png"
+      ]
+    },
+    {
+      "figure": "图12",
+      "scene": "other",
+      "visible_summary": "A cropped PayPal logo image showing the blue PayPal wordmark and P symbol.",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal"
+      ]
+    },
+    {
+      "figure": "图13",
+      "scene": "other",
+      "visible_summary": "A mostly blank language-selection interface displays country flags and a DEPT selection tab.",
+      "fields": [
+        {
+          "name": "tab",
+          "value": "DEPT"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "DEPT"
+      ]
+    },
+    {
+      "figure": "图14",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark displays PNG-filtered HTTP packets and an open packet context menu. The highlighted action is Export Selected Packet Bytes.",
+      "fields": [
+        {
+          "name": "capture file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Wireshark version",
+          "value": "1.8.4 (SVN Rev 46250 from /trunk-1.8/)"
+        },
+        {
+          "name": "Filter",
+          "value": "png"
+        },
+        {
+          "name": "selected packet",
+          "value": "1335"
+        },
+        {
+          "name": "selected length",
+          "value": "390"
+        },
+        {
+          "name": "selected info",
+          "value": "HTTP/1.1 200 OK (PNG)"
+        },
+        {
+          "name": "protocol",
+          "value": "Portable Network Graphics"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "964 36.264865 116.203.71.114 187 HTTP/1.1 200 OK (PNG)",
+        "1335 36.824267 116.203.71.114 390 HTTP/1.1 200 OK (PNG)",
+        "Expand Subtrees",
+        "Expand All",
+        "Collapse All",
+        "Apply as Column",
+        "Apply as Filter",
+        "Prepare a Filter",
+        "Colorize with Filter",
+        "Follow TCP Stream",
+        "Copy",
+        "Export Selected Packet Bytes..."
+      ]
+    },
+    {
+      "figure": "图15",
+      "scene": "filter",
+      "visible_summary": "Wireshark packet list filtered by HTTP. A POST request to a PayPal web application is selected for inspection.",
+      "fields": [
+        {
+          "name": "capture file",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Wireshark version",
+          "value": "1.8.4 (SVN Rev 46250 from /trunk-1.8/)"
+        },
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "selected packet",
+          "value": "627"
+        },
+        {
+          "name": "selected source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "selected protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected length",
+          "value": "1259"
+        },
+        {
+          "name": "selected info",
+          "value": "POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1 (application/x-www-form-urlencoded)"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "52 1.006595 10.6.29.101 23.77.86.54 HTTP 399 GET /pa/js/pa.js HTTP/1.1",
+        "60 1.007689 10.6.29.101 23.77.86.54 HTTP 424 GET /js/site_catalyst/pp.jscode_080706.js HTTP/1.1",
+        "91 1.027885 23.77.86.54 10.6.29.101 HTTP 506 HTTP/1.1 301 Moved Permanently",
+        "185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1 (application/x-www-form-urlencoded)",
+        "409 1.864772 116.203.71.114 10.6.29.101 HTTP 591 HTTP/1.1 404 Not Found (text/html)",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1",
+        "638 34.49578 10.6.29.101 116.203.71.114 HTTP 1001 GET /icon/pp_favicon.x.ico HTTP/1.1",
+        "646 35.007036 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1",
+        "Frame 627: 1259 bytes on wire (10072 bits), 1259 bytes captured (10072 bits)"
+      ]
+    },
+    {
+      "figure": "图16",
+      "scene": "protocol_view",
+      "visible_summary": "Wireshark HTTP details show request headers, the full request URI, and form-encoded body containing login fields.",
+      "fields": [
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsloginn.myddns.com"
+        },
+        {
+          "name": "Content-Length",
+          "value": "1205"
+        },
+        {
+          "name": "DNT",
+          "value": "1"
+        },
+        {
+          "name": "Connection",
+          "value": "Keep-Alive"
+        },
+        {
+          "name": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc"
+        },
+        {
+          "name": "line-based text data",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "login_email",
+          "value": "ronald.mcdonald@mcdonalds.com"
+        },
+        {
+          "name": "login_password",
+          "value": "imahapyclown"
+        }
+      ],
+      "emails": [
+        "ronald.mcdonald@mcdonalds.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Content-Type: application/x-www-form-urlencoded",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountsloginn.myddns.com",
+        "Content-Length: 1205",
+        "DNT: 1",
+        "Connection: Keep-Alive",
+        "Cache-Control: no-cache",
+        "Full request URI: http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc",
+        "line-based text data: application/x-www-form-urlencoded",
+        "[truncated] _csrf=acSpvh36coEL4FdLjIbUklhvXpr2sI%2FbdMVKo%3D&locale.x=en_US&processSignin=main&login_email=ronald.mcdonald@mcdonalds.com&login_password=imahapyclown&btnLogin=Login"
+      ]
+    },
+    {
+      "figure": "图17",
+      "scene": "protocol_view",
+      "visible_summary": "Wireshark HTTP list and packet details show a selected request to /myaccount/6ee06/home with account, session, and dispatch parameters.",
+      "fields": [
+        {
+          "name": "selected packet",
+          "value": "662"
+        },
+        {
+          "name": "selected source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "selected protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected length",
+          "value": "1301"
+        },
+        {
+          "name": "selected request",
+          "value": "GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f5144f92b489f5&dispatch=8f02f2cdfe9577f2d4d2d9deff793009c61c8af HTTP/1.1"
+        },
+        {
+          "name": "Accept",
+          "value": "text/html, application/xhtml+xml, */*"
+        },
+        {
+          "name": "Referer",
+          "value": "http://www.paypalaccountsloginn.myddns.com/webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "650 35.157267 10.6.29.101 116.203.71.114 HTTP 1179 GET /myaccount/ HTTP/1.1",
+        "652 35.311004 116.203.71.114 10.6.29.101 HTTP 260 HTTP/1.1 302 Found",
+        "654 35.314965 10.6.29.101 116.203.71.114 HTTP 1184 GET /myaccount/6ee06 HTTP/1.1",
+        "656 35.463465 116.203.71.114 10.6.29.101 HTTP 600 HTTP/1.1 301 Moved Permanently (text/html)",
+        "658 35.468308 10.6.29.101 116.203.71.114 HTTP 1185 GET /myaccount/6ee06/ HTTP/1.1",
+        "662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-details&session=faa9689d792d456105f5144f92b489f5&dispatch=8f02f2cdfe9577f2d4d2d9deff793009c61c8af HTTP/1.1",
+        "674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1",
+        "688 35.931348 10.6.29.101 116.203.71.114 HTTP 1225 GET /myaccount/css/summary.css HTTP/1.1",
+        "692 35.947458 10.6.29.101 116.203.71.114 HTTP 1228 GET /myaccount/css/coreLayout.css HTTP/1.1",
+        "696 35.948040 10.6.29.101 116.203.71.114 HTTP 1224 GET /myaccount/css/global.css HTTP/1.1",
+        "713 35.955937 10.6.29.101 116.203.71.114 HTTP 1227 GET /myaccount/css/eightball.css HTTP/1.1",
+        "717 35.956544 10.6.29.101 116.203.71.114 HTTP 1246 GET /myaccount/js/jquery.min.js HTTP/1.1"
+      ]
+    },
+    {
+      "figure": "图18",
+      "scene": "protocol_view",
+      "visible_summary": "Wireshark shows an HTTP response and its HTML body. The selected response is HTTP/1.1 200 OK with text/html content.",
+      "fields": [
+        {
+          "name": "selected packet",
+          "value": "686"
+        },
+        {
+          "name": "selected source",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "selected destination",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "selected protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "selected length",
+          "value": "485"
+        },
+        {
+          "name": "selected info",
+          "value": "HTTP/1.1 200 OK (text/html)"
+        },
+        {
+          "name": "line-based text data",
+          "value": "text/html"
+        },
+        {
+          "name": "HTML title",
+          "value": "Summary Limited"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/html; charset=UTF-8"
+        },
+        {
+          "name": "robots",
+          "value": "noindex"
+        },
+        {
+          "name": "X-UA-Compatible",
+          "value": "IE=9"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "686 35.930655 116.203.71.114 10.6.29.101 HTTP 485 HTTP/1.1 200 OK (text/html)",
+        "Frame 686: 485 bytes on wire (3880 bits), 485 bytes captured (3880 bits)",
+        "Internet Protocol Version 4, Src: 116.203.71.114 (116.203.71.114), Dst: 10.6.29.101 (10.6.29.101)",
+        "Transmission Control Protocol, Src Port: http (80), Dst Port: 49262 (49262), Seq: 20621, Ack: 10079, Len: 431",
+        "Hypertext Transfer Protocol",
+        "Line-based text data: text/html",
+        "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">",
+        "<html lang=\"en\">",
+        "<head>",
+        "<title>Summary Limited</title>",
+        "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">",
+        "<meta name=\"robots\" content=\"noindex\">"
+      ]
+    },
+    {
+      "figure": "图19",
+      "scene": "document_view",
+      "visible_summary": "A document or browser view displaying HTML source for an account-access restriction notice.",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "</style>",
+        "<div class=\"layout1\">",
+        "<p> &Rho;ay&Rhoal is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your account, and we need more information to help us provide you with secure service. Until we can collect this information, your",
+        "access to sensitive account features will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience. </p>",
+        "<div class=\"overDue\"><strong>Your account will be limited for more than 15 days.",
+        "It will continue to be limited and you now do not have the ability to withdraw funds. </strong></div>",
+        "<hr>",
+        "<p><strong>Why is my account access limited?</strong></p>",
+        "<p>Your account access has been limited for the following reason(s):</p>",
+        "<li>",
+        "<p><strong>Jun, 2019: </strong>We want to check with you to make sure that no one has logged in to your account without your permission.",
+        "<br>Please take a look at your account information and recent transactions. Make sure that your account information (address, phone number, etc.) hasn't changed and that you recognize all of your recent transactions."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S008",
+  "student_name": "S008",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP 网络数据流逆向分析实验报告\n一、实验目的\n掌握使用 Wireshark 对明文 HTTP 抓包进行会话定位、对象导出与内容还原的基本方法。\n理解钓鱼站点在流量中的典型表现，包括可疑域名、仿冒登录页、表单凭据外泄以及登录后的欺诈文案。\n学会从 PCAP 中还原 HTML 页面、核对页面标题、提取网页对象，并根据 HTTP 请求/响应与 POST 表单字段还原用户关键操作链。\n通过过程截图和结果汇总形成可复核的网络取证分析记录。\n二、实验环境与材料\n分析工具\nWireshark\n辅助工具\n文本编辑器 / 浏览器（离线查看）\n网络数据流文件\nWireshark-tutorial-extracting-objects-5-pcaps.pcap\n协议类型\nHTTP 明文协议\n案件背景\n内网主机访问仿冒 PayPal 风格网站，需要恢复域名、页面、凭据及账户受限文案\n三、实验原理\nHTTP 在未使用 TLS 加密时，请求行、Host 请求头、服务器返回的 HTML 内容以及表单字段均可能以明文形式出现在抓包中。Wireshark 可以通过显示过滤器筛选 HTTP 数据包，通过协议树查看请求头与表单字段，通过 Follow TCP Stream/HTTP Stream 恢复完整会话，并利用 Export Objects 导出页面与图片等资源。\n本实验按照“域名定位—登录页还原—对象统计—表单恢复—登录后页面分析”的证据链进行，最终回答实验指导要求的五个问题。\n四、实验过程\n4.1 过滤 HTTP 数据并确定钓鱼站点域名\n首先打开抓包文件，在 Wireshark 顶部显示过滤器中输入“http”，筛选全部 HTTP 流量。随后选择访问钓鱼页面的 GET 请求，在 Packet Details 中展开 Hypertext Transfer Protocol，读取 Host 字段。\n抓包中与钓鱼页面相关的 HTTP 请求显示 Host 为 www.paypalaccountsloginn.myddns.com，因此可确定该域名为本次分析的钓鱼站点。\n图 1  HTTP 请求中的 Host 字段\n4.2 跟踪会话并核对登录页 HTML 标题\n选中登录页相关的 HTTP 会话后，通过 Follow → TCP Stream 查看请求与服务器响应。进一步查看恢复的 HTML 页面，可见页面包含 PayPal 标识、Email 和 Password 输入框及 Log In 按钮。\n图 2  恢复得到的仿冒 PayPal 登录页面\n在页面 HTML 源码中搜索 <title> 标签，可定位到 <title>Log in to your PayPal account</title>。因此登录页标题为 Log in to your PayPal account。\n图 3  HTML 源码中的 <title> 标签\n4.3 导出 HTTP 对象并统计 PNG 文件\n在菜单中选择 File → Export Objects → HTTP，打开 HTTP 对象列表。该窗口会列出对象所属主机、Content Type、大小与文件名。按 Content Type 检查 image/png 类型条目，即可统计 PNG 图片数量。\n图 4  HTTP 对象列表\n对象列表中共有 2 个 image/png 条目，分别对应页面所使用的 PNG 图片资源，因此本次 PCAP 中可提取的 PNG 图片数量为 2。\n4.4 定位 POST 请求并恢复登录账号与密码\n在显示过滤器中输入 http.request.method == \"POST\"，定位表单提交数据包。选择对应请求后，可以展开 HTML Form URL Encoded: application/x-www-form-urlencoded，或者跟踪该 TCP 流直接查看请求体。\n图 5  登录表单 POST 请求的 TCP 流\n表单中的 login_email 字段值为 ronald.mcdonald@mcdonalds.com，login_password 字段值为 imahappyclown。由于该站点使用 HTTP 明文通信，因此用户提交的邮箱和密码可以直接从抓包中恢复。\n图 6  POST 请求正文中的表单数据\n4.5 分析登录后页面并提取“账户受限”文案\n继续分析登录 POST 之后的 HTTP 响应与页面请求，对对应会话执行 Follow TCP Stream。在服务器返回的 HTML 源码中搜索 limited 或 account，可定位页面用于诱导用户继续操作的账户受限提示。\n图 7  登录后 HTML 源码中的账户受限提示\n页面中出现的完整提示为：Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n图 8  导出页面显示的账户受限文案\n五、实验结果汇总\n题号\n调查内容\n实验结论\n1\n钓鱼站点域名（Host）\nwww.paypalaccountsloginn.myddns.com\n2\n登录页 HTML 标题\nLog in to your PayPal account\n3\nPNG 图片数量\n2\n4\n登录账号 / 密码\nronald.mcdonald@mcdonalds.com / imahappyclown\n5\n账户受限相关文案\nYour account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n六、实验总结\n通过本次实验，完成了对明文 HTTP 网络流量的会话定位、对象恢复和关键内容提取。首先利用 Host 请求头确定钓鱼域名；随后通过 TCP 流与 HTML 源码确认仿冒登录页标题；利用 Export Objects 统计 PNG 图片；再通过 POST 请求体恢复登录邮箱与密码；最后从登录后的 HTML 响应中提取账户受限文案。\n整个过程说明，在没有 HTTPS 加密保护的情况下，用户提交的敏感信息可能直接暴露在网络流量中。网络取证分析时应按照时间顺序建立请求、响应与页面对象之间的关联，并通过截图保留关键字段，以保证结论具有可复核性。\n同时，导出的可疑页面应在离线或隔离环境中查看，避免访问真实恶意域名。实际案件中还应通过哈希值记录导出对象完整性，并妥善保护抓包中出现的账号密码等敏感数据。",
+  "fused_document_text": "四、实验过程\n\n4.1 过滤 HTTP 数据并确定钓鱼站点域名\n\n首先打开抓包文件，在 Wireshark 顶部显示过滤器中输入“http”，筛选全部 HTTP 流量。随后选择访问钓鱼页面的 GET 请求，在 Packet Details 中展开 Hypertext Transfer Protocol，读取 Host 字段。\n\n抓包中与钓鱼页面相关的 HTTP 请求显示 Host 为 www.paypalaccountsloginn.myddns.com，因此可确定该域名为本次分析的钓鱼站点。\n\n[图1 截图] Wireshark packet list filtered to HTTP, with the selected request expanded to show HTTP headers.\n  Filter: http\n  Selected packet: 6\n  Time: 0.268940\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountsslogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Internet Protocol Version 4, Src: 10.6.29.101, Dst: 116.203.71.114\n  > Transmission Control Protocol, Src Port: 49239, Dst Port: 80, Seq: 1, Ack: 1, Len: 298\n  > GET /webapps/b68f0/websrc HTTP/1.1\\r\\n\n  > Accept: text/html, application/xhtml+xml, */*\\r\\n\n  > Accept-Language: en-US\\r\\n\n  > Accept-Encoding: gzip, deflate\\r\\n\n  > Host: www.paypalaccountsslogin.myddns.com\\r\\n\n  > DNT: 1\\r\\n\n  > Connection: Keep-Alive\\r\\n\n\n图 1  HTTP 请求中的 Host 字段\n\n4.2 跟踪会话并核对登录页 HTML 标题\n\n选中登录页相关的 HTTP 会话后，通过 Follow → TCP Stream 查看请求与服务器响应。进一步查看恢复的 HTML 页面，可见页面包含 PayPal 标识、Email 和 Password 输入框及 Log In 按钮。\n\n[图2 截图] PayPal login page with empty Email and Password fields, plus Log In, troubleshooting, and Sign Up controls.\n  Brand: PayPal\n  Primary button: Log In\n  Help link: Having trouble logging in?\n  Secondary button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n图 2  恢复得到的仿冒 PayPal 登录页面\n\n在页面 HTML 源码中搜索 <title> 标签，可定位到 <title>Log in to your PayPal account</title>。因此登录页标题为 Log in to your PayPal account。\n\n[图3 截图] HTML source excerpt showing PayPal account page metadata and script information.\n  Script info: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: [unclear]\n  Meta charset: utf-8\n  Title: Log in to your PayPal account\n  > <!--[endif]-->\n  > <head>\n  > <script info: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: [unclear]\n  > <meta charset=\"utf-8\">\n  > <title>Log in to your PayPal account</title>\n  > <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n\n图 3  HTML 源码中的 <title> 标签\n\n4.3 导出 HTTP 对象并统计 PNG 文件\n\n在菜单中选择 File → Export Objects → HTTP，打开 HTTP 对象列表。该窗口会列出对象所属主机、Content Type、大小与文件名。按 Content Type 检查 image/png 类型条目，即可统计 PNG 图片数量。\n\n[图4 截图] Wireshark HTTP object list showing transferred objects, hosts, content types, sizes, and filenames.\n  Window title: Wireshark: HTTP object list\n  Host: www.paypalaccountsslogin.myddns.com\n  Packet num: 185\n  Content Type: text/html\n  Bytes: 15792\n  Filename: websrc\n  文件名: 6ee06, app.css, coreLayout.css, eightball.css, favicon.ico, global.css, home?cmd=_account-detai, jquery.js, jquery.min.js, logo_paypal_106x27.png, myaccount, pp_favicon_x.ico, sprite_ia.png, summary.css, verifychallenge, webscr?cmd=_login-run&d, websrc\n  > Packet num | Hostname | Content Type | Bytes | Filename\n  > 185 | www.paypalaccountsslogin.myddns.com | text/html | 15792 | websrc\n  > 389 | www.paypalaccountsslogin.myddns.com | application/x-www-form-urlencoded | 175 | verifychallenge\n  > 627 | www.paypalaccountsslogin.myddns.com | application/x-www-form-urlencoded | 1205 | webscr?cmd=_login-run&d\n  > 964 | www.paypalaccountsslogin.myddns.com | image/png | 2787 | logo_paypal_106x27.png\n  > 1182 | www.paypalaccountsslogin.myddns.com | application/javascript | 84245 | jquery.min.js\n  > 1335 | www.paypalaccountsslogin.myddns.com | image/png | 18929 | sprite_ia.png\n  > Help | Save As | Save All | Cancel\n\n图 4  HTTP 对象列表\n\n对象列表中共有 2 个 image/png 条目，分别对应页面所使用的 PNG 图片资源，因此本次 PCAP 中可提取的 PNG 图片数量为 2。\n\n4.4 定位 POST 请求并恢复登录账号与密码\n\n在显示过滤器中输入 http.request.method == \"POST\"，定位表单提交数据包。选择对应请求后，可以展开 HTML Form URL Encoded: application/x-www-form-urlencoded，或者跟踪该 TCP 流直接查看请求体。\n\n[图5 截图] Wireshark packet view and Follow TCP Stream dialog displaying HTTP request and response content.\n  Filter: tcp.stream eq 31\n  Stream request: GET /myaccount/css/eightball.css HTTP/1.1\n  Host: www.paypalaccountsslogin.myddns.com\n  Response status: HTTP/1.1 200 OK\n  Response date: Sat, 29 Jun 2019 00:03:03 GMT\n  Server: Apache\n  Content-Length: 10558\n  Content-Type: text/css\n  > GET /myaccount/css/eightball.css HTTP/1.1\n  > Accept: text/css, */*\n  > Referer: http://www.paypalaccountsslogin.myddns.com/myaccount/6ee06/home?cmd=_account-detai\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Host: www.paypalaccountsslogin.myddns.com\n  > DNT: 1\n  > Connection: Keep-Alive\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:03 GMT\n  > Server: Apache\n  > Content-Length: 10558\n\n图 5  登录表单 POST 请求的 TCP 流\n\n表单中的 login_email 字段值为 ronald.mcdonald@mcdonalds.com，login_password 字段值为 imahappyclown。由于该站点使用 HTTP 明文通信，因此用户提交的邮箱和密码可以直接从抓包中恢复。\n\n[图6 截图] HTTP POST request details showing login form headers, cookies, and URL-encoded submitted fields.\n  Request: POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95fffbc HTTP/1.1\n  Referer: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Host: www.paypalaccountsslogin.myddns.com\n  Content-Length: 1205\n  Cookie-Control: no-cache\n  Response status: HTTP/1.1 200 OK\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95fffbc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Referer: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsslogin.myddns.com\n  > Content-Length: 1205\n  > DNT: 1\n  > Connection: Keep-Alive\n  > Cookie-Control: no-cache\n\n图 6  POST 请求正文中的表单数据\n\n4.5 分析登录后页面并提取“账户受限”文案\n\n继续分析登录 POST 之后的 HTTP 响应与页面请求，对对应会话执行 Follow TCP Stream。在服务器返回的 HTML 源码中搜索 limited 或 account，可定位页面用于诱导用户继续操作的账户受限提示。\n\n[图7 截图] A browser page source view shows HTML/CSS for a PayPal account-limitation notice. A find overlay contains the term \"account\" and highlights matching text.\n  find_text: account\n  CSS_class: overDue\n  highlighted_notice: Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  > <div class=\"row-fluid\">\n  > <style>\n  > div.dotted {\n  > clear: both;\n  > display: block;\n  > width: 100%;\n  > margin: 10px 0px 5px;\n  > border-width: 0px 0px 1px;\n  > border-style: none none dotted;\n  > border-color: -moz-use-text-color -moz-use-text-color #AAA;\n  > <div class=\"overDue\">\n  > Your account will be limited for more than 15 days.\n\n图 7  登录后 HTML 源码中的账户受限提示\n\n页面中出现的完整提示为：Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n\n[图8 截图] A browser displays a PayPal Summary Limited account-notice page. A red box highlights a statement that the account is limited for more than 15 days and cannot withdraw funds.\n  tab_title: PayPal Summary Limited\n  page_heading: Account Limited\n  highlighted_notice: Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  reason_heading: Why is my account access limited?\n  reason: Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  case_ID: PP-003-523-176-805\n  restoration_heading: How can I get my account access restored?\n  button: Resolution Center\n  文件名: 新建%20文本档.HTML\n  > PayPal Summary Limited\n  > Account Limited\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  > Why is my account access limited?\n  > Your account access has been limited for the following reason(s):\n  > Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  > Please take a look at your account information and recent transactions.\n  > (Your case ID for this reason is PP-003-523-176-805.)\n  > How can I get my account access restored?\n  > go to the Resolution Center.\n  > Resolution Center\n\n图 8  导出页面显示的账户受限文案\n\n五、实验结果汇总\n\n题号\n\n调查内容\n\n实验结论\n\n1\n\n钓鱼站点域名（Host）\n\nwww.paypalaccountsloginn.myddns.com\n\n2\n\n登录页 HTML 标题\n\nLog in to your PayPal account\n\n3\n\nPNG 图片数量\n\n2\n\n4\n\n登录账号 / 密码\n\nronald.mcdonald@mcdonalds.com / imahappyclown\n\n5\n\n账户受限相关文案\n\nYour account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n\n六、实验总结\n\n通过本次实验，完成了对明文 HTTP 网络流量的会话定位、对象恢复和关键内容提取。首先利用 Host 请求头确定钓鱼域名；随后通过 TCP 流与 HTML 源码确认仿冒登录页标题；利用 Export Objects 统计 PNG 图片；再通过 POST 请求体恢复登录邮箱与密码；最后从登录后的 HTML 响应中提取账户受限文案。\n\n整个过程说明，在没有 HTTPS 加密保护的情况下，用户提交的敏感信息可能直接暴露在网络流量中。网络取证分析时应按照时间顺序建立请求、响应与页面对象之间的关联，并通过截图保留关键字段，以保证结论具有可复核性。\n\n同时，导出的可疑页面应在离线或隔离环境中查看，避免访问真实恶意域名。实际案件中还应通过哈希值记录导出对象完整性，并妥善保护抓包中出现的账号密码等敏感数据。",
+  "process_section_text": "四、实验过程\n\n4.1 过滤 HTTP 数据并确定钓鱼站点域名\n\n首先打开抓包文件，在 Wireshark 顶部显示过滤器中输入“http”，筛选全部 HTTP 流量。随后选择访问钓鱼页面的 GET 请求，在 Packet Details 中展开 Hypertext Transfer Protocol，读取 Host 字段。\n\n抓包中与钓鱼页面相关的 HTTP 请求显示 Host 为 www.paypalaccountsloginn.myddns.com，因此可确定该域名为本次分析的钓鱼站点。\n\n[图1 截图] Wireshark packet list filtered to HTTP, with the selected request expanded to show HTTP headers.\n  Filter: http\n  Selected packet: 6\n  Time: 0.268940\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountsslogin.myddns.com\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Full request URI: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > Internet Protocol Version 4, Src: 10.6.29.101, Dst: 116.203.71.114\n  > Transmission Control Protocol, Src Port: 49239, Dst Port: 80, Seq: 1, Ack: 1, Len: 298\n  > GET /webapps/b68f0/websrc HTTP/1.1\\r\\n\n  > Accept: text/html, application/xhtml+xml, */*\\r\\n\n  > Accept-Language: en-US\\r\\n\n  > Accept-Encoding: gzip, deflate\\r\\n\n  > Host: www.paypalaccountsslogin.myddns.com\\r\\n\n  > DNT: 1\\r\\n\n  > Connection: Keep-Alive\\r\\n\n\n图 1  HTTP 请求中的 Host 字段\n\n4.2 跟踪会话并核对登录页 HTML 标题\n\n选中登录页相关的 HTTP 会话后，通过 Follow → TCP Stream 查看请求与服务器响应。进一步查看恢复的 HTML 页面，可见页面包含 PayPal 标识、Email 和 Password 输入框及 Log In 按钮。\n\n[图2 截图] PayPal login page with empty Email and Password fields, plus Log In, troubleshooting, and Sign Up controls.\n  Brand: PayPal\n  Primary button: Log In\n  Help link: Having trouble logging in?\n  Secondary button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n图 2  恢复得到的仿冒 PayPal 登录页面\n\n在页面 HTML 源码中搜索 <title> 标签，可定位到 <title>Log in to your PayPal account</title>。因此登录页标题为 Log in to your PayPal account。\n\n[图3 截图] HTML source excerpt showing PayPal account page metadata and script information.\n  Script info: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: [unclear]\n  Meta charset: utf-8\n  Title: Log in to your PayPal account\n  > <!--[endif]-->\n  > <head>\n  > <script info: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: [unclear]\n  > <meta charset=\"utf-8\">\n  > <title>Log in to your PayPal account</title>\n  > <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n\n图 3  HTML 源码中的 <title> 标签\n\n4.3 导出 HTTP 对象并统计 PNG 文件\n\n在菜单中选择 File → Export Objects → HTTP，打开 HTTP 对象列表。该窗口会列出对象所属主机、Content Type、大小与文件名。按 Content Type 检查 image/png 类型条目，即可统计 PNG 图片数量。\n\n[图4 截图] Wireshark HTTP object list showing transferred objects, hosts, content types, sizes, and filenames.\n  Window title: Wireshark: HTTP object list\n  Host: www.paypalaccountsslogin.myddns.com\n  Packet num: 185\n  Content Type: text/html\n  Bytes: 15792\n  Filename: websrc\n  文件名: 6ee06, app.css, coreLayout.css, eightball.css, favicon.ico, global.css, home?cmd=_account-detai, jquery.js, jquery.min.js, logo_paypal_106x27.png, myaccount, pp_favicon_x.ico, sprite_ia.png, summary.css, verifychallenge, webscr?cmd=_login-run&d, websrc\n  > Packet num | Hostname | Content Type | Bytes | Filename\n  > 185 | www.paypalaccountsslogin.myddns.com | text/html | 15792 | websrc\n  > 389 | www.paypalaccountsslogin.myddns.com | application/x-www-form-urlencoded | 175 | verifychallenge\n  > 627 | www.paypalaccountsslogin.myddns.com | application/x-www-form-urlencoded | 1205 | webscr?cmd=_login-run&d\n  > 964 | www.paypalaccountsslogin.myddns.com | image/png | 2787 | logo_paypal_106x27.png\n  > 1182 | www.paypalaccountsslogin.myddns.com | application/javascript | 84245 | jquery.min.js\n  > 1335 | www.paypalaccountsslogin.myddns.com | image/png | 18929 | sprite_ia.png\n  > Help | Save As | Save All | Cancel\n\n图 4  HTTP 对象列表\n\n对象列表中共有 2 个 image/png 条目，分别对应页面所使用的 PNG 图片资源，因此本次 PCAP 中可提取的 PNG 图片数量为 2。\n\n4.4 定位 POST 请求并恢复登录账号与密码\n\n在显示过滤器中输入 http.request.method == \"POST\"，定位表单提交数据包。选择对应请求后，可以展开 HTML Form URL Encoded: application/x-www-form-urlencoded，或者跟踪该 TCP 流直接查看请求体。\n\n[图5 截图] Wireshark packet view and Follow TCP Stream dialog displaying HTTP request and response content.\n  Filter: tcp.stream eq 31\n  Stream request: GET /myaccount/css/eightball.css HTTP/1.1\n  Host: www.paypalaccountsslogin.myddns.com\n  Response status: HTTP/1.1 200 OK\n  Response date: Sat, 29 Jun 2019 00:03:03 GMT\n  Server: Apache\n  Content-Length: 10558\n  Content-Type: text/css\n  > GET /myaccount/css/eightball.css HTTP/1.1\n  > Accept: text/css, */*\n  > Referer: http://www.paypalaccountsslogin.myddns.com/myaccount/6ee06/home?cmd=_account-detai\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Host: www.paypalaccountsslogin.myddns.com\n  > DNT: 1\n  > Connection: Keep-Alive\n  > HTTP/1.1 200 OK\n  > Date: Sat, 29 Jun 2019 00:03:03 GMT\n  > Server: Apache\n  > Content-Length: 10558\n\n图 5  登录表单 POST 请求的 TCP 流\n\n表单中的 login_email 字段值为 ronald.mcdonald@mcdonalds.com，login_password 字段值为 imahappyclown。由于该站点使用 HTTP 明文通信，因此用户提交的邮箱和密码可以直接从抓包中恢复。\n\n[图6 截图] HTTP POST request details showing login form headers, cookies, and URL-encoded submitted fields.\n  Request: POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95fffbc HTTP/1.1\n  Referer: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Host: www.paypalaccountsslogin.myddns.com\n  Content-Length: 1205\n  Cookie-Control: no-cache\n  Response status: HTTP/1.1 200 OK\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95fffbc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Referer: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc\n  > Accept-Language: en-US\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountsslogin.myddns.com\n  > Content-Length: 1205\n  > DNT: 1\n  > Connection: Keep-Alive\n  > Cookie-Control: no-cache\n\n图 6  POST 请求正文中的表单数据\n\n4.5 分析登录后页面并提取“账户受限”文案\n\n继续分析登录 POST 之后的 HTTP 响应与页面请求，对对应会话执行 Follow TCP Stream。在服务器返回的 HTML 源码中搜索 limited 或 account，可定位页面用于诱导用户继续操作的账户受限提示。\n\n[图7 截图] A browser page source view shows HTML/CSS for a PayPal account-limitation notice. A find overlay contains the term \"account\" and highlights matching text.\n  find_text: account\n  CSS_class: overDue\n  highlighted_notice: Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  > <div class=\"row-fluid\">\n  > <style>\n  > div.dotted {\n  > clear: both;\n  > display: block;\n  > width: 100%;\n  > margin: 10px 0px 5px;\n  > border-width: 0px 0px 1px;\n  > border-style: none none dotted;\n  > border-color: -moz-use-text-color -moz-use-text-color #AAA;\n  > <div class=\"overDue\">\n  > Your account will be limited for more than 15 days.\n\n图 7  登录后 HTML 源码中的账户受限提示\n\n页面中出现的完整提示为：Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n\n[图8 截图] A browser displays a PayPal Summary Limited account-notice page. A red box highlights a statement that the account is limited for more than 15 days and cannot withdraw funds.\n  tab_title: PayPal Summary Limited\n  page_heading: Account Limited\n  highlighted_notice: Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  reason_heading: Why is my account access limited?\n  reason: Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  case_ID: PP-003-523-176-805\n  restoration_heading: How can I get my account access restored?\n  button: Resolution Center\n  文件名: 新建%20文本档.HTML\n  > PayPal Summary Limited\n  > Account Limited\n  > PayPal is constantly working to ensure security by regularly screening the accounts in our system.\n  > Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.\n  > Why is my account access limited?\n  > Your account access has been limited for the following reason(s):\n  > Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.\n  > Please take a look at your account information and recent transactions.\n  > (Your case ID for this reason is PP-003-523-176-805.)\n  > How can I get my account access restored?\n  > go to the Resolution Center.\n  > Resolution Center\n\n图 8  导出页面显示的账户受限文案",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "5 分析登录后页面并提取“账户受限”文案",
+      "answer_candidates": [
+        "5 分析登录后页面并提取“账户受限”文案",
+        "1 过滤 HTTP 数据并确定钓鱼站点域名",
+        "1 过滤 HTTP 数据并确定钓鱼站点域名",
+        "2 跟踪会话并核对登录页 HTML 标题",
+        "2 跟踪会话并核对登录页 HTML 标题",
+        "3 导出 HTTP 对象并统计 PNG 文件",
+        "3 导出 HTTP 对象并统计 PNG 文件",
+        "4 定位 POST 请求并恢复登录账号与密码",
+        "4 定位 POST 请求并恢复登录账号与密码",
+        "5 分析登录后页面并提取“账户受限”文案",
+        "5 分析登录后页面并提取“账户受限”文案",
+        "4.1 过滤 HTTP 数据并确定钓鱼站点域名",
+        "4.2 跟踪会话并核对登录页 HTML 标题",
+        "4.3 导出 HTTP 对象并统计 PNG 文件",
+        "4.4 定位 POST 请求并恢复登录账号与密码",
+        "4.5 分析登录后页面并提取“账户受限”文案"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list filtered to HTTP, with the selected request expanded to show HTTP headers.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "Time",
+          "value": "0.268940"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "352"
+        },
+        {
+          "name": "Info",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsslogin.myddns.com"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)",
+        "Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)",
+        "Internet Protocol Version 4, Src: 10.6.29.101, Dst: 116.203.71.114",
+        "Transmission Control Protocol, Src Port: 49239, Dst Port: 80, Seq: 1, Ack: 1, Len: 298",
+        "GET /webapps/b68f0/websrc HTTP/1.1\\r\\n",
+        "Accept: text/html, application/xhtml+xml, */*\\r\\n",
+        "Accept-Language: en-US\\r\\n",
+        "Accept-Encoding: gzip, deflate\\r\\n",
+        "Host: www.paypalaccountsslogin.myddns.com\\r\\n",
+        "DNT: 1\\r\\n",
+        "Connection: Keep-Alive\\r\\n"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "mail_client",
+      "visible_summary": "PayPal login page with empty Email and Password fields, plus Log In, troubleshooting, and Sign Up controls.",
+      "fields": [
+        {
+          "name": "Brand",
+          "value": "PayPal"
+        },
+        {
+          "name": "Email",
+          "value": ""
+        },
+        {
+          "name": "Password",
+          "value": ""
+        },
+        {
+          "name": "Primary button",
+          "value": "Log In"
+        },
+        {
+          "name": "Help link",
+          "value": "Having trouble logging in?"
+        },
+        {
+          "name": "Secondary button",
+          "value": "Sign Up"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal",
+        "Email",
+        "Password",
+        "Log In",
+        "Having trouble logging in?",
+        "Sign Up"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "document_view",
+      "visible_summary": "HTML source excerpt showing PayPal account page metadata and script information.",
+      "fields": [
+        {
+          "name": "Script info",
+          "value": "script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: [unclear]"
+        },
+        {
+          "name": "Meta charset",
+          "value": "utf-8"
+        },
+        {
+          "name": "Title",
+          "value": "Log in to your PayPal account"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<!--[endif]-->",
+        "<head>",
+        "<script info: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: [unclear]",
+        "<meta charset=\"utf-8\">",
+        "<title>Log in to your PayPal account</title>",
+        "<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "protocol_view",
+      "visible_summary": "Wireshark HTTP object list showing transferred objects, hosts, content types, sizes, and filenames.",
+      "fields": [
+        {
+          "name": "Window title",
+          "value": "Wireshark: HTTP object list"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsslogin.myddns.com"
+        },
+        {
+          "name": "Packet num",
+          "value": "185"
+        },
+        {
+          "name": "Content Type",
+          "value": "text/html"
+        },
+        {
+          "name": "Bytes",
+          "value": "15792"
+        },
+        {
+          "name": "Filename",
+          "value": "websrc"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "6ee06",
+        "app.css",
+        "coreLayout.css",
+        "eightball.css",
+        "favicon.ico",
+        "global.css",
+        "home?cmd=_account-detai",
+        "jquery.js",
+        "jquery.min.js",
+        "logo_paypal_106x27.png",
+        "myaccount",
+        "pp_favicon_x.ico",
+        "sprite_ia.png",
+        "summary.css",
+        "verifychallenge",
+        "webscr?cmd=_login-run&d",
+        "websrc"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Packet num | Hostname | Content Type | Bytes | Filename",
+        "185 | www.paypalaccountsslogin.myddns.com | text/html | 15792 | websrc",
+        "389 | www.paypalaccountsslogin.myddns.com | application/x-www-form-urlencoded | 175 | verifychallenge",
+        "627 | www.paypalaccountsslogin.myddns.com | application/x-www-form-urlencoded | 1205 | webscr?cmd=_login-run&d",
+        "964 | www.paypalaccountsslogin.myddns.com | image/png | 2787 | logo_paypal_106x27.png",
+        "1182 | www.paypalaccountsslogin.myddns.com | application/javascript | 84245 | jquery.min.js",
+        "1335 | www.paypalaccountsslogin.myddns.com | image/png | 18929 | sprite_ia.png",
+        "Help | Save As | Save All | Cancel"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "follow_stream",
+      "visible_summary": "Wireshark packet view and Follow TCP Stream dialog displaying HTTP request and response content.",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "tcp.stream eq 31"
+        },
+        {
+          "name": "Stream request",
+          "value": "GET /myaccount/css/eightball.css HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsslogin.myddns.com"
+        },
+        {
+          "name": "Response status",
+          "value": "HTTP/1.1 200 OK"
+        },
+        {
+          "name": "Response date",
+          "value": "Sat, 29 Jun 2019 00:03:03 GMT"
+        },
+        {
+          "name": "Server",
+          "value": "Apache"
+        },
+        {
+          "name": "Content-Length",
+          "value": "10558"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/css"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "GET /myaccount/css/eightball.css HTTP/1.1",
+        "Accept: text/css, */*",
+        "Referer: http://www.paypalaccountsslogin.myddns.com/myaccount/6ee06/home?cmd=_account-detai",
+        "Accept-Language: en-US",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Host: www.paypalaccountsslogin.myddns.com",
+        "DNT: 1",
+        "Connection: Keep-Alive",
+        "HTTP/1.1 200 OK",
+        "Date: Sat, 29 Jun 2019 00:03:03 GMT",
+        "Server: Apache",
+        "Content-Length: 10558"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "follow_stream",
+      "visible_summary": "HTTP POST request details showing login form headers, cookies, and URL-encoded submitted fields.",
+      "fields": [
+        {
+          "name": "Request",
+          "value": "POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95fffbc HTTP/1.1"
+        },
+        {
+          "name": "Referer",
+          "value": "http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountsslogin.myddns.com"
+        },
+        {
+          "name": "Content-Length",
+          "value": "1205"
+        },
+        {
+          "name": "Cookie-Control",
+          "value": "no-cache"
+        },
+        {
+          "name": "Response status",
+          "value": "HTTP/1.1 200 OK"
+        }
+      ],
+      "emails": [
+        "ronald.mcdonald@mcdonalds.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95fffbc HTTP/1.1",
+        "Accept: text/html, application/xhtml+xml, */*",
+        "Referer: http://www.paypalaccountsslogin.myddns.com/webapps/b68f0/websrc",
+        "Accept-Language: en-US",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Content-Type: application/x-www-form-urlencoded",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountsslogin.myddns.com",
+        "Content-Length: 1205",
+        "DNT: 1",
+        "Connection: Keep-Alive",
+        "Cookie-Control: no-cache"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "document_view",
+      "visible_summary": "A browser page source view shows HTML/CSS for a PayPal account-limitation notice. A find overlay contains the term \"account\" and highlights matching text.",
+      "fields": [
+        {
+          "name": "find_text",
+          "value": "account"
+        },
+        {
+          "name": "CSS_class",
+          "value": "overDue"
+        },
+        {
+          "name": "highlighted_notice",
+          "value": "Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds."
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<div class=\"row-fluid\">",
+        "<style>",
+        "div.dotted {",
+        "clear: both;",
+        "display: block;",
+        "width: 100%;",
+        "margin: 10px 0px 5px;",
+        "border-width: 0px 0px 1px;",
+        "border-style: none none dotted;",
+        "border-color: -moz-use-text-color -moz-use-text-color #AAA;",
+        "<div class=\"overDue\">",
+        "Your account will be limited for more than 15 days."
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "document_view",
+      "visible_summary": "A browser displays a PayPal Summary Limited account-notice page. A red box highlights a statement that the account is limited for more than 15 days and cannot withdraw funds.",
+      "fields": [
+        {
+          "name": "tab_title",
+          "value": "PayPal Summary Limited"
+        },
+        {
+          "name": "page_heading",
+          "value": "Account Limited"
+        },
+        {
+          "name": "highlighted_notice",
+          "value": "Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds."
+        },
+        {
+          "name": "reason_heading",
+          "value": "Why is my account access limited?"
+        },
+        {
+          "name": "reason",
+          "value": "Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission."
+        },
+        {
+          "name": "case_ID",
+          "value": "PP-003-523-176-805"
+        },
+        {
+          "name": "restoration_heading",
+          "value": "How can I get my account access restored?"
+        },
+        {
+          "name": "button",
+          "value": "Resolution Center"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "新建%20文本档.HTML"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal Summary Limited",
+        "Account Limited",
+        "PayPal is constantly working to ensure security by regularly screening the accounts in our system.",
+        "Your account will be limited for more than 15 days. It will continue to be limited and you now do not have the ability to withdraw funds.",
+        "Why is my account access limited?",
+        "Your account access has been limited for the following reason(s):",
+        "Jun, 2019: We want to check with you to make sure that no one has logged in to your account without your permission.",
+        "Please take a look at your account information and recent transactions.",
+        "(Your case ID for this reason is PP-003-523-176-805.)",
+        "How can I get my account access restored?",
+        "go to the Resolution Center.",
+        "Resolution Center"
+      ]
+    }
+  ]
+}

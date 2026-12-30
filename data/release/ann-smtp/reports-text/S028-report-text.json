@@ -1,0 +1,789 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S028",
+  "student_name": "S028",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n第四次实验报告\n姓名        S028\n学号       S028\n2025年7月7日\n基于Wireshark的网络数据流逆向实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n实验要求：\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n实验环境：\nWireshark、逃逸事件.pcap\n三、实验任务\n1利用wireshark工具，分析pcap文件，获取文件中的有效信息（邮件地址、邮箱口令、附件中的信息等），学会将base64进行解码\n2结合实验做扩展思考，分析实验\n四、实验过程（邮件地址，邮箱口令，附件，smtp\\base64，以邮件的形式打开）\n（一）利用wireshark打开逃逸事件.pcap文件\n（二）分析SMTP协议流\n过滤出smtp协议流如下所示\n分析如下：\n第一个邮件：\n（1）建立会话\nSMTP命令：EHLO，用于建立客户端与SMTP服务器的连接，在此基础上，双方进行友好的问候。\nFrame 56（Time:82.988997）\n操作：服务器（64.12.102.142）向客户端（192.168.1.159）返回 220 响应\n内容：220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n含义：SMTP 服务器宣告就绪（状态码 220），标识自身为 AOL 的邮件服务器，带时间戳，允许客户端开始交互。\n②Frame 57（Time:82.998439）\n操作：客户端发送 EHLO 命令\n内容：EHLO annlaptop\n含义：客户端（主机名 annlaptop）向服务器发起扩展 SMTP 握手，宣告身份并协商支持的功能（如认证方式、扩展命令）。\n（2）身份认证（登录邮箱）\n①Frame 59（Time:83.107523）\n操作：服务器回应 EHLO，告知支持的认证方式\n内容：250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…\n含义：服务器确认支持 LOGIN/PLAIN 等认证方式，客户端选择 LOGIN 流程。\nFrame 60（Time:83.109678）\n操作：客户端发起 AUTH LOGIN\n内容：AUTH LOGIN\n含义：客户端请求用 LOGIN 方式认证，服务器将后续要求输入用户名/密码。\nFrame 62（Time:83.220242）\n操作：服务器要求输入用户名（Base64 编码提示）\n内容：334 VXNlcm5hbWU6（Base64 解码为 Username:）\n含义：服务器响应 334，要求客户端用 Base64 编码发送用户名。\nFrame 63（Time:83.221008）\n操作：客户端发送 Base64 编码的用户名\n内容：User: c25lYWt5ZzMza0Bhb2wuY29t（实际是 Base64 编码值，解码为sneakyg33k@aol.com）\n含义：客户端按要求编码并发送用户名，服务器接收后验证格式。\nFrame 65（Time:83.331953）\n操作：服务器要求输入密码（Base64 编码提示）\n内容：334 UGFzc3dvcmQ6（Base64 解码为 Password:）\n含义：服务器继续响应 334，要求客户端用 Base64 编码发送密码。\nFrame 66（Time:83.331953）\n操作：客户端发送 Base64 编码的密码\n内容：Pass: NTU4cjAwbHo=（实际是 Base64 编码值，解码为558r00lz）\n含义：客户端编码并发送密码，服务器验证用户名 + 密码是否匹配。\nFrame 68（Time:83.462637）\n操作：服务器返回认证结果\n内容：235 AUTHENTICATION SUCCESSFUL\n含义：状态码 235 表示认证成功，客户端可进入发信流程。\n（3）发送邮件信封（发件人和收件人）\n①Frame 69（Time:83.465436）\n操作：客户端发送 MAIL FROM 命令\n内容：MAIL FROM: <sneakyg33k@aol.com>\n含义：宣告发件人邮箱（sneakyg33k@aol.com），启动邮件发送流程。\n②Frame 71（Time:83.578844）\n操作：服务器回应 MAIL FROM\n内容：250 OK\n含义：状态码 250 表示接受发件人地址，允许继续指定收件人。\n③Frame 72（Time:83.579698）\n操作：客户端发送 RCPT TO 命令\n内容：RCPT TO: <sec558@gmail.com>\n含义：宣告收件人邮箱（sec558@gmail.com），服务器验证是否可投递。\n④Frame 74（Time:83.697311）\n操作：服务器回应 RCPT TO\n内容：250 OK\n含义：状态码 250 表示接受收件人地址，允许进入邮件内容传输。\n（4）发送邮件内容\n①Frame 75（Time:83.698197）\n操作：客户端发送 DATA 命令\n内容：DATA\n含义：告知服务器即将发送邮件正文，服务器准备接收内容。\n②Frame 77（Time:83.808024）\n操作：服务器回应 DATA，提示结束符\n内容：354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n含义：状态码 354 表示准备好接收邮件内容，要求客户端以单独一行的 . 作为正文结束标记。\n③Frame 78（Time:83.810602）\n操作：客户端发送邮件正文片段\n内容：DATA fragment, 1348 bytes\n含义：客户端开始发送邮件正文（可能分片段传输），此处为其中一段（1348 字节）。\n④Frame 80（Time:83.811862）\n操作：客户端发送邮件头信息（发件人、主题等）\n内容：from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: lunch next week, (text/plain) (text/html)\n含义：补充邮件头细节（发件人姓名、主题、内容格式），完善邮件元数据。\n⑤Frame 82（Time:84.148651）\n操作：服务器回应正文接收结果\n内容：250 OK\n含义：状态码 250 表示邮件正文接收成功，可进入后续操作（如发送新邮件或退出）。\n（5）关闭会话\n①Frame 83（Time:84.149429）\n操作：客户端发送 QUIT 命令\n内容：QUIT\n含义：客户端告知服务器结束会话，请求断开连接。\n②Frame 85（Time:84.259720）\n操作：服务器回应 QUIT\n内容：221 SERVICE CLOSING CHANNEL\n含义：状态码 221 表示服务器确认关闭连接，会话正式结束。\n第二个邮件分析类似上\n中间均为数据部分\n建立会话\n1. 服务器就绪响应（Frame 116）\n内容：220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n含义：220：SMTP 状态码，标识服务器就绪（Service ready），可接受客户端连接。\ncia-mc07.mx.aol.com：邮件服务器域名（AOL 的 SMTP 服务器）。\nESMTP：扩展 SMTP，支持更多功能（如认证、大附件）。\n时间戳：服务器系统时间（带时区 -0400，西四区），用于邮件传输时序记录。\n2. 客户端 EHLO 握手（Frame 117）\n内容：EHLO annlaptop\n含义：客户端（主机名 annlaptop）向服务器发起扩展握手，宣告自身身份，并协商支持的 SMTP 扩展功能（如认证方式、命令扩展）。\n身份认证\n1. 服务器支持的认证方式（Frame 119）\n内容：250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…\n含义：服务器回应 EHLO，告知客户端支持的认证方式（LOGIN/PLAIN 等），客户端选择 LOGIN 流程。\n2. 客户端发起 AUTH LOGIN（Frame 120）\n内容：AUTH LOGIN\n含义：客户端请求使用 LOGIN 方式认证，服务器将要求依次输入Base64 编码的用户名和密码。\n3. 服务器要求输入用户名（Frame 122）\n内容：334 VXNlcm5hbWU6\n含义：334：SMTP 状态码，要求客户端继续发送数据。\nVXNlcm5hbWU6：Base64 编码，解码后为 Username:，提示客户端发送用户名。\n4. 客户端发送 Base64 用户名（Frame 123）\n内容：User: c25lYWt5ZzMza0Bhb2wuY29t\n含义：客户端将用户名编码为 Base64（c25lYWt5ZzMza0Bhb2wuY29t）并发送，服务器需解码验证,解码为sneakyg33k@aol.com。\n5. 服务器要求输入密码（Frame 125）\n内容：334 UGFzc3dvcmQ6\n含义：334：继续要求客户端发送数据。\nUGFzc3dvcmQ6：Base64 编码，解码后为 Password:，提示客户端发送密码。\n6. 客户端发送 Base64 密码（Frame 126）\n内容：Pass: NTU4cjAwbHo=\n含义：客户端将密码编码为 Base64（NTU4cjAwbHo=）并发送，服务器解码（558r00lz）后验证用户名 + 密码是否匹配。\n7. 认证成功响应（Frame 128）\n内容：235 AUTHENTICATION SUCCESSFUL\n含义：235 状态码表示认证成功，客户端可进入邮件发送流程。\n发送邮件信封（发件人和收件人）\n1. 客户端宣告发件人（Frame 129）\n内容：MAIL FROM: <sneakyg33k@aol.com>\n含义：客户端告知服务器发件人邮箱（sneakyg33k@aol.com），启动邮件发送流程。\n2. 服务器接受发件人（Frame 131）\n内容：250 OK\n含义：250 状态码表示服务器接受发件人地址，允许继续指定收件人。\n3. 客户端宣告收件人（Frame 132）\n内容：RCPT TO: <mistersecretx@aol.com>\n含义：客户端告知服务器收件人邮箱（mistersecretx@aol.com），服务器验证是否可投递。\n4. 服务器接受收件人（Frame 134）\n内容：250 OK\n含义：250 状态码表示服务器接受收件人地址，允许进入邮件正文传输阶段。\n发送邮件内容（邮件正文和附件）\n1.客户端发起 DATA 传输（Frame 135）\n内容：DATA\n含义：客户端告知服务器即将发送邮件正文，服务器准备接收内容。\n2. 服务器响应 DATA 请求（Frame 137）\n内容：354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n含义：354：状态码表示服务器已准备好接收邮件正文。\n要求客户端以单独一行的 . 作为正文结束标记。\n3.客户端发送邮件正文片段（Frames 138-551）\n内容：多帧显示 DATA fragment, 1460 bytes（或 892 bytes），表示邮件正文分片段传输（因正文较大，需拆分为多个 TCP 包）。\n含义：客户端发送邮件正文内容（含邮件头、正文、附件等），服务器逐段接收并拼接。\n4.邮件头补充（Frame 557）\n内容：from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: rendezvous, (text/plain) (text/html)\n含义：补充邮件头细节：\n发件人姓名：Ann Dercover\n主题：rendezvous\n内容格式：支持 text/plain（纯文本）和 text/html（网页格式）。\n5. 服务器确认正文接收（Frame 563）\n内容：250 OK\n含义：250 状态码表示服务器成功接收邮件正文，邮件已进入投递队列（或待转发）。\n关闭会话\n1. 客户端发起 QUIT（Frame 564）\n内容：QUIT\n含义：客户端告知服务器结束会话，请求断开连接。\n2. 服务器响应 QUIT（Frame 566）\n内容：221 SERVICE CLOSING CHANNEL\n含义：221 状态码表示服务器确认关闭连接，SMTP 会话正式结束。\n（三）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n①第一个邮件的\n②第二个邮件的\n（四）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n①第一个邮件的\n②第二个邮件的\n文档中的内容如下：\n（五）完成邮件信息重建，并回答上述问题。\n第一个邮件内容为Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n第二个邮件为一个文档secretrendezvous.docx和内容Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n综上，实验结果为\n（1）Ann 的电邮地址是sneakyg33k@aol.com\n（2）Ann 邮箱口令是558r00lz\n（3）Ann 秘密爱人的电邮地址是 mistersecretx@aol.com\n（4）Ann 告诉她爱人携带fake passport（伪冒护照）和a bathing suit（一套泳衣）\n（5）Ann 发送给她爱人的附件名称是secretrendezvous.docx\n（6）Ann 发送给她爱人的附件的 md5 哈希值如下：\n（7）他们约会地点在哪个国家、哪个城市？\n国家：墨西哥（Mexico）\n城市：普拉亚德尔卡曼（Playa del Carmen）\n（8）嵌入在文档中的图片的 md5 哈希值如下：",
+  "fused_document_text": "四、实验过程（邮件地址，邮箱口令，附件，smtp\\base64，以邮件的形式打开）\n\n（一）利用wireshark打开逃逸事件.pcap文件\n\n[图1 截图] Wireshark 主界面，标题栏显示“逃逸事件.pcap”，未应用显示过滤器，列出第55-78号分组，含 TCP ACK、SMTP banner、EHLO、AUTH LOGIN、Base64 用户名/口令、MAIL FROM、RCPT TO、DATA 起始等帧。\n  Title: 逃逸事件.pcap\n  Filter Bar: 应用显示过滤器 ... <Ctrl-/>\n  Columns: Time, No., Source, Destination, Protocol, Length, Info\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, AUTH LOGIN, AUTH=LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 55 192.168.1.159 -> 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 56 64.12.102.142 -> 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 192.168.1.159 -> 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 64.12.102.142 -> 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 60 192.168.1.159 -> 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 62 64.12.102.142 -> 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 192.168.1.159 -> 64.12.102.142 SMTP 80 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 65 64.12.102.142 -> 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 192.168.1.159 -> 64.12.102.142 SMTP 68 C: Pass: NTU4c jAwbHo=\n  > 68 64.12.102.142 -> 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 192.168.1.159 -> 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 192.168.1.159 -> 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n\n（二）分析SMTP协议流\n\n过滤出smtp协议流如下所示\n\n[图2 截图] Wireshark 列表视图，应用显示过滤器“smtp”后只剩 SMTP 分支（第56-78号），底部状态栏显示 Frame 56 的封装信息，邮件主题为“lunch next week”。\n  Filter: smtp\n  Status Bar: Frame 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Encapsulation: Ethernet (1)\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 56 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 C: EHLO annlaptop\n  > 59 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 60 C: AUTH LOGIN\n  > 62 S: 334 VXNlcm5hbWU6\n  > 63 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 65 S: 334 UGFzc3dvcmQ6\n  > 66 C: Pass: NTU4c jAwbHo=\n  > 68 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 C: RCPT TO: <sec558@gmail.com>\n  > 75 C: DATA\n\n分析如下：\n\n第一个邮件：\n\n[图3 截图] Wireshark 列表视图，过滤器为“smtp”，第66号 AUTH Password 帧被高亮选中，邮件收发过程完整，包含 MAIL FROM、RCPT TO、DATA、QUIT、SERVICE CLOSING CHANNEL。\n  Filter: smtp\n  Selected Frame: 66\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO\n  > 56 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 C: EHLO annlaptop\n  > 59 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 60 C: AUTH LOGIN\n  > 62 S: 334 VXNlcm5hbWU6\n  > 63 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 65 S: 334 UGFzc3dvcmQ6\n  > 66 C: Pass: NTU4c jAwbHo=\n  > 68 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 S: 250 OK\n  > 72 C: RCPT TO: <sec558@gmail.com>\n\n（1）建立会话\n\nSMTP命令：EHLO，用于建立客户端与SMTP服务器的连接，在此基础上，双方进行友好的问候。\n\nFrame 56（Time:82.988997）\n\n操作：服务器（64.12.102.142）向客户端（192.168.1.159）返回 220 响应\n\n内容：220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n\n含义：SMTP 服务器宣告就绪（状态码 220），标识自身为 AOL 的邮件服务器，带时间戳，允许客户端开始交互。\n\n②Frame 57（Time:82.998439）\n\n操作：客户端发送 EHLO 命令\n\n内容：EHLO annlaptop\n\n含义：客户端（主机名 annlaptop）向服务器发起扩展 SMTP 握手，宣告身份并协商支持的功能（如认证方式、扩展命令）。\n\n（2）身份认证（登录邮箱）\n\n①Frame 59（Time:83.107523）\n\n操作：服务器回应 EHLO，告知支持的认证方式\n\n内容：250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…\n\n含义：服务器确认支持 LOGIN/PLAIN 等认证方式，客户端选择 LOGIN 流程。\n\nFrame 60（Time:83.109678）\n\n操作：客户端发起 AUTH LOGIN\n\n内容：AUTH LOGIN\n\n含义：客户端请求用 LOGIN 方式认证，服务器将后续要求输入用户名/密码。\n\nFrame 62（Time:83.220242）\n\n操作：服务器要求输入用户名（Base64 编码提示）\n\n内容：334 VXNlcm5hbWU6（Base64 解码为 Username:）\n\n含义：服务器响应 334，要求客户端用 Base64 编码发送用户名。\n\nFrame 63（Time:83.221008）\n\n操作：客户端发送 Base64 编码的用户名\n\n内容：User: c25lYWt5ZzMza0Bhb2wuY29t（实际是 Base64 编码值，解码为sneakyg33k@aol.com）\n\n含义：客户端按要求编码并发送用户名，服务器接收后验证格式。\n\nFrame 65（Time:83.331953）\n\n操作：服务器要求输入密码（Base64 编码提示）\n\n内容：334 UGFzc3dvcmQ6（Base64 解码为 Password:）\n\n含义：服务器继续响应 334，要求客户端用 Base64 编码发送密码。\n\nFrame 66（Time:83.331953）\n\n操作：客户端发送 Base64 编码的密码\n\n内容：Pass: NTU4cjAwbHo=（实际是 Base64 编码值，解码为558r00lz）\n\n含义：客户端编码并发送密码，服务器验证用户名 + 密码是否匹配。\n\nFrame 68（Time:83.462637）\n\n操作：服务器返回认证结果\n\n内容：235 AUTHENTICATION SUCCESSFUL\n\n含义：状态码 235 表示认证成功，客户端可进入发信流程。\n\n（3）发送邮件信封（发件人和收件人）\n\n①Frame 69（Time:83.465436）\n\n操作：客户端发送 MAIL FROM 命令\n\n内容：MAIL FROM: <sneakyg33k@aol.com>\n\n含义：宣告发件人邮箱（sneakyg33k@aol.com），启动邮件发送流程。\n\n②Frame 71（Time:83.578844）\n\n操作：服务器回应 MAIL FROM\n\n内容：250 OK\n\n含义：状态码 250 表示接受发件人地址，允许继续指定收件人。\n\n③Frame 72（Time:83.579698）\n\n操作：客户端发送 RCPT TO 命令\n\n内容：RCPT TO: <sec558@gmail.com>\n\n含义：宣告收件人邮箱（sec558@gmail.com），服务器验证是否可投递。\n\n④Frame 74（Time:83.697311）\n\n操作：服务器回应 RCPT TO\n\n内容：250 OK\n\n含义：状态码 250 表示接受收件人地址，允许进入邮件内容传输。\n\n（4）发送邮件内容\n\n①Frame 75（Time:83.698197）\n\n操作：客户端发送 DATA 命令\n\n内容：DATA\n\n含义：告知服务器即将发送邮件正文，服务器准备接收内容。\n\n②Frame 77（Time:83.808024）\n\n操作：服务器回应 DATA，提示结束符\n\n内容：354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n含义：状态码 354 表示准备好接收邮件内容，要求客户端以单独一行的 . 作为正文结束标记。\n\n③Frame 78（Time:83.810602）\n\n操作：客户端发送邮件正文片段\n\n内容：DATA fragment, 1348 bytes\n\n含义：客户端开始发送邮件正文（可能分片段传输），此处为其中一段（1348 字节）。\n\n④Frame 80（Time:83.811862）\n\n操作：客户端发送邮件头信息（发件人、主题等）\n\n内容：from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: lunch next week, (text/plain) (text/html)\n\n含义：补充邮件头细节（发件人姓名、主题、内容格式），完善邮件元数据。\n\n⑤Frame 82（Time:84.148651）\n\n操作：服务器回应正文接收结果\n\n内容：250 OK\n\n含义：状态码 250 表示邮件正文接收成功，可进入后续操作（如发送新邮件或退出）。\n\n（5）关闭会话\n\n①Frame 83（Time:84.149429）\n\n操作：客户端发送 QUIT 命令\n\n内容：QUIT\n\n含义：客户端告知服务器结束会话，请求断开连接。\n\n②Frame 85（Time:84.259720）\n\n操作：服务器回应 QUIT\n\n内容：221 SERVICE CLOSING CHANNEL\n\n含义：状态码 221 表示服务器确认关闭连接，会话正式结束。\n\n第二个邮件分析类似上\n\n[图4 截图] Wireshark 列表视图，过滤器为“smtp”，显示第二个 SMTP 会话（cia-mc07），第120号 AUTH LOGIN 被高亮；AUTH 完成后发送至 mistersecretx@aol.com，DATA 被分成多片 1460/892 字节。\n  Filter: smtp\n  Selected Frame: 120\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 116 S: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > 117 C: EHLO annlaptop\n  > 119 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 120 C: AUTH LOGIN\n  > 122 S: 334 VXNlcm5hbWU6\n  > 123 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 125 S: 334 UGFzc3dvcmQ6\n  > 126 C: Pass: NTU4c jAwbHo=\n  > 128 S: 235 AUTHENTICATION SUCCESSFUL\n  > 129 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 132 C: RCPT TO: <mistersecretx@aol.com>\n  > 134 S: 250 OK\n\n中间均为数据部分\n\n[图5 截图] Wireshark 列表视图，过滤器为“smtp”，DATA 片段继续，附件邮件（第557帧）主题为“rendezvous”，最后服务器返回 250 OK，客户端 QUIT，服务端 221 SERVICE CLOSING CHANNEL。\n  Filter: smtp\n  Selected Frame: 540\n  邮箱: sneakyg33k@aol.com\n  SMTP: DATA, QUIT\n  > 492 C: DATA fragment, 1460 bytes\n  > 493 C: DATA fragment, 892 bytes\n  > 500 C: DATA fragment, 1460 bytes\n  > 505 C: DATA fragment, 892 bytes\n  > 540 C: DATA fragment, 1460 bytes\n  > 541 C: DATA fragment, 892 bytes\n  > 551 C: DATA fragment, 1460 bytes\n  > 557 from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: rendezvous, (text/plain) (text/html)\n  > 563 S: 250 OK\n  > 564 C: QUIT\n  > 566 S: 221 SERVICE CLOSING CHANNEL\n\n建立会话\n\n1. 服务器就绪响应（Frame 116）\n\n内容：220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n\n含义：220：SMTP 状态码，标识服务器就绪（Service ready），可接受客户端连接。\n\ncia-mc07.mx.aol.com：邮件服务器域名（AOL 的 SMTP 服务器）。\n\nESMTP：扩展 SMTP，支持更多功能（如认证、大附件）。\n\n时间戳：服务器系统时间（带时区 -0400，西四区），用于邮件传输时序记录。\n\n2. 客户端 EHLO 握手（Frame 117）\n\n内容：EHLO annlaptop\n\n含义：客户端（主机名 annlaptop）向服务器发起扩展握手，宣告自身身份，并协商支持的 SMTP 扩展功能（如认证方式、命令扩展）。\n\n身份认证\n\n1. 服务器支持的认证方式（Frame 119）\n\n内容：250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…\n\n含义：服务器回应 EHLO，告知客户端支持的认证方式（LOGIN/PLAIN 等），客户端选择 LOGIN 流程。\n\n2. 客户端发起 AUTH LOGIN（Frame 120）\n\n内容：AUTH LOGIN\n\n含义：客户端请求使用 LOGIN 方式认证，服务器将要求依次输入Base64 编码的用户名和密码。\n\n3. 服务器要求输入用户名（Frame 122）\n\n内容：334 VXNlcm5hbWU6\n\n含义：334：SMTP 状态码，要求客户端继续发送数据。\n\nVXNlcm5hbWU6：Base64 编码，解码后为 Username:，提示客户端发送用户名。\n\n4. 客户端发送 Base64 用户名（Frame 123）\n\n内容：User: c25lYWt5ZzMza0Bhb2wuY29t\n\n含义：客户端将用户名编码为 Base64（c25lYWt5ZzMza0Bhb2wuY29t）并发送，服务器需解码验证,解码为sneakyg33k@aol.com。\n\n5. 服务器要求输入密码（Frame 125）\n\n内容：334 UGFzc3dvcmQ6\n\n含义：334：继续要求客户端发送数据。\n\nUGFzc3dvcmQ6：Base64 编码，解码后为 Password:，提示客户端发送密码。\n\n6. 客户端发送 Base64 密码（Frame 126）\n\n内容：Pass: NTU4cjAwbHo=\n\n含义：客户端将密码编码为 Base64（NTU4cjAwbHo=）并发送，服务器解码（558r00lz）后验证用户名 + 密码是否匹配。\n\n7. 认证成功响应（Frame 128）\n\n内容：235 AUTHENTICATION SUCCESSFUL\n\n含义：235 状态码表示认证成功，客户端可进入邮件发送流程。\n\n发送邮件信封（发件人和收件人）\n\n1. 客户端宣告发件人（Frame 129）\n\n内容：MAIL FROM: <sneakyg33k@aol.com>\n\n含义：客户端告知服务器发件人邮箱（sneakyg33k@aol.com），启动邮件发送流程。\n\n2. 服务器接受发件人（Frame 131）\n\n内容：250 OK\n\n含义：250 状态码表示服务器接受发件人地址，允许继续指定收件人。\n\n3. 客户端宣告收件人（Frame 132）\n\n内容：RCPT TO: <mistersecretx@aol.com>\n\n含义：客户端告知服务器收件人邮箱（mistersecretx@aol.com），服务器验证是否可投递。\n\n4. 服务器接受收件人（Frame 134）\n\n内容：250 OK\n\n含义：250 状态码表示服务器接受收件人地址，允许进入邮件正文传输阶段。\n\n发送邮件内容（邮件正文和附件）\n\n1.客户端发起 DATA 传输（Frame 135）\n\n内容：DATA\n\n含义：客户端告知服务器即将发送邮件正文，服务器准备接收内容。\n\n2. 服务器响应 DATA 请求（Frame 137）\n\n内容：354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n含义：354：状态码表示服务器已准备好接收邮件正文。\n\n要求客户端以单独一行的 . 作为正文结束标记。\n\n3.客户端发送邮件正文片段（Frames 138-551）\n\n内容：多帧显示 DATA fragment, 1460 bytes（或 892 bytes），表示邮件正文分片段传输（因正文较大，需拆分为多个 TCP 包）。\n\n含义：客户端发送邮件正文内容（含邮件头、正文、附件等），服务器逐段接收并拼接。\n\n4.邮件头补充（Frame 557）\n\n内容：from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: rendezvous, (text/plain) (text/html)\n\n含义：补充邮件头细节：\n\n发件人姓名：Ann Dercover\n\n主题：rendezvous\n\n内容格式：支持 text/plain（纯文本）和 text/html（网页格式）。\n\n5. 服务器确认正文接收（Frame 563）\n\n内容：250 OK\n\n含义：250 状态码表示服务器成功接收邮件正文，邮件已进入投递队列（或待转发）。\n\n关闭会话\n\n1. 客户端发起 QUIT（Frame 564）\n\n内容：QUIT\n\n含义：客户端告知服务器结束会话，请求断开连接。\n\n2. 服务器响应 QUIT（Frame 566）\n\n内容：221 SERVICE CLOSING CHANNEL\n\n含义：221 状态码表示服务器确认关闭连接，SMTP 会话正式结束。\n\n（三）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n①第一个邮件的\n\n[图6 截图] Wireshark 追踪 TCP 流窗口，标题“追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap”，以 ASCII 显示第一个 SMTP 会话全貌，含 EHLO 扩展列表、AUTH LOGIN、Base64 用户名/口令、邮件头部。\n  Title: Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap\n  Show data as: ASCII\n  Stream: 整个对话 (2002 bytes)\n  Stream index: 流 0\n  Status: 分组 59; 10 客户端 分组, 10 服务器 分组, 19 turn(s). 点击选择.\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n②第二个邮件的\n\n[图7 截图] Wireshark 追踪 TCP 流 (tcp.stream eq 1) 的 ASCII 对话窗口，显示 逃逸事件.pcap 中 SMTP 会话全过程：服务器 EHELO 响应、AUTH LOGIN 认证、Base64 用户名/口令、MAIL FROM/RCPT TO 及邮件 DATA 头。\n  窗口标题: Wireshark · 追踪 TCP 流 (tcp.stream eq 1) · 逃逸事件.pcap\n  服务器横幅: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  客户端: EHLO annlaptop\n  服务器EHELO响应: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  认证机制: 250-AUTH=LOGIN PLAIN XAOL-UAS-MB / 250-AUTH LOGIN PLAIN XAOL-UAS-MB / 250-STARTTLS / 250-CHUNKING / 250-BINARYMIME / 250-X-AOL-FWD-BY-REF / 250-X-AOL-DIV_TAG / 250-X-AOL-OUTBOX-COPY / 250 HELP\n  AUTH LOGIN 用户名Base64: 334 VXNlcm5hbWU6 / c251Ywt5ZzMza0Bhb2wuY29t\n  AUTH LOGIN 口令Base64: 334 UGFzc3dvcmQ6 / NTU4cjAwbHo=\n  认证结果: 235 AUTHENTICATION SUCCESSFUL\n  Message-ID: <001101ca49ae5e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecrettx@aol.com>\n  Subject: rendezvous\n  状态栏: 217 客户端 分组, 10 服务器 分组, 18 turn(s).\n  Show data as: ASCII\n  流编号: 流 1\n  邮箱: mistersecrettx@aol.com, sneakyg33k@aol.com\n  文件名: 逃逸事件.pcap\n  SMTP: AUTH LOGIN, AUTH LOGIN (Base64 password), AUTH LOGIN (Base64 username), AUTH LOGIN PLAIN XAOL-UAS-MB, AUTH=LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO, MAIL FROM, RCPT TO, STARTTLS\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c251Ywt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n\n（四）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n①第一个邮件的\n\n[图8 截图] Outlook 邮件阅读窗口，显示主题为\"lunch next week\"的邮件，由 Ann Dercover (sneakyg33k@aol.com) 发送给 sec558@gmail.com，正文为拒绝午餐的简短回复。\n  邮件标题: lunch next week\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周六 2009-10-10 21:35\n  邮件正文: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009-10-10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > 答复\n  > 转发\n\n②第二个邮件的\n\n[图9 截图] Outlook 邮件阅读窗口，显示主题为\"rendezvous\"的邮件，附件 secretrendezvous.docx (203 KB)，由 Ann Dercover 发给 mistersecrettx@aol.com，正文提到带假护照、泳衣及地址附件。\n  邮件标题: rendezvous\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecrettx@aol.com\n  日期: 周六 2009-10-10 21:38\n  附件: secretrendezvous.docx  203 KB\n  邮件正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecrettx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecrettx@aol.com\n  > 周六 2009-10-10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n文档中的内容如下：\n\n[图10 截图] Word 文档视图显示 secretrendezvous.docx 内容：含一句约会说明文字及一张 Google Maps 截图，定位到墨西哥 Playa del Carmen 的一处地点（包含地址与联系方式）。\n  Word 标题栏: secretrendezvo... · 已保存\n  文档正文: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地图控件: More... / Map / Satellite / Terrain\n  地图标注: Playa del Carmen\n  评分: ★★★★☆  36 reviews · more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  状态栏: 第 1 页，共 1 页  16 个字  100%\n  文件名: secretrendezvous.docx\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★★☆  36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send\n\n（五）完成邮件信息重建，并回答上述问题。\n\n第一个邮件内容为Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n第二个邮件为一个文档secretrendezvous.docx和内容Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n综上，实验结果为\n\n（1）Ann 的电邮地址是sneakyg33k@aol.com\n\n（2）Ann 邮箱口令是558r00lz\n\n（3）Ann 秘密爱人的电邮地址是 mistersecretx@aol.com\n\n（4）Ann 告诉她爱人携带fake passport（伪冒护照）和a bathing suit（一套泳衣）\n\n（5）Ann 发送给她爱人的附件名称是secretrendezvous.docx\n\n（6）Ann 发送给她爱人的附件的 md5 哈希值如下：\n\n[图11 截图] Windows 命令提示符下执行 certutil -hashfile 命令，对 secretrendezvous.docx 计算 MD5 哈希并显示结果。\n  命令: certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5\n  MD5 哈希: 9e423e11db88f01bbff81172839e1923\n  提示信息: MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：\n  完成信息: CertUtil: -hashfile 命令成功完成。\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > C:\\Users\\86184>certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n国家：墨西哥（Mexico）\n\n城市：普拉亚德尔卡曼（Playa del Carmen）\n\n（8）嵌入在文档中的图片的 md5 哈希值如下：\n\n[图12 截图] Windows 命令提示符下执行 certutil -hashfile 命令，对 D:\\2023-02\\tupian.png 计算 MD5 哈希并显示结果。\n  命令: certutil -hashfile D:\\2023-02\\tupian.png MD5\n  MD5 哈希: d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  提示信息: MD5 的 D:\\2023-02\\tupian.png 哈希：\n  完成信息: CertUtil: -hashfile 命令成功完成。\n  MD5: d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  文件名: tupian.png\n  > C:\\Users\\86184>certutil -hashfile D:\\2023-02\\tupian.png MD5\n  > MD5 的 D:\\2023-02\\tupian.png 哈希：\n  > d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  > CertUtil: -hashfile 命令成功完成。",
+  "process_section_text": "四、实验过程（邮件地址，邮箱口令，附件，smtp\\base64，以邮件的形式打开）\n\n（一）利用wireshark打开逃逸事件.pcap文件\n\n[图1 截图] Wireshark 主界面，标题栏显示“逃逸事件.pcap”，未应用显示过滤器，列出第55-78号分组，含 TCP ACK、SMTP banner、EHLO、AUTH LOGIN、Base64 用户名/口令、MAIL FROM、RCPT TO、DATA 起始等帧。\n  Title: 逃逸事件.pcap\n  Filter Bar: 应用显示过滤器 ... <Ctrl-/>\n  Columns: Time, No., Source, Destination, Protocol, Length, Info\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, AUTH LOGIN, AUTH=LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 55 192.168.1.159 -> 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 56 64.12.102.142 -> 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 192.168.1.159 -> 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 64.12.102.142 -> 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 60 192.168.1.159 -> 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 62 64.12.102.142 -> 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6\n  > 63 192.168.1.159 -> 64.12.102.142 SMTP 80 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 65 64.12.102.142 -> 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6\n  > 66 192.168.1.159 -> 64.12.102.142 SMTP 68 C: Pass: NTU4c jAwbHo=\n  > 68 64.12.102.142 -> 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 192.168.1.159 -> 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 192.168.1.159 -> 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>\n\n（二）分析SMTP协议流\n\n过滤出smtp协议流如下所示\n\n[图2 截图] Wireshark 列表视图，应用显示过滤器“smtp”后只剩 SMTP 分支（第56-78号），底部状态栏显示 Frame 56 的封装信息，邮件主题为“lunch next week”。\n  Filter: smtp\n  Status Bar: Frame 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)\n  Encapsulation: Ethernet (1)\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 56 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 C: EHLO annlaptop\n  > 59 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 60 C: AUTH LOGIN\n  > 62 S: 334 VXNlcm5hbWU6\n  > 63 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 65 S: 334 UGFzc3dvcmQ6\n  > 66 C: Pass: NTU4c jAwbHo=\n  > 68 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 C: RCPT TO: <sec558@gmail.com>\n  > 75 C: DATA\n\n分析如下：\n\n第一个邮件：\n\n[图3 截图] Wireshark 列表视图，过滤器为“smtp”，第66号 AUTH Password 帧被高亮选中，邮件收发过程完整，包含 MAIL FROM、RCPT TO、DATA、QUIT、SERVICE CLOSING CHANNEL。\n  Filter: smtp\n  Selected Frame: 66\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, QUIT, RCPT TO\n  > 56 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 C: EHLO annlaptop\n  > 59 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 60 C: AUTH LOGIN\n  > 62 S: 334 VXNlcm5hbWU6\n  > 63 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 65 S: 334 UGFzc3dvcmQ6\n  > 66 C: Pass: NTU4c jAwbHo=\n  > 68 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 S: 250 OK\n  > 72 C: RCPT TO: <sec558@gmail.com>\n\n（1）建立会话\n\nSMTP命令：EHLO，用于建立客户端与SMTP服务器的连接，在此基础上，双方进行友好的问候。\n\nFrame 56（Time:82.988997）\n\n操作：服务器（64.12.102.142）向客户端（192.168.1.159）返回 220 响应\n\n内容：220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n\n含义：SMTP 服务器宣告就绪（状态码 220），标识自身为 AOL 的邮件服务器，带时间戳，允许客户端开始交互。\n\n②Frame 57（Time:82.998439）\n\n操作：客户端发送 EHLO 命令\n\n内容：EHLO annlaptop\n\n含义：客户端（主机名 annlaptop）向服务器发起扩展 SMTP 握手，宣告身份并协商支持的功能（如认证方式、扩展命令）。\n\n（2）身份认证（登录邮箱）\n\n①Frame 59（Time:83.107523）\n\n操作：服务器回应 EHLO，告知支持的认证方式\n\n内容：250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…\n\n含义：服务器确认支持 LOGIN/PLAIN 等认证方式，客户端选择 LOGIN 流程。\n\nFrame 60（Time:83.109678）\n\n操作：客户端发起 AUTH LOGIN\n\n内容：AUTH LOGIN\n\n含义：客户端请求用 LOGIN 方式认证，服务器将后续要求输入用户名/密码。\n\nFrame 62（Time:83.220242）\n\n操作：服务器要求输入用户名（Base64 编码提示）\n\n内容：334 VXNlcm5hbWU6（Base64 解码为 Username:）\n\n含义：服务器响应 334，要求客户端用 Base64 编码发送用户名。\n\nFrame 63（Time:83.221008）\n\n操作：客户端发送 Base64 编码的用户名\n\n内容：User: c25lYWt5ZzMza0Bhb2wuY29t（实际是 Base64 编码值，解码为sneakyg33k@aol.com）\n\n含义：客户端按要求编码并发送用户名，服务器接收后验证格式。\n\nFrame 65（Time:83.331953）\n\n操作：服务器要求输入密码（Base64 编码提示）\n\n内容：334 UGFzc3dvcmQ6（Base64 解码为 Password:）\n\n含义：服务器继续响应 334，要求客户端用 Base64 编码发送密码。\n\nFrame 66（Time:83.331953）\n\n操作：客户端发送 Base64 编码的密码\n\n内容：Pass: NTU4cjAwbHo=（实际是 Base64 编码值，解码为558r00lz）\n\n含义：客户端编码并发送密码，服务器验证用户名 + 密码是否匹配。\n\nFrame 68（Time:83.462637）\n\n操作：服务器返回认证结果\n\n内容：235 AUTHENTICATION SUCCESSFUL\n\n含义：状态码 235 表示认证成功，客户端可进入发信流程。\n\n（3）发送邮件信封（发件人和收件人）\n\n①Frame 69（Time:83.465436）\n\n操作：客户端发送 MAIL FROM 命令\n\n内容：MAIL FROM: <sneakyg33k@aol.com>\n\n含义：宣告发件人邮箱（sneakyg33k@aol.com），启动邮件发送流程。\n\n②Frame 71（Time:83.578844）\n\n操作：服务器回应 MAIL FROM\n\n内容：250 OK\n\n含义：状态码 250 表示接受发件人地址，允许继续指定收件人。\n\n③Frame 72（Time:83.579698）\n\n操作：客户端发送 RCPT TO 命令\n\n内容：RCPT TO: <sec558@gmail.com>\n\n含义：宣告收件人邮箱（sec558@gmail.com），服务器验证是否可投递。\n\n④Frame 74（Time:83.697311）\n\n操作：服务器回应 RCPT TO\n\n内容：250 OK\n\n含义：状态码 250 表示接受收件人地址，允许进入邮件内容传输。\n\n（4）发送邮件内容\n\n①Frame 75（Time:83.698197）\n\n操作：客户端发送 DATA 命令\n\n内容：DATA\n\n含义：告知服务器即将发送邮件正文，服务器准备接收内容。\n\n②Frame 77（Time:83.808024）\n\n操作：服务器回应 DATA，提示结束符\n\n内容：354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n含义：状态码 354 表示准备好接收邮件内容，要求客户端以单独一行的 . 作为正文结束标记。\n\n③Frame 78（Time:83.810602）\n\n操作：客户端发送邮件正文片段\n\n内容：DATA fragment, 1348 bytes\n\n含义：客户端开始发送邮件正文（可能分片段传输），此处为其中一段（1348 字节）。\n\n④Frame 80（Time:83.811862）\n\n操作：客户端发送邮件头信息（发件人、主题等）\n\n内容：from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: lunch next week, (text/plain) (text/html)\n\n含义：补充邮件头细节（发件人姓名、主题、内容格式），完善邮件元数据。\n\n⑤Frame 82（Time:84.148651）\n\n操作：服务器回应正文接收结果\n\n内容：250 OK\n\n含义：状态码 250 表示邮件正文接收成功，可进入后续操作（如发送新邮件或退出）。\n\n（5）关闭会话\n\n①Frame 83（Time:84.149429）\n\n操作：客户端发送 QUIT 命令\n\n内容：QUIT\n\n含义：客户端告知服务器结束会话，请求断开连接。\n\n②Frame 85（Time:84.259720）\n\n操作：服务器回应 QUIT\n\n内容：221 SERVICE CLOSING CHANNEL\n\n含义：状态码 221 表示服务器确认关闭连接，会话正式结束。\n\n第二个邮件分析类似上\n\n[图4 截图] Wireshark 列表视图，过滤器为“smtp”，显示第二个 SMTP 会话（cia-mc07），第120号 AUTH LOGIN 被高亮；AUTH 完成后发送至 mistersecretx@aol.com，DATA 被分成多片 1460/892 字节。\n  Filter: smtp\n  Selected Frame: 120\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 116 S: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > 117 C: EHLO annlaptop\n  > 119 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...\n  > 120 C: AUTH LOGIN\n  > 122 S: 334 VXNlcm5hbWU6\n  > 123 C: User: c25lYWt5ZzZMza0Bhb2wuY29t\n  > 125 S: 334 UGFzc3dvcmQ6\n  > 126 C: Pass: NTU4c jAwbHo=\n  > 128 S: 235 AUTHENTICATION SUCCESSFUL\n  > 129 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 132 C: RCPT TO: <mistersecretx@aol.com>\n  > 134 S: 250 OK\n\n中间均为数据部分\n\n[图5 截图] Wireshark 列表视图，过滤器为“smtp”，DATA 片段继续，附件邮件（第557帧）主题为“rendezvous”，最后服务器返回 250 OK，客户端 QUIT，服务端 221 SERVICE CLOSING CHANNEL。\n  Filter: smtp\n  Selected Frame: 540\n  邮箱: sneakyg33k@aol.com\n  SMTP: DATA, QUIT\n  > 492 C: DATA fragment, 1460 bytes\n  > 493 C: DATA fragment, 892 bytes\n  > 500 C: DATA fragment, 1460 bytes\n  > 505 C: DATA fragment, 892 bytes\n  > 540 C: DATA fragment, 1460 bytes\n  > 541 C: DATA fragment, 892 bytes\n  > 551 C: DATA fragment, 1460 bytes\n  > 557 from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: rendezvous, (text/plain) (text/html)\n  > 563 S: 250 OK\n  > 564 C: QUIT\n  > 566 S: 221 SERVICE CLOSING CHANNEL\n\n建立会话\n\n1. 服务器就绪响应（Frame 116）\n\n内容：220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n\n含义：220：SMTP 状态码，标识服务器就绪（Service ready），可接受客户端连接。\n\ncia-mc07.mx.aol.com：邮件服务器域名（AOL 的 SMTP 服务器）。\n\nESMTP：扩展 SMTP，支持更多功能（如认证、大附件）。\n\n时间戳：服务器系统时间（带时区 -0400，西四区），用于邮件传输时序记录。\n\n2. 客户端 EHLO 握手（Frame 117）\n\n内容：EHLO annlaptop\n\n含义：客户端（主机名 annlaptop）向服务器发起扩展握手，宣告自身身份，并协商支持的 SMTP 扩展功能（如认证方式、命令扩展）。\n\n身份认证\n\n1. 服务器支持的认证方式（Frame 119）\n\n内容：250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…\n\n含义：服务器回应 EHLO，告知客户端支持的认证方式（LOGIN/PLAIN 等），客户端选择 LOGIN 流程。\n\n2. 客户端发起 AUTH LOGIN（Frame 120）\n\n内容：AUTH LOGIN\n\n含义：客户端请求使用 LOGIN 方式认证，服务器将要求依次输入Base64 编码的用户名和密码。\n\n3. 服务器要求输入用户名（Frame 122）\n\n内容：334 VXNlcm5hbWU6\n\n含义：334：SMTP 状态码，要求客户端继续发送数据。\n\nVXNlcm5hbWU6：Base64 编码，解码后为 Username:，提示客户端发送用户名。\n\n4. 客户端发送 Base64 用户名（Frame 123）\n\n内容：User: c25lYWt5ZzMza0Bhb2wuY29t\n\n含义：客户端将用户名编码为 Base64（c25lYWt5ZzMza0Bhb2wuY29t）并发送，服务器需解码验证,解码为sneakyg33k@aol.com。\n\n5. 服务器要求输入密码（Frame 125）\n\n内容：334 UGFzc3dvcmQ6\n\n含义：334：继续要求客户端发送数据。\n\nUGFzc3dvcmQ6：Base64 编码，解码后为 Password:，提示客户端发送密码。\n\n6. 客户端发送 Base64 密码（Frame 126）\n\n内容：Pass: NTU4cjAwbHo=\n\n含义：客户端将密码编码为 Base64（NTU4cjAwbHo=）并发送，服务器解码（558r00lz）后验证用户名 + 密码是否匹配。\n\n7. 认证成功响应（Frame 128）\n\n内容：235 AUTHENTICATION SUCCESSFUL\n\n含义：235 状态码表示认证成功，客户端可进入邮件发送流程。\n\n发送邮件信封（发件人和收件人）\n\n1. 客户端宣告发件人（Frame 129）\n\n内容：MAIL FROM: <sneakyg33k@aol.com>\n\n含义：客户端告知服务器发件人邮箱（sneakyg33k@aol.com），启动邮件发送流程。\n\n2. 服务器接受发件人（Frame 131）\n\n内容：250 OK\n\n含义：250 状态码表示服务器接受发件人地址，允许继续指定收件人。\n\n3. 客户端宣告收件人（Frame 132）\n\n内容：RCPT TO: <mistersecretx@aol.com>\n\n含义：客户端告知服务器收件人邮箱（mistersecretx@aol.com），服务器验证是否可投递。\n\n4. 服务器接受收件人（Frame 134）\n\n内容：250 OK\n\n含义：250 状态码表示服务器接受收件人地址，允许进入邮件正文传输阶段。\n\n发送邮件内容（邮件正文和附件）\n\n1.客户端发起 DATA 传输（Frame 135）\n\n内容：DATA\n\n含义：客户端告知服务器即将发送邮件正文，服务器准备接收内容。\n\n2. 服务器响应 DATA 请求（Frame 137）\n\n内容：354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n\n含义：354：状态码表示服务器已准备好接收邮件正文。\n\n要求客户端以单独一行的 . 作为正文结束标记。\n\n3.客户端发送邮件正文片段（Frames 138-551）\n\n内容：多帧显示 DATA fragment, 1460 bytes（或 892 bytes），表示邮件正文分片段传输（因正文较大，需拆分为多个 TCP 包）。\n\n含义：客户端发送邮件正文内容（含邮件头、正文、附件等），服务器逐段接收并拼接。\n\n4.邮件头补充（Frame 557）\n\n内容：from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: rendezvous, (text/plain) (text/html)\n\n含义：补充邮件头细节：\n\n发件人姓名：Ann Dercover\n\n主题：rendezvous\n\n内容格式：支持 text/plain（纯文本）和 text/html（网页格式）。\n\n5. 服务器确认正文接收（Frame 563）\n\n内容：250 OK\n\n含义：250 状态码表示服务器成功接收邮件正文，邮件已进入投递队列（或待转发）。\n\n关闭会话\n\n1. 客户端发起 QUIT（Frame 564）\n\n内容：QUIT\n\n含义：客户端告知服务器结束会话，请求断开连接。\n\n2. 服务器响应 QUIT（Frame 566）\n\n内容：221 SERVICE CLOSING CHANNEL\n\n含义：221 状态码表示服务器确认关闭连接，SMTP 会话正式结束。\n\n（三）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n①第一个邮件的\n\n[图6 截图] Wireshark 追踪 TCP 流窗口，标题“追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap”，以 ASCII 显示第一个 SMTP 会话全貌，含 EHLO 扩展列表、AUTH LOGIN、Base64 用户名/口令、邮件头部。\n  Title: Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap\n  Show data as: ASCII\n  Stream: 整个对话 (2002 bytes)\n  Stream index: 流 0\n  Status: 分组 59; 10 客户端 分组, 10 服务器 分组, 19 turn(s). 点击选择.\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n②第二个邮件的\n\n[图7 截图] Wireshark 追踪 TCP 流 (tcp.stream eq 1) 的 ASCII 对话窗口，显示 逃逸事件.pcap 中 SMTP 会话全过程：服务器 EHELO 响应、AUTH LOGIN 认证、Base64 用户名/口令、MAIL FROM/RCPT TO 及邮件 DATA 头。\n  窗口标题: Wireshark · 追踪 TCP 流 (tcp.stream eq 1) · 逃逸事件.pcap\n  服务器横幅: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  客户端: EHLO annlaptop\n  服务器EHELO响应: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  认证机制: 250-AUTH=LOGIN PLAIN XAOL-UAS-MB / 250-AUTH LOGIN PLAIN XAOL-UAS-MB / 250-STARTTLS / 250-CHUNKING / 250-BINARYMIME / 250-X-AOL-FWD-BY-REF / 250-X-AOL-DIV_TAG / 250-X-AOL-OUTBOX-COPY / 250 HELP\n  AUTH LOGIN 用户名Base64: 334 VXNlcm5hbWU6 / c251Ywt5ZzMza0Bhb2wuY29t\n  AUTH LOGIN 口令Base64: 334 UGFzc3dvcmQ6 / NTU4cjAwbHo=\n  认证结果: 235 AUTHENTICATION SUCCESSFUL\n  Message-ID: <001101ca49ae5e93e45b0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <mistersecrettx@aol.com>\n  Subject: rendezvous\n  状态栏: 217 客户端 分组, 10 服务器 分组, 18 turn(s).\n  Show data as: ASCII\n  流编号: 流 1\n  邮箱: mistersecrettx@aol.com, sneakyg33k@aol.com\n  文件名: 逃逸事件.pcap\n  SMTP: AUTH LOGIN, AUTH LOGIN (Base64 password), AUTH LOGIN (Base64 username), AUTH LOGIN PLAIN XAOL-UAS-MB, AUTH=LOGIN PLAIN XAOL-UAS-MB, DATA, EHLO, MAIL FROM, RCPT TO, STARTTLS\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c251Ywt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n\n（四）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n①第一个邮件的\n\n[图8 截图] Outlook 邮件阅读窗口，显示主题为\"lunch next week\"的邮件，由 Ann Dercover (sneakyg33k@aol.com) 发送给 sec558@gmail.com，正文为拒绝午餐的简短回复。\n  邮件标题: lunch next week\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周六 2009-10-10 21:35\n  邮件正文: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009-10-10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 复制到\n  > 全部答复\n  > 缩放\n  > 打印\n  > 答复\n  > 转发\n\n②第二个邮件的\n\n[图9 截图] Outlook 邮件阅读窗口，显示主题为\"rendezvous\"的邮件，附件 secretrendezvous.docx (203 KB)，由 Ann Dercover 发给 mistersecrettx@aol.com，正文提到带假护照、泳衣及地址附件。\n  邮件标题: rendezvous\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecrettx@aol.com\n  日期: 周六 2009-10-10 21:38\n  附件: secretrendezvous.docx  203 KB\n  邮件正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecrettx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecrettx@aol.com\n  > 周六 2009-10-10 21:38\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n文档中的内容如下：\n\n[图10 截图] Word 文档视图显示 secretrendezvous.docx 内容：含一句约会说明文字及一张 Google Maps 截图，定位到墨西哥 Playa del Carmen 的一处地点（包含地址与联系方式）。\n  Word 标题栏: secretrendezvo... · 已保存\n  文档正文: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地图控件: More... / Map / Satellite / Terrain\n  地图标注: Playa del Carmen\n  评分: ★★★★☆  36 reviews · more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  状态栏: 第 1 页，共 1 页  16 个字  100%\n  文件名: secretrendezvous.docx\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★★☆  36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send\n\n（五）完成邮件信息重建，并回答上述问题。\n\n第一个邮件内容为Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n第二个邮件为一个文档secretrendezvous.docx和内容Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n综上，实验结果为\n\n（1）Ann 的电邮地址是sneakyg33k@aol.com\n\n（2）Ann 邮箱口令是558r00lz\n\n（3）Ann 秘密爱人的电邮地址是 mistersecretx@aol.com\n\n（4）Ann 告诉她爱人携带fake passport（伪冒护照）和a bathing suit（一套泳衣）\n\n（5）Ann 发送给她爱人的附件名称是secretrendezvous.docx\n\n（6）Ann 发送给她爱人的附件的 md5 哈希值如下：\n\n[图11 截图] Windows 命令提示符下执行 certutil -hashfile 命令，对 secretrendezvous.docx 计算 MD5 哈希并显示结果。\n  命令: certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5\n  MD5 哈希: 9e423e11db88f01bbff81172839e1923\n  提示信息: MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：\n  完成信息: CertUtil: -hashfile 命令成功完成。\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > C:\\Users\\86184>certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n国家：墨西哥（Mexico）\n\n城市：普拉亚德尔卡曼（Playa del Carmen）\n\n（8）嵌入在文档中的图片的 md5 哈希值如下：\n\n[图12 截图] Windows 命令提示符下执行 certutil -hashfile 命令，对 D:\\2023-02\\tupian.png 计算 MD5 哈希并显示结果。\n  命令: certutil -hashfile D:\\2023-02\\tupian.png MD5\n  MD5 哈希: d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  提示信息: MD5 的 D:\\2023-02\\tupian.png 哈希：\n  完成信息: CertUtil: -hashfile 命令成功完成。\n  MD5: d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  文件名: tupian.png\n  > C:\\Users\\86184>certutil -hashfile D:\\2023-02\\tupian.png MD5\n  > MD5 的 D:\\2023-02\\tupian.png 哈希：\n  > d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  > CertUtil: -hashfile 命令成功完成。",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "客户端发起 QUIT（Frame 564）",
+      "answer_candidates": [
+        "客户端发起 QUIT（Frame 564）",
+        "建立会话",
+        "服务器就绪响应（Frame 116）",
+        "服务器就绪响应（Frame 116）",
+        "服务器支持的认证方式（Frame 119）",
+        "服务器支持的认证方式（Frame 119）",
+        "客户端宣告发件人（Frame 129）",
+        "客户端宣告发件人（Frame 129）",
+        "客户端发起 DATA 传输（Frame 135）",
+        "客户端发起 DATA 传输（Frame 135）",
+        "客户端发起 QUIT（Frame 564）",
+        "客户端发起 QUIT（Frame 564）",
+        "1.159）返回 220 响应",
+        "1. 服务器就绪响应（Frame 116）",
+        "1. 服务器支持的认证方式（Frame 119）",
+        "1. 客户端宣告发件人（Frame 129）",
+        "1.客户端发起 DATA 传输（Frame 135）",
+        "1. 客户端发起 QUIT（Frame 564）"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "服务器响应 QUIT（Frame 566）",
+      "answer_candidates": [
+        "服务器响应 QUIT（Frame 566）",
+        "身份认证（登录邮箱）",
+        "客户端 EHLO 握手（Frame 117）",
+        "客户端 EHLO 握手（Frame 117）",
+        "客户端发起 AUTH LOGIN（Frame 120）",
+        "客户端发起 AUTH LOGIN（Frame 120）",
+        "服务器接受发件人（Frame 131）",
+        "服务器接受发件人（Frame 131）",
+        "服务器响应 DATA 请求（Frame 137）",
+        "服务器响应 DATA 请求（Frame 137）",
+        "服务器响应 QUIT（Frame 566）",
+        "服务器响应 QUIT（Frame 566）",
+        "2.988997）",
+        "2.102.142）向客户端（192.168.1.159）返回 220 响应",
+        "2.998439）",
+        "2. 客户端 EHLO 握手（Frame 117）",
+        "2. 客户端发起 AUTH LOGIN（Frame 120）",
+        "2. 服务器接受发件人（Frame 131）",
+        "2. 服务器响应 DATA 请求（Frame 137）",
+        "2. 服务器响应 QUIT（Frame 566）"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "客户端发送邮件正文片段（Frames 138-551）",
+      "answer_candidates": [
+        "客户端发送邮件正文片段（Frames 138-551）",
+        "发送邮件信封（发件人和收件人）",
+        "服务器要求输入用户名（Frame 122）",
+        "服务器要求输入用户名（Frame 122）",
+        "客户端宣告收件人（Frame 132）",
+        "客户端宣告收件人（Frame 132）",
+        "客户端发送邮件正文片段（Frames 138-551）",
+        "客户端发送邮件正文片段（Frames 138-551）",
+        "3.107523）",
+        "3.109678）",
+        "3.220242）",
+        "3.221008）",
+        "3.331953）",
+        "3.331953）",
+        "3.462637）",
+        "3.465436）",
+        "3.578844）",
+        "3.579698）",
+        "3.697311）",
+        "3.698197）",
+        "3.808024）",
+        "3.810602）",
+        "3.811862）",
+        "3. 服务器要求输入用户名（Frame 122）",
+        "3. 客户端宣告收件人（Frame 132）",
+        "3.客户端发送邮件正文片段（Frames 138-551）"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "邮件头补充（Frame 557）",
+      "answer_candidates": [
+        "邮件头补充（Frame 557）",
+        "发送邮件内容",
+        "客户端发送 Base64 用户名（Frame 123）",
+        "客户端发送 Base64 用户名（Frame 123）",
+        "服务器接受收件人（Frame 134）",
+        "服务器接受收件人（Frame 134）",
+        "邮件头补充（Frame 557）",
+        "邮件头补充（Frame 557）",
+        "4.12.102.142）向客户端（192.168.1.159）返回 220 响应",
+        "4.148651）",
+        "4.149429）",
+        "4.259720）",
+        "4. 客户端发送 Base64 用户名（Frame 123）",
+        "4. 服务器接受收件人（Frame 134）",
+        "4.邮件头补充（Frame 557）"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": [
+        "服务器确认正文接收（Frame 563）",
+        "关闭会话",
+        "服务器要求输入密码（Frame 125）",
+        "服务器要求输入密码（Frame 125）",
+        "服务器确认正文接收（Frame 563）",
+        "服务器确认正文接收（Frame 563）",
+        "5. 服务器要求输入密码（Frame 125）",
+        "5. 服务器确认正文接收（Frame 563）"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "（6）Ann 发送给她爱人的附件的 md5 哈希值如下：",
+      "answer_candidates": [
+        "客户端发送 Base64 密码（Frame 126）",
+        "客户端发送 Base64 密码（Frame 126）",
+        "客户端发送 Base64 密码（Frame 126）",
+        "6.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "6.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…",
+        "6. 客户端发送 Base64 密码（Frame 126）"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "墨西哥",
+      "answer_candidates": [
+        "认证成功响应（Frame 128）",
+        "认证成功响应（Frame 128）",
+        "认证成功响应（Frame 128）",
+        "7.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "7.mx.aol.com：邮件服务器域名（AOL 的 SMTP 服务器）。",
+        "7.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB |…",
+        "7. 认证成功响应（Frame 128）"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "（8）嵌入在文档中的图片的 md5 哈希值如下：",
+      "answer_candidates": [
+        "8.1.159）返回 220 响应"
+      ]
+    }
+  ],
+  "question_sections": {
+    "1": "（1）Ann 的电邮地址是sneakyg33k@aol.com",
+    "2": "（2）Ann 邮箱口令是558r00lz",
+    "3": "（3）Ann 秘密爱人的电邮地址是 mistersecretx@aol.com",
+    "4": "（4）Ann 告诉她爱人携带fake passport（伪冒护照）和a bathing suit（一套泳衣）",
+    "5": "（5）Ann 发送给她爱人的附件名称是secretrendezvous.docx",
+    "6": "（6）Ann 发送给她爱人的附件的 md5 哈希值如下：\n\n[图11 截图] Windows 命令提示符下执行 certutil -hashfile 命令，对 secretrendezvous.docx 计算 MD5 哈希并显示结果。\n  命令: certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5\n  MD5 哈希: 9e423e11db88f01bbff81172839e1923\n  提示信息: MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：\n  完成信息: CertUtil: -hashfile 命令成功完成。\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > C:\\Users\\86184>certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\n国家：墨西哥（Mexico）\n\n城市：普拉亚德尔卡曼（Playa del Carmen）",
+    "8": "（8）嵌入在文档中的图片的 md5 哈希值如下：\n\n[图12 截图] Windows 命令提示符下执行 certutil -hashfile 命令，对 D:\\2023-02\\tupian.png 计算 MD5 哈希并显示结果。\n  命令: certutil -hashfile D:\\2023-02\\tupian.png MD5\n  MD5 哈希: d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  提示信息: MD5 的 D:\\2023-02\\tupian.png 哈希：\n  完成信息: CertUtil: -hashfile 命令成功完成。\n  MD5: d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  文件名: tupian.png\n  > C:\\Users\\86184>certutil -hashfile D:\\2023-02\\tupian.png MD5\n  > MD5 的 D:\\2023-02\\tupian.png 哈希：\n  > d2ae5e43ea5ac19701c6ae2fba0cb4e8\n  > CertUtil: -hashfile 命令成功完成。"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 主界面，标题栏显示“逃逸事件.pcap”，未应用显示过滤器，列出第55-78号分组，含 TCP ACK、SMTP banner、EHLO、AUTH LOGIN、Base64 用户名/口令、MAIL FROM、RCPT TO、DATA 起始等帧。",
+      "fields": [
+        {
+          "name": "Title",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "Filter Bar",
+          "value": "应用显示过滤器 ... <Ctrl-/>"
+        },
+        {
+          "name": "Columns",
+          "value": "Time, No., Source, Destination, Protocol, Length, Info"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "AUTH LOGIN",
+        "AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "55 192.168.1.159 -> 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0",
+        "56 64.12.102.142 -> 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 192.168.1.159 -> 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "59 64.12.102.142 -> 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...",
+        "60 192.168.1.159 -> 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "62 64.12.102.142 -> 192.168.1.159 SMTP 72 S: 334 VXNlcm5hbWU6",
+        "63 192.168.1.159 -> 64.12.102.142 SMTP 80 C: User: c25lYWt5ZzZMza0Bhb2wuY29t",
+        "65 64.12.102.142 -> 192.168.1.159 SMTP 72 S: 334 UGFzc3dvcmQ6",
+        "66 192.168.1.159 -> 64.12.102.142 SMTP 68 C: Pass: NTU4c jAwbHo=",
+        "68 64.12.102.142 -> 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 192.168.1.159 -> 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 192.168.1.159 -> 64.12.102.142 SMTP 83 C: RCPT TO: <sec558@gmail.com>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 列表视图，应用显示过滤器“smtp”后只剩 SMTP 分支（第56-78号），底部状态栏显示 Frame 56 的封装信息，邮件主题为“lunch next week”。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Status Bar",
+          "value": "Frame 56: 134 bytes on wire (1072 bits), 134 bytes captured (1072 bits)"
+        },
+        {
+          "name": "Encapsulation",
+          "value": "Ethernet (1)"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "56 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 C: EHLO annlaptop",
+        "59 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...",
+        "60 C: AUTH LOGIN",
+        "62 S: 334 VXNlcm5hbWU6",
+        "63 C: User: c25lYWt5ZzZMza0Bhb2wuY29t",
+        "65 S: 334 UGFzc3dvcmQ6",
+        "66 C: Pass: NTU4c jAwbHo=",
+        "68 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 C: RCPT TO: <sec558@gmail.com>",
+        "75 C: DATA"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 列表视图，过滤器为“smtp”，第66号 AUTH Password 帧被高亮选中，邮件收发过程完整，包含 MAIL FROM、RCPT TO、DATA、QUIT、SERVICE CLOSING CHANNEL。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Selected Frame",
+          "value": "66"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "QUIT",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "56 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 C: EHLO annlaptop",
+        "59 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...",
+        "60 C: AUTH LOGIN",
+        "62 S: 334 VXNlcm5hbWU6",
+        "63 C: User: c25lYWt5ZzZMza0Bhb2wuY29t",
+        "65 S: 334 UGFzc3dvcmQ6",
+        "66 C: Pass: NTU4c jAwbHo=",
+        "68 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "71 S: 250 OK",
+        "72 C: RCPT TO: <sec558@gmail.com>"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 列表视图，过滤器为“smtp”，显示第二个 SMTP 会话（cia-mc07），第120号 AUTH LOGIN 被高亮；AUTH 完成后发送至 mistersecretx@aol.com，DATA 被分成多片 1460/892 字节。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Selected Frame",
+          "value": "120"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "116 S: 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "117 C: EHLO annlaptop",
+        "119 S: 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH L...",
+        "120 C: AUTH LOGIN",
+        "122 S: 334 VXNlcm5hbWU6",
+        "123 C: User: c25lYWt5ZzZMza0Bhb2wuY29t",
+        "125 S: 334 UGFzc3dvcmQ6",
+        "126 C: Pass: NTU4c jAwbHo=",
+        "128 S: 235 AUTHENTICATION SUCCESSFUL",
+        "129 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "132 C: RCPT TO: <mistersecretx@aol.com>",
+        "134 S: 250 OK"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 列表视图，过滤器为“smtp”，DATA 片段继续，附件邮件（第557帧）主题为“rendezvous”，最后服务器返回 250 OK，客户端 QUIT，服务端 221 SERVICE CLOSING CHANNEL。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Selected Frame",
+          "value": "540"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "DATA",
+        "QUIT"
+      ],
+      "raw_lines": [
+        "492 C: DATA fragment, 1460 bytes",
+        "493 C: DATA fragment, 892 bytes",
+        "500 C: DATA fragment, 1460 bytes",
+        "505 C: DATA fragment, 892 bytes",
+        "540 C: DATA fragment, 1460 bytes",
+        "541 C: DATA fragment, 892 bytes",
+        "551 C: DATA fragment, 1460 bytes",
+        "557 from: \"Ann Dercover\" <sneakyg33k@aol.com>, subject: rendezvous, (text/plain) (text/html)",
+        "563 S: 250 OK",
+        "564 C: QUIT",
+        "566 S: 221 SERVICE CLOSING CHANNEL"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 追踪 TCP 流窗口，标题“追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap”，以 ASCII 显示第一个 SMTP 会话全貌，含 EHLO 扩展列表、AUTH LOGIN、Base64 用户名/口令、邮件头部。",
+      "fields": [
+        {
+          "name": "Title",
+          "value": "Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap"
+        },
+        {
+          "name": "Show data as",
+          "value": "ASCII"
+        },
+        {
+          "name": "Stream",
+          "value": "整个对话 (2002 bytes)"
+        },
+        {
+          "name": "Stream index",
+          "value": "流 0"
+        },
+        {
+          "name": "Status",
+          "value": "分组 59; 10 客户端 分组, 10 服务器 分组, 19 turn(s). 点击选择."
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 追踪 TCP 流 (tcp.stream eq 1) 的 ASCII 对话窗口，显示 逃逸事件.pcap 中 SMTP 会话全过程：服务器 EHELO 响应、AUTH LOGIN 认证、Base64 用户名/口令、MAIL FROM/RCPT TO 及邮件 DATA 头。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "Wireshark · 追踪 TCP 流 (tcp.stream eq 1) · 逃逸事件.pcap"
+        },
+        {
+          "name": "服务器横幅",
+          "value": "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400"
+        },
+        {
+          "name": "客户端",
+          "value": "EHLO annlaptop"
+        },
+        {
+          "name": "服务器EHELO响应",
+          "value": "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net"
+        },
+        {
+          "name": "认证机制",
+          "value": "250-AUTH=LOGIN PLAIN XAOL-UAS-MB / 250-AUTH LOGIN PLAIN XAOL-UAS-MB / 250-STARTTLS / 250-CHUNKING / 250-BINARYMIME / 250-X-AOL-FWD-BY-REF / 250-X-AOL-DIV_TAG / 250-X-AOL-OUTBOX-COPY / 250 HELP"
+        },
+        {
+          "name": "AUTH LOGIN 用户名Base64",
+          "value": "334 VXNlcm5hbWU6 / c251Ywt5ZzMza0Bhb2wuY29t"
+        },
+        {
+          "name": "AUTH LOGIN 口令Base64",
+          "value": "334 UGFzc3dvcmQ6 / NTU4cjAwbHo="
+        },
+        {
+          "name": "认证结果",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae5e93e45b0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecrettx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "状态栏",
+          "value": "217 客户端 分组, 10 服务器 分组, 18 turn(s)."
+        },
+        {
+          "name": "Show data as",
+          "value": "ASCII"
+        },
+        {
+          "name": "流编号",
+          "value": "流 1"
+        }
+      ],
+      "emails": [
+        "mistersecrettx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTH LOGIN (Base64 password)",
+        "AUTH LOGIN (Base64 username)",
+        "AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO",
+        "STARTTLS"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c251Ywt5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4cjAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件阅读窗口，显示主题为\"lunch next week\"的邮件，由 Ann Dercover (sneakyg33k@aol.com) 发送给 sec558@gmail.com，正文为拒绝午餐的简短回复。",
+      "fields": [
+        {
+          "name": "邮件标题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009-10-10 21:35"
+        },
+        {
+          "name": "邮件正文",
+          "value": "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "lunch next week",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：sec558@gmail.com",
+        "周六 2009-10-10 21:35",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "复制到",
+        "全部答复",
+        "缩放",
+        "打印",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件阅读窗口，显示主题为\"rendezvous\"的邮件，附件 secretrendezvous.docx (203 KB)，由 Ann Dercover 发给 mistersecrettx@aol.com，正文提到带假护照、泳衣及地址附件。",
+      "fields": [
+        {
+          "name": "邮件标题",
+          "value": "rendezvous"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecrettx@aol.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009-10-10 21:38"
+        },
+        {
+          "name": "附件",
+          "value": "secretrendezvous.docx  203 KB"
+        },
+        {
+          "name": "邮件正文",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "mistersecrettx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "rendezvous",
+        "secretr....docx",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：mistersecrettx@aol.com",
+        "周六 2009-10-10 21:38",
+        "secretrendezvous.docx",
+        "203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "docx_view",
+      "visible_summary": "Word 文档视图显示 secretrendezvous.docx 内容：含一句约会说明文字及一张 Google Maps 截图，定位到墨西哥 Playa del Carmen 的一处地点（包含地址与联系方式）。",
+      "fields": [
+        {
+          "name": "Word 标题栏",
+          "value": "secretrendezvo... · 已保存"
+        },
+        {
+          "name": "文档正文",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "地图控件",
+          "value": "More... / Map / Satellite / Terrain"
+        },
+        {
+          "name": "地图标注",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★★★☆  36 reviews · more info »"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "链接",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit"
+        },
+        {
+          "name": "地图比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        },
+        {
+          "name": "状态栏",
+          "value": "第 1 页，共 1 页  16 个字  100%"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "More...",
+        "Map",
+        "Satellite",
+        "Terrain",
+        "Playa del Carmen",
+        "★★★★☆  36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send"
+      ]
+    },
+    {
+      "figure": "图11",
+      "scene": "md5_tool",
+      "visible_summary": "Windows 命令提示符下执行 certutil -hashfile 命令，对 secretrendezvous.docx 计算 MD5 哈希并显示结果。",
+      "fields": [
+        {
+          "name": "命令",
+          "value": "certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5"
+        },
+        {
+          "name": "MD5 哈希",
+          "value": "9e423e11db88f01bbff81172839e1923"
+        },
+        {
+          "name": "提示信息",
+          "value": "MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希："
+        },
+        {
+          "name": "完成信息",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "C:\\Users\\86184>certutil -hashfile C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx MD5",
+        "MD5 的 C:\\Users\\86184\\AppData\\Local\\Microsoft\\Olk\\Attachments\\ooa-a2a37fe3-5bd5-4608-b4d5-2299164cf80b\\428ed788-3e93-482f-8ba3-e74fdc42f5ff\\secretrendezvous.docx 哈希：",
+        "9e423e11db88f01bbff81172839e1923",
+        "CertUtil: -hashfile 命令成功完成。"
+      ]
+    },
+    {
+      "figure": "图12",
+      "scene": "md5_tool",
+      "visible_summary": "Windows 命令提示符下执行 certutil -hashfile 命令，对 D:\\2023-02\\tupian.png 计算 MD5 哈希并显示结果。",
+      "fields": [
+        {
+          "name": "命令",
+          "value": "certutil -hashfile D:\\2023-02\\tupian.png MD5"
+        },
+        {
+          "name": "MD5 哈希",
+          "value": "d2ae5e43ea5ac19701c6ae2fba0cb4e8"
+        },
+        {
+          "name": "提示信息",
+          "value": "MD5 的 D:\\2023-02\\tupian.png 哈希："
+        },
+        {
+          "name": "完成信息",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "d2ae5e43ea5ac19701c6ae2fba0cb4e8"
+      ],
+      "filenames": [
+        "tupian.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "C:\\Users\\86184>certutil -hashfile D:\\2023-02\\tupian.png MD5",
+        "MD5 的 D:\\2023-02\\tupian.png 哈希：",
+        "d2ae5e43ea5ac19701c6ae2fba0cb4e8",
+        "CertUtil: -hashfile 命令成功完成。"
+      ]
+    }
+  ]
+}

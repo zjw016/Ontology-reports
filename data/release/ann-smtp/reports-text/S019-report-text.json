@@ -1,0 +1,751 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S019",
+  "student_name": "S019",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析\n姓名      S019\n学号      S019\n2025年7月8日\n文件雕刻实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据： （1）Ann的电邮地址是什么？  （2）Ann邮箱口令是什么？  （3）Ann秘密爱人的电邮地址是什么？  （4）Ann告诉她爱人携带哪两个东西？  （5）Ann发送给她爱人的附件名称是什么？  （6）Ann发送给她爱人的附件的md5哈希值是什么？  （7）他们约会地点在哪个国家、哪个城市？  （8）嵌入在文档中的图片的md5哈希值是什么？\n二、实验环境/实验要求\n环境： wireshark工具\n要求：\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验材料\n网络数据流文件：潜逃之谜.pcap文件。\n四、实验步骤\n（1）利用Wireshark打开“潜逃之谜.pcap文件”；\n（2）分析每个包信息，识别与SMTP协议相关的协议包，并在实验报告中记 录SMTP协议相关的数据包；\n（3）利用Wireshark的流分析功能，重建Email流内容，记录相关证据：右 键点击SMTP相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n（4）利用Outlook等工具打开转储的eml格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n1.Ann的电邮地址：sneakyg33k@aol.com\n2.Ann邮箱口令：558r00lz\n3.情人的电邮地址：mistersecretx@aol.com\n4.携带的两个东西：fake passport and a bathing suit.\n5.附件名称：secretrendezvous.docx\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n7.约会地点：Playa del Carmen\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "数字取证技术课程\n\n基于Wireshark的网络数据流逆向分析\n\n姓名      S019\n\n\n学号      S019\n\n2025年7月8日\n\n文件雕刻实验\n\n一、实验目的\n\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据： （1）Ann的电邮地址是什么？  （2）Ann邮箱口令是什么？  （3）Ann秘密爱人的电邮地址是什么？  （4）Ann告诉她爱人携带哪两个东西？  （5）Ann发送给她爱人的附件名称是什么？  （6）Ann发送给她爱人的附件的md5哈希值是什么？  （7）他们约会地点在哪个国家、哪个城市？  （8）嵌入在文档中的图片的md5哈希值是什么？\n\n二、实验环境/实验要求\n\n环境： wireshark工具\n\n要求：\n\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n\n（2）撰写实验报告；\n\n（3）注意：有多个邮件哦！\n\n（4）成绩评定依据分析步骤及邮件数量及内容。\n\n三、实验材料\n\n网络数据流文件：潜逃之谜.pcap文件。\n\n四、实验步骤\n\n（1）利用Wireshark打开“潜逃之谜.pcap文件”；\n\n[图1 截图] Wireshark 主界面，打开\"逃逸事件.pcap\"文件，未应用显示过滤器，包列表显示前15个数据包，包含 Syslog、ARP、NTP、BROWSE、NBNS 协议；底部详情面板展开 Frame 1 详细信息及十六进制视图。\n  窗口标题: 逃逸事件.pcap - Wireshark\n  Filter: (空)\n  File: \"D:\\1数字取证\\逃逸事件.pcap\" 327 K...\n  Packets: 572 Displayed: 572 Marked: 0\n  Load time: 0:00.043\n  Profile: Default\n  文件名: 逃逸事件.pcap\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSE Get Backup List Request\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > 15 49.811668 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46785.\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  > Ethernet II, Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  > Internet Protocol, Src: 192.168.1.10 (192.168.1.10), Dst: 192.168.1.30 (192.168.1.30)\n\n（2）分析每个包信息，识别与SMTP协议相关的协议包，并在实验报告中记 录SMTP协议相关的数据包；\n\n[图2 截图] Wireshark 主界面，应用了 \"smtp\" 显示过滤器，包列表仅显示 SMTP 协议包（56~77），展示了与 cia-mc06.mx.aol.com 之间的 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 等 SMTP 交互；底部详情展开 Frame 65 的 SMTP 协议。\n  Filter: smtp\n  Frame: 65: 72 bytes on wire (576 bits), 72 bytes captured (576 bits)\n  Src Port: submission (587)\n  Dst Port: nsstp (1036)\n  File: \"D:\\1数字取证\\逃逸事件.pcap\" 327 K...\n  Packets: 572 Displayed: 247 Marked: 0\n  Load time: 0:00.015\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃逸事件.pcap\n  SMTP: AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZzMza0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4cjjAwbHO=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n  > 77 83.808024 64.12.102.142 192.168.1.159 SMTP S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY IT\n\n（3）利用Wireshark的流分析功能，重建Email流内容，记录相关证据：右 键点击SMTP相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n[图3 截图] Wireshark \"Follow TCP Stream\" 窗口，完整显示与 cia-mc07.mx.aol.com 的 SMTP 会话内容（含 EHLO、AUTH LOGIN Base64 凭据、MAIL FROM/RCPT TO、邮件头部 From/To/Subject/Date 等），显示模式为 Raw，会话大小 286285 字节。\n  窗口标题: Follow TCP Stream\n  显示模式: Raw\n  Entire conversation: 286285 bytes\n  服务器: cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  X-Priority: 3\n  邮箱: 001101ca49ae$e93e45b0$9f01a8c0@annlaptop, mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图4 截图] Wireshark \"Follow TCP Stream\" 窗口叠加了 \"Save Follow Stream As\" 保存对话框，背景显示 SMTP 会话内容，对话框要求输入保存文件名，保存路径为 \"1数字取证\" 文件夹。\n  主窗口标题: Follow TCP Stream\n  对话框标题: Wireshark: Save Follow Stream As\n  Name: (空)\n  Save in folder: 1数字取证\n  Entire conversation: 286285 bytes\n  显示模式: Raw\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图5 截图] Windows 资源管理器文件列表片段，展示三个文件的名称、修改日期、类型与大小，包含 WinHex19.rar、shiyan4.eml、Running_Linux_OSX.md。\n  WinHex19.rar 修改日期: 2025/6/10 21:43\n  WinHex19.rar 类型: 360压缩 RAR 文件\n  WinHex19.rar 大小: 5,295 KB\n  shiyan4.eml 修改日期: 2025/7/10 19:15\n  shiyan4.eml 类型: E-mail Message\n  shiyan4.eml 大小: 280 KB\n  Running_Linux_OSX.md 修改日期: 2025/4/14 17:08\n  Running_Linux_OSX.md 类型: MD 文件\n  Running_Linux_OSX.md 大小: 7 KB\n  文件名: Running_Linux_OSX.md, WinHex19.rar, shiyan4.eml\n  > WinHex19.rar  2025/6/10 21:43  360压缩 RAR 文件  5,295 KB\n  > shiyan4.eml  2025/7/10 19:15  E-mail Message  280 KB\n  > Running_Linux_OSX.md  2025/4/14 17:08  MD 文件  7 KB\n\n（4）利用Outlook等工具打开转储的eml格式文件，提取文件和邮件内容；\n\n[图6 截图] Word 文档正文片段，显示一封邮件正文的开头内容，含 \"Hi sweetheart!\" 称呼和 \"love, Ann\" 署名，并提示带假护照和浴衣以及附件中含地址。\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n[图7 截图] Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡的常用命令（删除、答复、转发、移动、标记等）。\n  窗口标题: rendezvous - 邮件 (HTML)\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > 文件\n  > 邮件\n  > 帮助\n  > 操作说明搜索\n  > rendezvous - 邮件 (HTML)\n  > 垃圾邮件\n  > 删除\n  > 存档\n  > 答复\n  > 全部答复\n  > 转发\n  > 会议\n\n（5）完成邮件信息重建，并回答上述问题。\n\n1.Ann的电邮地址：sneakyg33k@aol.com\n\n[图8 截图] Wireshark Follow TCP Stream 窗口片段，蓝色高亮显示两行 SMTP 数据，分别为 SMTP 响应与 SMTP 命令行，内容为 Base64 编码字符串。\n  S: (Server): 334 UGFzc3dvcmQ6\n  C: (Client): NTU4cJjAwbHo=\n  > SMTP  S: 334 UGFzc3dvcmQ6\n  > SMTP  C: NTU4cJjAwbHo=\n\n2.Ann邮箱口令：558r00lz\n\n[图9 截图] Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡，含删除/答复/转发/移动/标记等按钮。\n  窗口标题: rendezvous - 邮件 (HTML)\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous - 邮件 (HTML)\n  > 文件\n  > 邮件\n  > 帮助\n  > 操作说明搜索\n  > 删除\n  > 存档\n  > 答复\n  > 全部答复\n  > 转发\n  > 会议\n  > 其他\n\n3.情人的电邮地址：mistersecretx@aol.com\n\n[图10 截图] Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡，含删除/答复/转发/移动/标记等按钮。\n  窗口标题: rendezvous - 邮件 (HTML)\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous - 邮件 (HTML)\n  > 文件\n  > 邮件\n  > 帮助\n  > 操作说明搜索\n  > 删除\n  > 存档\n  > 答复\n  > 全部答复\n  > 转发\n  > 会议\n  > 其他\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n[图11 截图] Windows PowerShell 窗口，使用 Get-FileHash 计算 secretrendezvous.docx 的 MD5 值；首次使用相对路径报错（找不到路径），改用绝对路径 C:\\Users\\86184\\Desktop\\secretrendezvous.docx 后成功输出 MD5 哈希。\n  窗口标题: Windows PowerShell\n  提示符: PS C:\\Users\\86184>\n  命令1: Get-FileHash -Algorithm MD5 .\\secretrendezvous.docx\n  错误信息: Resolve-Path : 找不到路径 'C:\\Users\\86184\\secretrendezvous.docx'，因为该路径不存在。\n  命令2: Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\secretrendezvous.docx\n  Algorithm: MD5\n  Hash: 9E423E11DB88F01BBFF81172839E1923\n  Path: C:\\Users\\86184\\Desktop\\secret...\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > Windows PowerShell\n  > 版权所有 (C) Microsoft Corporation。保留所有权利。\n  > 安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows\n  > PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 .\\secretrendezvous.docx\n  > Resolve-Path : 找不到路径 'C:\\Users\\86184\\secretrendezvous.docx'，因为该路径不存在。\n  > 所在位置 C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Utility\\Microsoft.PowerShell.Utility.psm1:110 字符: 36\n  > + $pathsToProcess += Resolve-Path $Path | Foreach-Object ...\n  > + CategoryInfo : ObjectNotFound: (C:\\Users\\86184\\secretrendezvous.docx:String) [Resolve-Path], ItemNotFoundException\n  > + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand\n  > PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\secretrendezvous.docx\n  > Algorithm  Hash                              Path\n  > ---------  ----                              ----\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n[图12 截图] Google Maps 地图截图，显示墨西哥 Playa del Carmen 区域；信息气泡展示 'Playa del Carmen' 商家信息，含地址 '1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico' 及电话 '01 984-873 4000'。\n  地点名称: Playa del Carmen\n  评论数: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984-873 4000\n  操作链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图控件: More.. | Map | Satellite | Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI · Terms of Use\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Habitat\n  > More..\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984-873 4000\n\n7.约会地点：Playa del Carmen\n\n[图13 截图] Windows PowerShell 终端界面，运行 Get-FileHash -Algorithm MD5 命令对 C:\\Users\\86184\\Desktop\\image1.png 计算 MD5 哈希值，输出三列表格显示算法、Hash 与 Path。\n  Algorithm: MD5\n  Hash: AADEACE50997B1BA24B09AC2EF1940B7\n  Path: C:\\Users\\86184\\Desktop\\image1..\n  Command: Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\image1.png\n  Prompt: PS C:\\Users\\86184>\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: image1.png\n  > 安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows\n  > PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\image1.png\n  > Algorithm          Hash                                            Path\n  > --------           ----                                            ----\n  > MD5                AADEACE50997B1BA24B09AC2EF1940B7                 C:\\Users\\86184\\Desktop\\image1..\n  > PS C:\\Users\\86184>\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "数字取证技术课程\n\n基于Wireshark的网络数据流逆向分析\n\n姓名      S019\n\n\n学号      S019\n\n2025年7月8日\n\n文件雕刻实验\n\n一、实验目的\n\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据： （1）Ann的电邮地址是什么？  （2）Ann邮箱口令是什么？  （3）Ann秘密爱人的电邮地址是什么？  （4）Ann告诉她爱人携带哪两个东西？  （5）Ann发送给她爱人的附件名称是什么？  （6）Ann发送给她爱人的附件的md5哈希值是什么？  （7）他们约会地点在哪个国家、哪个城市？  （8）嵌入在文档中的图片的md5哈希值是什么？\n\n二、实验环境/实验要求\n\n环境： wireshark工具\n\n要求：\n\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n\n（2）撰写实验报告；\n\n（3）注意：有多个邮件哦！\n\n（4）成绩评定依据分析步骤及邮件数量及内容。\n\n三、实验材料\n\n网络数据流文件：潜逃之谜.pcap文件。\n\n四、实验步骤\n\n（1）利用Wireshark打开“潜逃之谜.pcap文件”；\n\n[图1 截图] Wireshark 主界面，打开\"逃逸事件.pcap\"文件，未应用显示过滤器，包列表显示前15个数据包，包含 Syslog、ARP、NTP、BROWSE、NBNS 协议；底部详情面板展开 Frame 1 详细信息及十六进制视图。\n  窗口标题: 逃逸事件.pcap - Wireshark\n  Filter: (空)\n  File: \"D:\\1数字取证\\逃逸事件.pcap\" 327 K...\n  Packets: 572 Displayed: 572 Marked: 0\n  Load time: 0:00.043\n  Profile: Default\n  文件名: 逃逸事件.pcap\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.\n  > 2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast\n  > 10 49.058250 192.168.1.159 192.168.1.255 BROWSE Get Backup List Request\n  > 12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>\n  > 15 49.811668 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46785.\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  > Ethernet II, Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)\n  > Internet Protocol, Src: 192.168.1.10 (192.168.1.10), Dst: 192.168.1.30 (192.168.1.30)\n\n（2）分析每个包信息，识别与SMTP协议相关的协议包，并在实验报告中记 录SMTP协议相关的数据包；\n\n[图2 截图] Wireshark 主界面，应用了 \"smtp\" 显示过滤器，包列表仅显示 SMTP 协议包（56~77），展示了与 cia-mc06.mx.aol.com 之间的 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 等 SMTP 交互；底部详情展开 Frame 65 的 SMTP 协议。\n  Filter: smtp\n  Frame: 65: 72 bytes on wire (576 bits), 72 bytes captured (576 bits)\n  Src Port: submission (587)\n  Dst Port: nsstp (1036)\n  File: \"D:\\1数字取证\\逃逸事件.pcap\" 327 K...\n  Packets: 572 Displayed: 247 Marked: 0\n  Load time: 0:00.015\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃逸事件.pcap\n  SMTP: AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZzMza0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4cjjAwbHO=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n  > 77 83.808024 64.12.102.142 192.168.1.159 SMTP S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY IT\n\n（3）利用Wireshark的流分析功能，重建Email流内容，记录相关证据：右 键点击SMTP相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n\n[图3 截图] Wireshark \"Follow TCP Stream\" 窗口，完整显示与 cia-mc07.mx.aol.com 的 SMTP 会话内容（含 EHLO、AUTH LOGIN Base64 凭据、MAIL FROM/RCPT TO、邮件头部 From/To/Subject/Date 等），显示模式为 Raw，会话大小 286285 字节。\n  窗口标题: Follow TCP Stream\n  显示模式: Raw\n  Entire conversation: 286285 bytes\n  服务器: cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  MIME-Version: 1.0\n  Content-Type: multipart/mixed;\n  X-Priority: 3\n  邮箱: 001101ca49ae$e93e45b0$9f01a8c0@annlaptop, mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图4 截图] Wireshark \"Follow TCP Stream\" 窗口叠加了 \"Save Follow Stream As\" 保存对话框，背景显示 SMTP 会话内容，对话框要求输入保存文件名，保存路径为 \"1数字取证\" 文件夹。\n  主窗口标题: Follow TCP Stream\n  对话框标题: Wireshark: Save Follow Stream As\n  Name: (空)\n  Save in folder: 1数字取证\n  Entire conversation: 286285 bytes\n  显示模式: Raw\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO annlaptop, MAIL FROM, RCPT TO\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO annlaptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图5 截图] Windows 资源管理器文件列表片段，展示三个文件的名称、修改日期、类型与大小，包含 WinHex19.rar、shiyan4.eml、Running_Linux_OSX.md。\n  WinHex19.rar 修改日期: 2025/6/10 21:43\n  WinHex19.rar 类型: 360压缩 RAR 文件\n  WinHex19.rar 大小: 5,295 KB\n  shiyan4.eml 修改日期: 2025/7/10 19:15\n  shiyan4.eml 类型: E-mail Message\n  shiyan4.eml 大小: 280 KB\n  Running_Linux_OSX.md 修改日期: 2025/4/14 17:08\n  Running_Linux_OSX.md 类型: MD 文件\n  Running_Linux_OSX.md 大小: 7 KB\n  文件名: Running_Linux_OSX.md, WinHex19.rar, shiyan4.eml\n  > WinHex19.rar  2025/6/10 21:43  360压缩 RAR 文件  5,295 KB\n  > shiyan4.eml  2025/7/10 19:15  E-mail Message  280 KB\n  > Running_Linux_OSX.md  2025/4/14 17:08  MD 文件  7 KB\n\n（4）利用Outlook等工具打开转储的eml格式文件，提取文件和邮件内容；\n\n[图6 截图] Word 文档正文片段，显示一封邮件正文的开头内容，含 \"Hi sweetheart!\" 称呼和 \"love, Ann\" 署名，并提示带假护照和浴衣以及附件中含地址。\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n[图7 截图] Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡的常用命令（删除、答复、转发、移动、标记等）。\n  窗口标题: rendezvous - 邮件 (HTML)\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > 文件\n  > 邮件\n  > 帮助\n  > 操作说明搜索\n  > rendezvous - 邮件 (HTML)\n  > 垃圾邮件\n  > 删除\n  > 存档\n  > 答复\n  > 全部答复\n  > 转发\n  > 会议\n\n（5）完成邮件信息重建，并回答上述问题。\n\n1.Ann的电邮地址：sneakyg33k@aol.com\n\n[图8 截图] Wireshark Follow TCP Stream 窗口片段，蓝色高亮显示两行 SMTP 数据，分别为 SMTP 响应与 SMTP 命令行，内容为 Base64 编码字符串。\n  S: (Server): 334 UGFzc3dvcmQ6\n  C: (Client): NTU4cJjAwbHo=\n  > SMTP  S: 334 UGFzc3dvcmQ6\n  > SMTP  C: NTU4cJjAwbHo=\n\n2.Ann邮箱口令：558r00lz\n\n[图9 截图] Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡，含删除/答复/转发/移动/标记等按钮。\n  窗口标题: rendezvous - 邮件 (HTML)\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous - 邮件 (HTML)\n  > 文件\n  > 邮件\n  > 帮助\n  > 操作说明搜索\n  > 删除\n  > 存档\n  > 答复\n  > 全部答复\n  > 转发\n  > 会议\n  > 其他\n\n3.情人的电邮地址：mistersecretx@aol.com\n\n[图10 截图] Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡，含删除/答复/转发/移动/标记等按钮。\n  窗口标题: rendezvous - 邮件 (HTML)\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous - 邮件 (HTML)\n  > 文件\n  > 邮件\n  > 帮助\n  > 操作说明搜索\n  > 删除\n  > 存档\n  > 答复\n  > 全部答复\n  > 转发\n  > 会议\n  > 其他\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n[图11 截图] Windows PowerShell 窗口，使用 Get-FileHash 计算 secretrendezvous.docx 的 MD5 值；首次使用相对路径报错（找不到路径），改用绝对路径 C:\\Users\\86184\\Desktop\\secretrendezvous.docx 后成功输出 MD5 哈希。\n  窗口标题: Windows PowerShell\n  提示符: PS C:\\Users\\86184>\n  命令1: Get-FileHash -Algorithm MD5 .\\secretrendezvous.docx\n  错误信息: Resolve-Path : 找不到路径 'C:\\Users\\86184\\secretrendezvous.docx'，因为该路径不存在。\n  命令2: Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\secretrendezvous.docx\n  Algorithm: MD5\n  Hash: 9E423E11DB88F01BBFF81172839E1923\n  Path: C:\\Users\\86184\\Desktop\\secret...\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > Windows PowerShell\n  > 版权所有 (C) Microsoft Corporation。保留所有权利。\n  > 安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows\n  > PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 .\\secretrendezvous.docx\n  > Resolve-Path : 找不到路径 'C:\\Users\\86184\\secretrendezvous.docx'，因为该路径不存在。\n  > 所在位置 C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Utility\\Microsoft.PowerShell.Utility.psm1:110 字符: 36\n  > + $pathsToProcess += Resolve-Path $Path | Foreach-Object ...\n  > + CategoryInfo : ObjectNotFound: (C:\\Users\\86184\\secretrendezvous.docx:String) [Resolve-Path], ItemNotFoundException\n  > + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand\n  > PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\secretrendezvous.docx\n  > Algorithm  Hash                              Path\n  > ---------  ----                              ----\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n[图12 截图] Google Maps 地图截图，显示墨西哥 Playa del Carmen 区域；信息气泡展示 'Playa del Carmen' 商家信息，含地址 '1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico' 及电话 '01 984-873 4000'。\n  地点名称: Playa del Carmen\n  评论数: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984-873 4000\n  操作链接: Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit\n  地图控件: More.. | Map | Satellite | Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI · Terms of Use\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Habitat\n  > More..\n  > Map\n  > Satellite\n  > Terrain\n  > Playa del Carmen\n  > ★★★☆☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984-873 4000\n\n7.约会地点：Playa del Carmen\n\n[图13 截图] Windows PowerShell 终端界面，运行 Get-FileHash -Algorithm MD5 命令对 C:\\Users\\86184\\Desktop\\image1.png 计算 MD5 哈希值，输出三列表格显示算法、Hash 与 Path。\n  Algorithm: MD5\n  Hash: AADEACE50997B1BA24B09AC2EF1940B7\n  Path: C:\\Users\\86184\\Desktop\\image1..\n  Command: Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\image1.png\n  Prompt: PS C:\\Users\\86184>\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: image1.png\n  > 安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows\n  > PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\image1.png\n  > Algorithm          Hash                                            Path\n  > --------           ----                                            ----\n  > MD5                AADEACE50997B1BA24B09AC2EF1940B7                 C:\\Users\\86184\\Desktop\\image1..\n  > PS C:\\Users\\86184>\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "Ann的电邮地址：sneakyg33k@aol.com",
+      "answer_candidates": [
+        "Ann的电邮地址：sneakyg33k@aol.com",
+        "分析步骤必须清楚、详细，且有中间过程（截图）；",
+        "利用Wireshark打开“潜逃之谜.pcap文件”；",
+        "Ann的电邮地址：sneakyg33k@aol.com",
+        "Ann的电邮地址：sneakyg33k@aol.com",
+        "1.Ann的电邮地址：sneakyg33k@aol.com",
+        "1.Ann的电邮地址：sneakyg33k@aol.com"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "Ann邮箱口令：558r00lz",
+      "answer_candidates": [
+        "Ann邮箱口令：558r00lz",
+        "撰写实验报告；",
+        "分析每个包信息，识别与SMTP协议相关的协议包，并在实验报告中记 录SMTP协议相关的数据包；",
+        "Ann邮箱口令：558r00lz",
+        "Ann邮箱口令：558r00lz",
+        "2.Ann邮箱口令：558r00lz",
+        "2.Ann邮箱口令：558r00lz"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "情人的电邮地址：mistersecretx@aol.com",
+      "answer_candidates": [
+        "情人的电邮地址：mistersecretx@aol.com",
+        "注意：有多个邮件哦！",
+        "利用Wireshark的流分析功能，重建Email流内容，记录相关证据：右 键点击SMTP相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；",
+        "情人的电邮地址：mistersecretx@aol.com",
+        "情人的电邮地址：mistersecretx@aol.com",
+        "3.情人的电邮地址：mistersecretx@aol.com"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "携带的两个东西：fake passport and a bathing suit.",
+      "answer_candidates": [
+        "携带的两个东西：fake passport and a bathing suit.",
+        "成绩评定依据分析步骤及邮件数量及内容。",
+        "利用Outlook等工具打开转储的eml格式文件，提取文件和邮件内容；",
+        "携带的两个东西：fake passport and a bathing suit.",
+        "携带的两个东西：fake passport and a bathing suit.",
+        "4.携带的两个东西：fake passport and a bathing suit."
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "附件名称：secretrendezvous.docx",
+      "answer_candidates": [
+        "附件名称：secretrendezvous.docx",
+        "完成邮件信息重建，并回答上述问题。",
+        "附件名称：secretrendezvous.docx",
+        "附件名称：secretrendezvous.docx",
+        "5.附件名称：secretrendezvous.docx"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": [
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "Playa del Carmen",
+      "answer_candidates": [
+        "约会地点：Playa del Carmen",
+        "约会地点：Playa del Carmen",
+        "约会地点：Playa del Carmen",
+        "7.约会地点：Playa del Carmen"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": [
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7"
+      ]
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面，打开\"逃逸事件.pcap\"文件，未应用显示过滤器，包列表显示前15个数据包，包含 Syslog、ARP、NTP、BROWSE、NBNS 协议；底部详情面板展开 Frame 1 详细信息及十六进制视图。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "逃逸事件.pcap - Wireshark"
+        },
+        {
+          "name": "Filter",
+          "value": "(空)"
+        },
+        {
+          "name": "File",
+          "value": "\"D:\\1数字取证\\逃逸事件.pcap\" 327 K..."
+        },
+        {
+          "name": "Packets",
+          "value": "572 Displayed: 572 Marked: 0"
+        },
+        {
+          "name": "Load time",
+          "value": "0:00.043"
+        },
+        {
+          "name": "Profile",
+          "value": "Default"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.",
+        "2 3.494968 Vmware_c0:00:02 Dell_4d:4f:ae ARP Who has 192.168.1.159? Tell 192.168.1.2",
+        "3 3.495261 Dell_4d:4f:ae Vmware_c0:00:02 ARP 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170 Vmware_9b:ee:14 Vmware_c0:89:a6 ARP Who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409 Vmware_c0:89:a6 Vmware_9b:ee:14 ARP 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP NTP broadcast",
+        "10 49.058250 192.168.1.159 192.168.1.255 BROWSE Get Backup List Request",
+        "12 49.064404 192.168.1.159 192.168.1.255 NBNS Name query NB WORKGROUP<1b>",
+        "15 49.811668 192.168.1.10 192.168.1.30 Syslog KERN.WARNING: Oct 10 12:34:43 gateway kernel: [46785.",
+        "Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)",
+        "Ethernet II, Src: Vmware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: Vmware_c0:89:a6 (00:0c:29:c0:89:a6)",
+        "Internet Protocol, Src: 192.168.1.10 (192.168.1.10), Dst: 192.168.1.30 (192.168.1.30)"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，应用了 \"smtp\" 显示过滤器，包列表仅显示 SMTP 协议包（56~77），展示了与 cia-mc06.mx.aol.com 之间的 EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 等 SMTP 交互；底部详情展开 Frame 65 的 SMTP 协议。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Frame",
+          "value": "65: 72 bytes on wire (576 bits), 72 bytes captured (576 bits)"
+        },
+        {
+          "name": "Src Port",
+          "value": "submission (587)"
+        },
+        {
+          "name": "Dst Port",
+          "value": "nsstp (1036)"
+        },
+        {
+          "name": "File",
+          "value": "\"D:\\1数字取证\\逃逸事件.pcap\" 327 K..."
+        },
+        {
+          "name": "Packets",
+          "value": "572 Displayed: 247 Marked: 0"
+        },
+        {
+          "name": "Load time",
+          "value": "0:00.015"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTHENTICATION SUCCESSFUL",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN",
+        "62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZzMza0Bhb2wuY29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4cjjAwbHO=",
+        "68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>",
+        "77 83.808024 64.12.102.142 192.168.1.159 SMTP S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY IT"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark \"Follow TCP Stream\" 窗口，完整显示与 cia-mc07.mx.aol.com 的 SMTP 会话内容（含 EHLO、AUTH LOGIN Base64 凭据、MAIL FROM/RCPT TO、邮件头部 From/To/Subject/Date 等），显示模式为 Raw，会话大小 286285 字节。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "显示模式",
+          "value": "Raw"
+        },
+        {
+          "name": "Entire conversation",
+          "value": "286285 bytes"
+        },
+        {
+          "name": "服务器",
+          "value": "cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed;"
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        }
+      ],
+      "emails": [
+        "001101ca49ae$e93e45b0$9f01a8c0@annlaptop",
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark \"Follow TCP Stream\" 窗口叠加了 \"Save Follow Stream As\" 保存对话框，背景显示 SMTP 会话内容，对话框要求输入保存文件名，保存路径为 \"1数字取证\" 文件夹。",
+      "fields": [
+        {
+          "name": "主窗口标题",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "对话框标题",
+          "value": "Wireshark: Save Follow Stream As"
+        },
+        {
+          "name": "Name",
+          "value": "(空)"
+        },
+        {
+          "name": "Save in folder",
+          "value": "1数字取证"
+        },
+        {
+          "name": "Entire conversation",
+          "value": "286285 bytes"
+        },
+        {
+          "name": "显示模式",
+          "value": "Raw"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO annlaptop",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "other",
+      "visible_summary": "Windows 资源管理器文件列表片段，展示三个文件的名称、修改日期、类型与大小，包含 WinHex19.rar、shiyan4.eml、Running_Linux_OSX.md。",
+      "fields": [
+        {
+          "name": "WinHex19.rar 修改日期",
+          "value": "2025/6/10 21:43"
+        },
+        {
+          "name": "WinHex19.rar 类型",
+          "value": "360压缩 RAR 文件"
+        },
+        {
+          "name": "WinHex19.rar 大小",
+          "value": "5,295 KB"
+        },
+        {
+          "name": "shiyan4.eml 修改日期",
+          "value": "2025/7/10 19:15"
+        },
+        {
+          "name": "shiyan4.eml 类型",
+          "value": "E-mail Message"
+        },
+        {
+          "name": "shiyan4.eml 大小",
+          "value": "280 KB"
+        },
+        {
+          "name": "Running_Linux_OSX.md 修改日期",
+          "value": "2025/4/14 17:08"
+        },
+        {
+          "name": "Running_Linux_OSX.md 类型",
+          "value": "MD 文件"
+        },
+        {
+          "name": "Running_Linux_OSX.md 大小",
+          "value": "7 KB"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "Running_Linux_OSX.md",
+        "WinHex19.rar",
+        "shiyan4.eml"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "WinHex19.rar  2025/6/10 21:43  360压缩 RAR 文件  5,295 KB",
+        "shiyan4.eml  2025/7/10 19:15  E-mail Message  280 KB",
+        "Running_Linux_OSX.md  2025/4/14 17:08  MD 文件  7 KB"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "docx_view",
+      "visible_summary": "Word 文档正文片段，显示一封邮件正文的开头内容，含 \"Hi sweetheart!\" 称呼和 \"love, Ann\" 署名，并提示带假护照和浴衣以及附件中含地址。",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡的常用命令（删除、答复、转发、移动、标记等）。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "rendezvous - 邮件 (HTML)"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "文件",
+        "邮件",
+        "帮助",
+        "操作说明搜索",
+        "rendezvous - 邮件 (HTML)",
+        "垃圾邮件",
+        "删除",
+        "存档",
+        "答复",
+        "全部答复",
+        "转发",
+        "会议"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口片段，蓝色高亮显示两行 SMTP 数据，分别为 SMTP 响应与 SMTP 命令行，内容为 Base64 编码字符串。",
+      "fields": [
+        {
+          "name": "S: (Server)",
+          "value": "334 UGFzc3dvcmQ6"
+        },
+        {
+          "name": "C: (Client)",
+          "value": "NTU4cJjAwbHo="
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "SMTP  S: 334 UGFzc3dvcmQ6",
+        "SMTP  C: NTU4cJjAwbHo="
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡，含删除/答复/转发/移动/标记等按钮。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "rendezvous - 邮件 (HTML)"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "rendezvous - 邮件 (HTML)",
+        "文件",
+        "邮件",
+        "帮助",
+        "操作说明搜索",
+        "删除",
+        "存档",
+        "答复",
+        "全部答复",
+        "转发",
+        "会议",
+        "其他"
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件客户端打开的 'rendezvous' 邮件窗口，标题栏显示 'rendezvous - 邮件 (HTML)'，功能区为 邮件 选项卡，含删除/答复/转发/移动/标记等按钮。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "rendezvous - 邮件 (HTML)"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "rendezvous - 邮件 (HTML)",
+        "文件",
+        "邮件",
+        "帮助",
+        "操作说明搜索",
+        "删除",
+        "存档",
+        "答复",
+        "全部答复",
+        "转发",
+        "会议",
+        "其他"
+      ]
+    },
+    {
+      "figure": "图11",
+      "scene": "md5_tool",
+      "visible_summary": "Windows PowerShell 窗口，使用 Get-FileHash 计算 secretrendezvous.docx 的 MD5 值；首次使用相对路径报错（找不到路径），改用绝对路径 C:\\Users\\86184\\Desktop\\secretrendezvous.docx 后成功输出 MD5 哈希。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "Windows PowerShell"
+        },
+        {
+          "name": "提示符",
+          "value": "PS C:\\Users\\86184>"
+        },
+        {
+          "name": "命令1",
+          "value": "Get-FileHash -Algorithm MD5 .\\secretrendezvous.docx"
+        },
+        {
+          "name": "错误信息",
+          "value": "Resolve-Path : 找不到路径 'C:\\Users\\86184\\secretrendezvous.docx'，因为该路径不存在。"
+        },
+        {
+          "name": "命令2",
+          "value": "Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\secretrendezvous.docx"
+        },
+        {
+          "name": "Algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "Hash",
+          "value": "9E423E11DB88F01BBFF81172839E1923"
+        },
+        {
+          "name": "Path",
+          "value": "C:\\Users\\86184\\Desktop\\secret..."
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Windows PowerShell",
+        "版权所有 (C) Microsoft Corporation。保留所有权利。",
+        "安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows",
+        "PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 .\\secretrendezvous.docx",
+        "Resolve-Path : 找不到路径 'C:\\Users\\86184\\secretrendezvous.docx'，因为该路径不存在。",
+        "所在位置 C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Utility\\Microsoft.PowerShell.Utility.psm1:110 字符: 36",
+        "+ $pathsToProcess += Resolve-Path $Path | Foreach-Object ...",
+        "+ CategoryInfo : ObjectNotFound: (C:\\Users\\86184\\secretrendezvous.docx:String) [Resolve-Path], ItemNotFoundException",
+        "+ FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand",
+        "PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\secretrendezvous.docx",
+        "Algorithm  Hash                              Path",
+        "---------  ----                              ----"
+      ]
+    },
+    {
+      "figure": "图12",
+      "scene": "map",
+      "visible_summary": "Google Maps 地图截图，显示墨西哥 Playa del Carmen 区域；信息气泡展示 'Playa del Carmen' 商家信息，含地址 '1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico' 及电话 '01 984-873 4000'。",
+      "fields": [
+        {
+          "name": "地点名称",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评论数",
+          "value": "36 reviews"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984-873 4000"
+        },
+        {
+          "name": "操作链接",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send · Edit"
+        },
+        {
+          "name": "地图控件",
+          "value": "More.. | Map | Satellite | Terrain"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI · Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Galaxia del Carmen",
+        "Misión del Carmen",
+        "Mundo Habitat",
+        "More..",
+        "Map",
+        "Satellite",
+        "Terrain",
+        "Playa del Carmen",
+        "★★★☆☆ 36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984-873 4000"
+      ]
+    },
+    {
+      "figure": "图13",
+      "scene": "md5_tool",
+      "visible_summary": "Windows PowerShell 终端界面，运行 Get-FileHash -Algorithm MD5 命令对 C:\\Users\\86184\\Desktop\\image1.png 计算 MD5 哈希值，输出三列表格显示算法、Hash 与 Path。",
+      "fields": [
+        {
+          "name": "Algorithm",
+          "value": "MD5"
+        },
+        {
+          "name": "Hash",
+          "value": "AADEACE50997B1BA24B09AC2EF1940B7"
+        },
+        {
+          "name": "Path",
+          "value": "C:\\Users\\86184\\Desktop\\image1.."
+        },
+        {
+          "name": "Command",
+          "value": "Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\image1.png"
+        },
+        {
+          "name": "Prompt",
+          "value": "PS C:\\Users\\86184>"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "aadeace50997b1ba24b09ac2ef1940b7"
+      ],
+      "filenames": [
+        "image1.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "安装最新的 PowerShell，了解新功能和改进！https://aka.ms/PSWindows",
+        "PS C:\\Users\\86184> Get-FileHash -Algorithm MD5 C:\\Users\\86184\\Desktop\\image1.png",
+        "Algorithm          Hash                                            Path",
+        "--------           ----                                            ----",
+        "MD5                AADEACE50997B1BA24B09AC2EF1940B7                 C:\\Users\\86184\\Desktop\\image1..",
+        "PS C:\\Users\\86184>"
+      ]
+    }
+  ]
+}

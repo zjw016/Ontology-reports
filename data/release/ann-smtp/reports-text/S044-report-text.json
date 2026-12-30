@@ -1,0 +1,299 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S044",
+  "student_name": "S044",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流\n逆向分析实验报告\n姓名     S044\n学号    S044\n2025年7月7日\n基于Wireshark网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。\n幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分\n析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可\n能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n实验环境/实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n实验环境：\n网络数据流文件：潜逃之谜.pcap 文件。\n实验任务\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）提取邮件内容及附件，计算哈希值；\n（4）完成实验分析题\n实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n具体过程：\n1. 数据包初步分析\n使用Wireshark打开“逃逸事件.pcap”文件，通过过滤规则smtp筛选邮件相关流量，发现2个邮件会话流。\n2. SMTP协议数据包识别与邮件流重建\n对TCP端口25、587、465进行流量分析，可以查到包含“Subject:”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。\n3. 邮件内容提取与分析\n通过outlook打开邮件，提取到以下信息：\n邮箱口令：sneakyg33k@aol.com（从AUTH LOGIN命令的Base64解码获得）\n附件名称：secretrendezvous.docx\n4. 附件提取与分析\n从邮件流中提取Base64编码的附件数据，解码后保存为文件，并计算MD5哈希值：附件MD5：9e423e11db88f01bbff81172839e1923\n解析附件文档，提取到：\n文本内容：“Meet me at the fountain near the rendezvous point. Address below. I’m bringing all the cash.”\nMD5哈希值：aadeace50997b1ba24b09ac2ef1940b7\n图片信息：PNG格式，尺寸756×439",
+  "fused_document_text": "实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n具体过程：\n\n1. 数据包初步分析\n\n使用Wireshark打开“逃逸事件.pcap”文件，通过过滤规则smtp筛选邮件相关流量，发现2个邮件会话流。\n\n[图1 截图] Wireshark 主界面，显示过滤为 smtp 的邮件事件流，含两封邮件的 SMTP 交互过程（EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 等），下方为当前帧的协议解析面板。\n  Filter: smtp\n  File: D:\\Desktop\\数字取证\\数字取证实验...\n  Packets: 572\n  Displayed: 247\n  Marked: 0\n  Load time: 0:00.005\n  邮箱: mistersecretx@aol.com, sec558@gmail.com, sneakyg33k@aol.com\n  文件名: trace邮件.pcap\n  SMTP: AUTH LOGIN, DATA, EHLO ann1aptop, MAIL FROM: <sneakyg33k@aol.com>, QUIT, RCPT TO: <mistersecretx@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 56 82.9889 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.9984 192.168.1.159 64.12.102.142 SMTP C: EHLO ann1aptop\n  > 60 83.1096 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.2202 64.12.102.142 192.168.1.159 SMTP S: 334 vXN1cm5hbWU6\n  > 63 83.2210 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZzzMza0Bhb2wuY29t\n  > 65 83.3313 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.3319 192.168.1.159 64.12.102.142 SMTP C: NTU4cjAwbHo=\n  > 68 83.4626 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.4654 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.5796 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n  > 77 83.8080 64.12.102.142 192.168.1.159 SMTP S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 78 83.8106 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1348 bytes\n\n2. SMTP协议数据包识别与邮件流重建\n\n对TCP端口25、587、465进行流量分析，可以查到包含“Subject:”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。\n\n[图2 截图] Wireshark Follow TCP Stream 窗口，Raw 模式显示 cia-mc07.mx.aol.com 的 ESMTP 会话，包含 EHLO、AUTH LOGIN 认证（Base64 用户名与口令）、MAIL FROM、RCPT TO 等命令，总计 286285 字节。\n  Stream Content: Follow TCP Stream\n  Entire conversation: 286285 bytes\n  Display: Raw\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO ann1aptop, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <mistersecretx@aol.com>\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO ann1aptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n3. 邮件内容提取与分析\n\n通过outlook打开邮件，提取到以下信息：\n\n邮箱口令：sneakyg33k@aol.com（从AUTH LOGIN命令的Base64解码获得）\n\n附件名称：secretrendezvous.docx\n\n[图3 截图] Outlook 网页版收件箱视图，左侧为文件夹栏，邮件列表显示多封 Ann Dercover 发来的邮件（含 lunch next week、rendezvous 主题），右侧打开 lunch next week 邮件，显示发送给 sec558@gmail.com。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周一 2025/7/7 16:24\n  主题: lunch next week\n  附件: secretrendezv...\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: secretrendezv...\n  > Ann Dercover\n  > lunch next week\n  > 16:24\n  > Sorry I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > Ann Dercover\n  > rendezvous\n  > 16:24\n  > Hi sweetheart! Bring your fake p...\n  > secretrendezv...\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > 周一 2025/7/7 16:24\n\n4. 附件提取与分析\n\n从邮件流中提取Base64编码的附件数据，解码后保存为文件，并计算MD5哈希值：附件MD5：9e423e11db88f01bbff81172839e1923\n\n解析附件文档，提取到：\n\n文本内容：“Meet me at the fountain near the rendezvous point. Address below. I’m bringing all the cash.”\n\nMD5哈希值：aadeace50997b1ba24b09ac2ef1940b7\n\n图片信息：PNG格式，尺寸756×439\n\n[图4 截图] Google 地图截图，标注地点为墨西哥 Playa del Carmen（Playa del Carmen, 77780, Mexico），上方为邮件正文文字\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"。\n  地点名: Playa del Carmen\n  评论数: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图比例尺: 2000 ft / 1 km\n  地图视图: Map / Satellite / Terrain\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > 36 reviews - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions - Search nearby\n  > Zoom here - Save to My Maps - Send Edit\n  > More... Map Satellite Terrain\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > 2000 ft\n  > 1 km",
+  "process_section_text": "实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记\n\n录 SMTP 协议相关的数据包；\n\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右\n\n键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n\n（5）完成邮件信息重建，并回答上述问题。\n\n具体过程：\n\n1. 数据包初步分析\n\n使用Wireshark打开“逃逸事件.pcap”文件，通过过滤规则smtp筛选邮件相关流量，发现2个邮件会话流。\n\n[图1 截图] Wireshark 主界面，显示过滤为 smtp 的邮件事件流，含两封邮件的 SMTP 交互过程（EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 等），下方为当前帧的协议解析面板。\n  Filter: smtp\n  File: D:\\Desktop\\数字取证\\数字取证实验...\n  Packets: 572\n  Displayed: 247\n  Marked: 0\n  Load time: 0:00.005\n  邮箱: mistersecretx@aol.com, sec558@gmail.com, sneakyg33k@aol.com\n  文件名: trace邮件.pcap\n  SMTP: AUTH LOGIN, DATA, EHLO ann1aptop, MAIL FROM: <sneakyg33k@aol.com>, QUIT, RCPT TO: <mistersecretx@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 56 82.9889 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.9984 192.168.1.159 64.12.102.142 SMTP C: EHLO ann1aptop\n  > 60 83.1096 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.2202 64.12.102.142 192.168.1.159 SMTP S: 334 vXN1cm5hbWU6\n  > 63 83.2210 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZzzMza0Bhb2wuY29t\n  > 65 83.3313 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.3319 192.168.1.159 64.12.102.142 SMTP C: NTU4cjAwbHo=\n  > 68 83.4626 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.4654 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 72 83.5796 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n  > 77 83.8080 64.12.102.142 192.168.1.159 SMTP S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > 78 83.8106 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1348 bytes\n\n2. SMTP协议数据包识别与邮件流重建\n\n对TCP端口25、587、465进行流量分析，可以查到包含“Subject:”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。\n\n[图2 截图] Wireshark Follow TCP Stream 窗口，Raw 模式显示 cia-mc07.mx.aol.com 的 ESMTP 会话，包含 EHLO、AUTH LOGIN 认证（Base64 用户名与口令）、MAIL FROM、RCPT TO 等命令，总计 286285 字节。\n  Stream Content: Follow TCP Stream\n  Entire conversation: 286285 bytes\n  Display: Raw\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO ann1aptop, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <mistersecretx@aol.com>\n  > 220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400\n  > EHLO ann1aptop\n  > 250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n3. 邮件内容提取与分析\n\n通过outlook打开邮件，提取到以下信息：\n\n邮箱口令：sneakyg33k@aol.com（从AUTH LOGIN命令的Base64解码获得）\n\n附件名称：secretrendezvous.docx\n\n[图3 截图] Outlook 网页版收件箱视图，左侧为文件夹栏，邮件列表显示多封 Ann Dercover 发来的邮件（含 lunch next week、rendezvous 主题），右侧打开 lunch next week 邮件，显示发送给 sec558@gmail.com。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周一 2025/7/7 16:24\n  主题: lunch next week\n  附件: secretrendezv...\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: secretrendezv...\n  > Ann Dercover\n  > lunch next week\n  > 16:24\n  > Sorry I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > Ann Dercover\n  > rendezvous\n  > 16:24\n  > Hi sweetheart! Bring your fake p...\n  > secretrendezv...\n  > AD Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > 周一 2025/7/7 16:24\n\n4. 附件提取与分析\n\n从邮件流中提取Base64编码的附件数据，解码后保存为文件，并计算MD5哈希值：附件MD5：9e423e11db88f01bbff81172839e1923\n\n解析附件文档，提取到：\n\n文本内容：“Meet me at the fountain near the rendezvous point. Address below. I’m bringing all the cash.”\n\nMD5哈希值：aadeace50997b1ba24b09ac2ef1940b7\n\n图片信息：PNG格式，尺寸756×439\n\n[图4 截图] Google 地图截图，标注地点为墨西哥 Playa del Carmen（Playa del Carmen, 77780, Mexico），上方为邮件正文文字\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"。\n  地点名: Playa del Carmen\n  评论数: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图比例尺: 2000 ft / 1 km\n  地图视图: Map / Satellite / Terrain\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > 36 reviews - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions - Search nearby\n  > Zoom here - Save to My Maps - Send Edit\n  > More... Map Satellite Terrain\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > 2000 ft\n  > 1 km",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "数据包初步分析",
+      "answer_candidates": [
+        "数据包初步分析",
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+        "数据包初步分析",
+        "数据包初步分析",
+        "1. 数据包初步分析"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "SMTP协议数据包识别与邮件流重建",
+      "answer_candidates": [
+        "SMTP协议数据包识别与邮件流重建",
+        "分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记",
+        "SMTP协议数据包识别与邮件流重建",
+        "SMTP协议数据包识别与邮件流重建",
+        "2. SMTP协议数据包识别与邮件流重建"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "邮件内容提取与分析",
+      "answer_candidates": [
+        "邮件内容提取与分析",
+        "利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右",
+        "邮件内容提取与分析",
+        "邮件内容提取与分析",
+        "3. 邮件内容提取与分析"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "附件提取与分析",
+      "answer_candidates": [
+        "附件提取与分析",
+        "利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；",
+        "附件提取与分析",
+        "附件提取与分析",
+        "4. 附件提取与分析"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。",
+      "answer_candidates": [
+        "”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。",
+        "完成邮件信息重建，并回答上述问题。",
+        "5、587、465进行流量分析，可以查到包含“Subject:”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。",
+      "answer_candidates": [
+        "”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。",
+        "7、465进行流量分析，可以查到包含“Subject:”和“From:”字段SMTP数据包。右键点击数据包，选择“追踪流”→“TCP流”，将邮件流另存为.eml格式文件。"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，显示过滤为 smtp 的邮件事件流，含两封邮件的 SMTP 交互过程（EHLO、AUTH LOGIN、MAIL FROM、RCPT TO、DATA 等），下方为当前帧的协议解析面板。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "File",
+          "value": "D:\\Desktop\\数字取证\\数字取证实验..."
+        },
+        {
+          "name": "Packets",
+          "value": "572"
+        },
+        {
+          "name": "Displayed",
+          "value": "247"
+        },
+        {
+          "name": "Marked",
+          "value": "0"
+        },
+        {
+          "name": "Load time",
+          "value": "0:00.005"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "trace邮件.pcap"
+      ],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO ann1aptop",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "QUIT",
+        "RCPT TO: <mistersecretx@aol.com>",
+        "RCPT TO: <sec558@gmail.com>"
+      ],
+      "raw_lines": [
+        "56 82.9889 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.9984 192.168.1.159 64.12.102.142 SMTP C: EHLO ann1aptop",
+        "60 83.1096 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN",
+        "62 83.2202 64.12.102.142 192.168.1.159 SMTP S: 334 vXN1cm5hbWU6",
+        "63 83.2210 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZzzMza0Bhb2wuY29t",
+        "65 83.3313 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6",
+        "66 83.3319 192.168.1.159 64.12.102.142 SMTP C: NTU4cjAwbHo=",
+        "68 83.4626 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.4654 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>",
+        "72 83.5796 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>",
+        "77 83.8080 64.12.102.142 192.168.1.159 SMTP S: 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "78 83.8106 192.168.1.159 64.12.102.142 SMTP C: DATA fragment, 1348 bytes"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口，Raw 模式显示 cia-mc07.mx.aol.com 的 ESMTP 会话，包含 EHLO、AUTH LOGIN 认证（Base64 用户名与口令）、MAIL FROM、RCPT TO 等命令，总计 286285 字节。",
+      "fields": [
+        {
+          "name": "Stream Content",
+          "value": "Follow TCP Stream"
+        },
+        {
+          "name": "Entire conversation",
+          "value": "286285 bytes"
+        },
+        {
+          "name": "Display",
+          "value": "Raw"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO ann1aptop",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "RCPT TO: <mistersecretx@aol.com>"
+      ],
+      "raw_lines": [
+        "220 cia-mc07.mx.aol.com ESMTP mail_cia-mc07.1; Sat, 10 Oct 2009 15:37:56 -0400",
+        "EHLO ann1aptop",
+        "250-cia-mc07.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "email_client",
+      "visible_summary": "Outlook 网页版收件箱视图，左侧为文件夹栏，邮件列表显示多封 Ann Dercover 发来的邮件（含 lunch next week、rendezvous 主题），右侧打开 lunch next week 邮件，显示发送给 sec558@gmail.com。",
+      "fields": [
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "日期",
+          "value": "周一 2025/7/7 16:24"
+        },
+        {
+          "name": "主题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "附件",
+          "value": "secretrendezv..."
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezv..."
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Ann Dercover",
+        "lunch next week",
+        "16:24",
+        "Sorry I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "Ann Dercover",
+        "rendezvous",
+        "16:24",
+        "Hi sweetheart! Bring your fake p...",
+        "secretrendezv...",
+        "AD Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: sec558@gmail.com",
+        "周一 2025/7/7 16:24"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "map",
+      "visible_summary": "Google 地图截图，标注地点为墨西哥 Playa del Carmen（Playa del Carmen, 77780, Mexico），上方为邮件正文文字\"Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\"。",
+      "fields": [
+        {
+          "name": "地点名",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评论数",
+          "value": "36 reviews"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "地图比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "地图视图",
+          "value": "Map / Satellite / Terrain"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "36 reviews - more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions - Search nearby",
+        "Zoom here - Save to My Maps - Send Edit",
+        "More... Map Satellite Terrain",
+        "©2009 Google - Map data ©2009 INEGI - Terms of Use",
+        "2000 ft",
+        "1 km"
+      ]
+    }
+  ]
+}

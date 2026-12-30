@@ -1,0 +1,247 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S032",
+  "student_name": "S032",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析实验报告\n姓名      S032\n学号   S032\n2025年7月7日\n基于Wireshark的网络数据流逆向分析\n一、实验目的\n取证调查人员针对嫌疑人Ann进行网络监控，有一天突然发现其逃走了。幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann的电邮地址是什么？\n（2）Ann邮箱口令是什么？\n（3）Ann秘密爱人的电邮地址是什么？\n（4）Ann告诉她爱人携带哪两个东西？\n（5）Ann发送给她爱人的附件名称是什么？\n（6）Ann发送给她爱人的附件的md5哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的md5哈希值是什么？\n二、实验环境/实验要求\n实验环境：Wireshark工具，要求：\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件；\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用Wireshark打开“潜逃之谜.pcap文件”；\n（2）分析每个包信息，识别与SMTP协议相关的协议包，并在实验报告中记录SMTP协议相关的数据包；\n（3）利用Wireshark的流分析功能，重建Email流内容，记录相关证据：右键点击SMTP相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用Outlook等工具打开转储的eml格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n在Wireshark中打开pcap文件，并利用过滤器过滤出SMTP数据包，如图：\n分别进行追踪TCP流，得到两组TCP流，分别是No.53~88和No.113~569。将两组电子邮件TCP流恢复为result.eml和result2.eml。其中可得Ann电邮口令为：NTU4cjAwbHo=，Base64解码得到：558r00lz。\n利用outlook打开两份电子邮件可得：\nAnn的电邮地址为：sneakyg33k@aol.com；Ann秘密爱人的电邮地址为：mistersecretx@aol.com。Ann告诉她爱人需要携带假护照（fake passport）和游泳衣（bathing suit）。附件名称为secretrendezvous.docx，保存后计算MD5哈希值为：9e423e11db88f01bbff81172839e1923。将附件另存为zip，提取其中的原图，计算文档图片MD5哈希值为：aadeace50997b1ba24b09ac2ef1940b7。\n打开附件文档，他们约会的地址在墨西哥普拉亚德尔卡曼。",
+  "fused_document_text": "四、实验过程\n\n在Wireshark中打开pcap文件，并利用过滤器过滤出SMTP数据包，如图：\n\n[图1 截图] Wireshark 抓包界面，文件名为「逃逸事件.pcap」，显示过滤器为 tcp.stream eq 0 的 SMTP 会话包列表。包含 TCP 三次握手、EHLO、AUTH LOGIN、用户名/密码 Base64、MAIL FROM 等命令。第 66 行 C: Pass: NTU4c jAwbHo= 被红框高亮，下方展开 IPv4 包头详情。\n  显示过滤器: tcp.stream eq 0\n  pcap 文件名: 逃逸事件.pcap\n  分组/已显示: 572 / 36 (6.3%)\n  配置: Default\n  邮箱: sneakyg33k@aol.com\n  SMTP: 250 OK, AUTH LOGIN, EHLO annlaptop, MAIL FROM:<sneakyg33k@aol.com>, Pass: NTU4c jAwbHo=, User: c251Vwt5ZzMza0Bhb2wuY29t\n  > 53 82.707578 192.168.1.159 64.12.102.142 TCP 62 1036 → 587 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM\n  > 55 82.822388 192.168.1.159 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN X..\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251Vwt5ZzMza0Bhb2wuY29t\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c jAwbHo=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n\n分别进行追踪TCP流，得到两组TCP流，分别是No.53~88和No.113~569。将两组电子邮件TCP流恢复为result.eml和result2.eml。其中可得Ann电邮口令为：NTU4cjAwbHo=，Base64解码得到：558r00lz。\n\n利用outlook打开两份电子邮件可得：\n\n[图2 截图] 邮件客户端窗口，标题「lunch next week」。显示 Ann Dercover (sneakyg33k@aol.com) 于 2009-10-10 21:35 发给 sec558@gmail.com 的邮件，内容为关于下周午餐的取消通知。\n  邮件标题: lunch next week\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  发送时间: 周六 2009-10-10 21:35\n  操作按钮: 复制到 / 全部答复 / 缩放 / 打印 / 答复 / 转发\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009-10-10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n[图3 截图] 邮件客户端窗口，标题「rendezvous」。显示 Ann Dercover (sneakyg33k@aol.com) 于 2009-10-10 21:38 发给 mistersecretx@aol.com 的邮件，主题为约会，带有 secretrendezvous.docx 附件，正文提到带假护照和泳衣。\n  邮件标题: rendezvous\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  发送时间: 周六 2009-10-10 21:38\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > 周六 2009-10-10 21:38\n  > secretrendezvous.docx  203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\nAnn的电邮地址为：sneakyg33k@aol.com；Ann秘密爱人的电邮地址为：mistersecretx@aol.com。Ann告诉她爱人需要携带假护照（fake passport）和游泳衣（bathing suit）。附件名称为secretrendezvous.docx，保存后计算MD5哈希值为：9e423e11db88f01bbff81172839e1923。将附件另存为zip，提取其中的原图，计算文档图片MD5哈希值为：aadeace50997b1ba24b09ac2ef1940b7。\n\n[图4 截图] Word 文档中的截图，标题为 Google 地图，显示墨西哥 Playa del Carmen 的位置。地图信息气泡显示地址为 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida, Playa del Carmen, 77780, Mexico，电话 01 984 873 4000。正文上方有约会说明文字。\n  地名: Playa del Carmen\n  评分/评论: ★★★★☆ 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图操作: More... / Map / Satellite / Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★★☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > More...  Map  Satellite  Terrain\n\n打开附件文档，他们约会的地址在墨西哥普拉亚德尔卡曼。",
+  "process_section_text": "四、实验过程\n\n在Wireshark中打开pcap文件，并利用过滤器过滤出SMTP数据包，如图：\n\n[图1 截图] Wireshark 抓包界面，文件名为「逃逸事件.pcap」，显示过滤器为 tcp.stream eq 0 的 SMTP 会话包列表。包含 TCP 三次握手、EHLO、AUTH LOGIN、用户名/密码 Base64、MAIL FROM 等命令。第 66 行 C: Pass: NTU4c jAwbHo= 被红框高亮，下方展开 IPv4 包头详情。\n  显示过滤器: tcp.stream eq 0\n  pcap 文件名: 逃逸事件.pcap\n  分组/已显示: 572 / 36 (6.3%)\n  配置: Default\n  邮箱: sneakyg33k@aol.com\n  SMTP: 250 OK, AUTH LOGIN, EHLO annlaptop, MAIL FROM:<sneakyg33k@aol.com>, Pass: NTU4c jAwbHo=, User: c251Vwt5ZzMza0Bhb2wuY29t\n  > 53 82.707578 192.168.1.159 64.12.102.142 TCP 62 1036 → 587 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM\n  > 55 82.822388 192.168.1.159 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN X..\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251Vwt5ZzMza0Bhb2wuY29t\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c jAwbHo=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK\n\n分别进行追踪TCP流，得到两组TCP流，分别是No.53~88和No.113~569。将两组电子邮件TCP流恢复为result.eml和result2.eml。其中可得Ann电邮口令为：NTU4cjAwbHo=，Base64解码得到：558r00lz。\n\n利用outlook打开两份电子邮件可得：\n\n[图2 截图] 邮件客户端窗口，标题「lunch next week」。显示 Ann Dercover (sneakyg33k@aol.com) 于 2009-10-10 21:35 发给 sec558@gmail.com 的邮件，内容为关于下周午餐的取消通知。\n  邮件标题: lunch next week\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  发送时间: 周六 2009-10-10 21:35\n  操作按钮: 复制到 / 全部答复 / 缩放 / 打印 / 答复 / 转发\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009-10-10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n[图3 截图] 邮件客户端窗口，标题「rendezvous」。显示 Ann Dercover (sneakyg33k@aol.com) 于 2009-10-10 21:38 发给 mistersecretx@aol.com 的邮件，主题为约会，带有 secretrendezvous.docx 附件，正文提到带假护照和泳衣。\n  邮件标题: rendezvous\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  发送时间: 周六 2009-10-10 21:38\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > 周六 2009-10-10 21:38\n  > secretrendezvous.docx  203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\nAnn的电邮地址为：sneakyg33k@aol.com；Ann秘密爱人的电邮地址为：mistersecretx@aol.com。Ann告诉她爱人需要携带假护照（fake passport）和游泳衣（bathing suit）。附件名称为secretrendezvous.docx，保存后计算MD5哈希值为：9e423e11db88f01bbff81172839e1923。将附件另存为zip，提取其中的原图，计算文档图片MD5哈希值为：aadeace50997b1ba24b09ac2ef1940b7。\n\n[图4 截图] Word 文档中的截图，标题为 Google 地图，显示墨西哥 Playa del Carmen 的位置。地图信息气泡显示地址为 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida, Playa del Carmen, 77780, Mexico，电话 01 984 873 4000。正文上方有约会说明文字。\n  地名: Playa del Carmen\n  评分/评论: ★★★★☆ 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图操作: More... / Map / Satellite / Terrain\n  比例尺: 2000 ft / 1 km\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > ★★★★☆ 36 reviews · more info »\n  > 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > More...  Map  Satellite  Terrain\n\n打开附件文档，他们约会的地址在墨西哥普拉亚德尔卡曼。",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "NTU4cjAwbHo=，Base64解码得到：558r00lz。",
+      "answer_candidates": [
+        "NTU4cjAwbHo=，Base64解码得到：558r00lz。",
+        "2.eml。其中可得Ann电邮口令为：NTU4cjAwbHo=，Base64解码得到：558r00lz。"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "result.eml",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 抓包界面，文件名为「逃逸事件.pcap」，显示过滤器为 tcp.stream eq 0 的 SMTP 会话包列表。包含 TCP 三次握手、EHLO、AUTH LOGIN、用户名/密码 Base64、MAIL FROM 等命令。第 66 行 C: Pass: NTU4c jAwbHo= 被红框高亮，下方展开 IPv4 包头详情。",
+      "fields": [
+        {
+          "name": "显示过滤器",
+          "value": "tcp.stream eq 0"
+        },
+        {
+          "name": "pcap 文件名",
+          "value": "逃逸事件.pcap"
+        },
+        {
+          "name": "分组/已显示",
+          "value": "572 / 36 (6.3%)"
+        },
+        {
+          "name": "配置",
+          "value": "Default"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "250 OK",
+        "AUTH LOGIN",
+        "EHLO annlaptop",
+        "MAIL FROM:<sneakyg33k@aol.com>",
+        "Pass: NTU4c jAwbHo=",
+        "User: c251Vwt5ZzMza0Bhb2wuY29t"
+      ],
+      "raw_lines": [
+        "53 82.707578 192.168.1.159 64.12.102.142 TCP 62 1036 → 587 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM",
+        "55 82.822388 192.168.1.159 64.12.102.142 TCP 54 1036 → 587 [ACK] Seq=1 Ack=1 Win=64240 Len=0",
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP 134 S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP 70 C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP 305 S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | AUTH=LOGIN PLAIN XAOL-UAS-MB | AUTH LOGIN PLAIN X..",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP 66 C: AUTH LOGIN",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP 80 C: User: c251Vwt5ZzMza0Bhb2wuY29t",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP 68 C: Pass: NTU4c jAwbHo=",
+        "68 83.462637 64.12.102.142 192.168.1.159 SMTP 85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP 87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "71 83.578844 64.12.102.142 192.168.1.159 SMTP 62 S: 250 OK"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端窗口，标题「lunch next week」。显示 Ann Dercover (sneakyg33k@aol.com) 于 2009-10-10 21:35 发给 sec558@gmail.com 的邮件，内容为关于下周午餐的取消通知。",
+      "fields": [
+        {
+          "name": "邮件标题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "发送时间",
+          "value": "周六 2009-10-10 21:35"
+        },
+        {
+          "name": "操作按钮",
+          "value": "复制到 / 全部答复 / 缩放 / 打印 / 答复 / 转发"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "lunch next week",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：sec558@gmail.com",
+        "周六 2009-10-10 21:35",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端窗口，标题「rendezvous」。显示 Ann Dercover (sneakyg33k@aol.com) 于 2009-10-10 21:38 发给 mistersecretx@aol.com 的邮件，主题为约会，带有 secretrendezvous.docx 附件，正文提到带假护照和泳衣。",
+      "fields": [
+        {
+          "name": "邮件标题",
+          "value": "rendezvous"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "发送时间",
+          "value": "周六 2009-10-10 21:38"
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "rendezvous",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：mistersecretx@aol.com",
+        "周六 2009-10-10 21:38",
+        "secretrendezvous.docx  203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "map",
+      "visible_summary": "Word 文档中的截图，标题为 Google 地图，显示墨西哥 Playa del Carmen 的位置。地图信息气泡显示地址为 1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida, Playa del Carmen, 77780, Mexico，电话 01 984 873 4000。正文上方有约会说明文字。",
+      "fields": [
+        {
+          "name": "地名",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分/评论",
+          "value": "★★★★☆ 36 reviews"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "地图操作",
+          "value": "More... / Map / Satellite / Terrain"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "★★★★☆ 36 reviews · more info »",
+        "1 Av. Constituyentes 1 Calle 10 x 1a 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send Edit",
+        "More...  Map  Satellite  Terrain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S006",
+  "student_name": "S006",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "HTTP网络数据流逆向分析实验\n一、实验目的\n1.掌握使用 Wireshark 对 明文 HTTP 抓包进行会话定位、对象导出与内容还原的基本方法。\n2.理解钓鱼站点在流量中的典型表现：可疑域名、仿冒登录页、表单凭据外泄、登录后欺诈文案。\n3.学会从 PCAP 中还原 HTML 页面，核对页面标题，并对导出对象计算 MD5，形成可复核的取证结论。\n4.能根据 HTTP 请求／响应与 POST 表单字段，还原用户在钓鱼页上的关键操作链条，并用截图与文字说明支撑结论。\n二、实验要求\n1.独立完成：须基于给定 PCAP 自行分析；禁止直接抄袭他人报告答案而无过程截图。\n2.工具使用：以 Wireshark 为主；可用记事本／浏览器（建议离线/隔离环境）查看导出的 HTML；可用系统自带工具计算 MD5。\n3.安全与伦理：本实验材料为公开教学用模拟流量，含演示用账号密码；不得将导出页面在联网环境打开或访问真实钓鱼域名；报告中的凭证仅用于本实验说明。\n4.报告规范：\n按实验过程各步骤顺序书写，每题须有对应过程截图（过滤条件、跟流、Export Objects、哈希命令、页面内容等）。截图须清晰可读，关键字段可用红框标注。文末单独给出实验结果／答案汇总表。 评分侧重过程分看操作是否可复核（能否看出你如何得到该结论）；答案分看 5 道题结论是否正确、完整。\n围绕以下问题展开调查，提取相关证据\n（1）钓鱼站点的 HTTP Host 域名是什么？\n（2）受害者打开的钓鱼登录页，其 HTML 的 <title>标题是什么？\n（3）可以在PCAP中提取几张PNG的图片？\n（4）受害者提交登录表单时，填写的账号（邮箱）与密码分别是什么？\n（5）登录后账户摘要页向用户展示的“账户受限”相关文案是什么？\n三、实验材料\n案件背景（简述）：某内网主机访问了一个仿冒支付（PayPal 风格）的网站。流量为 HTTP 明文。请你作为取证分析员，从抓包中还原钓鱼域名、登录页信息、用户提交的凭证，以及登录后诱导用户的「账户受限」文案。\n网络数据流文件：Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n实验过程\n实验结果汇总表（须填写）：\n题号\n调查内容\n你的结论\n1\n钓鱼站点域名（Host）\nHost: www.paypalaccountsloginn.myddns.com\\r\\n\n2\n登录页 HTML 标题\nLog in to your PayPal account\n3\nPNG的图片的数量\n2\n4\n登录账号／密码\nronald.mcdonald@mcdonalds.com/imahappyclown\n5\n账户受限相关文案\nYour account wiII be Iimited for more than 15 days.\nIt wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "fused_document_text": "实验过程\n\n[图1 截图] Wireshark packet list filtered by HTTP, with an HTTP GET request and headers expanded in the packet-details pane.\n  Display filter: http\n  Selected packet: 6\n  Selected frame time: 0.268940\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountslogin.mydns.com\n  Full request URI: http://www.paypalaccountslogin.mydns.com/webapps/b68f0/websrc\n  Response frame: 185\n  > No. Time Source Destination Protocol Length Info\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-ru\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n  > 662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-\n  > 674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1\n  > Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > GET /webapps/b68f0/websrc HTTP/1.1\\r\\n\n  > Host: www.paypalaccountslogin.mydns.com\\r\\n\n\n[图2 截图] Wireshark packet list with a context menu open; the Follow Stream submenu exposes HTTP Stream and TCP Stream.\n  Selected source: 10.6.29.101\n  Selected destination: 116.203.71.114\n  Selected protocol: HTTP\n  Selected length: 352\n  Follow Stream option: HTTP Stream Ctrl+Alt+Shift+H\n  Follow Stream option: TCP Stream Ctrl+Alt+Shift+T\n  > Source Destination Protocol Length Info\n  > Mark/Unmark Selected Ctrl+M\n  > Ignore/Unignore Selected Ctrl+D\n  > 设置/取消设置 时间参考 Ctrl+T\n  > 时间平移... Ctrl+Shift+T\n  > 分组注释\n  > 编辑解析的名称\n  > 作为过滤器应用\n  > 准备作为过滤器\n  > 对过滤器对话\n  > 对话着色\n  > SCTP\n\n[图3 截图] A PayPal-branded login page displays empty Email and Password fields, plus Log In and Sign Up controls.\n  Brand: PayPal\n  Login button: Log In\n  Recovery link: Having trouble logging in?\n  Registration button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n[图4 截图] An HTML source fragment shows a PayPal account-login title and script metadata containing long encoded values.\n  Title: Log in to your PayPal account\n  Meta charset: utf-8\n  Script metadata: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: en-US\n  > <!-[endif]-->\n  > <head>\n  > <title>Log in to your PayPal account</title>\n  > <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n  > <meta charset=\"utf-8\">\n  > [unclear]\n\n[图5 截图] Wireshark's Chinese File menu is open at Export Objects, showing HTTP as the selected object-export protocol.\n  Capture title: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Menu: 文件(F)\n  Selected export category: 导出对象\n  Selected export protocol: HTTP...\n  Visible export protocols: DICOM..., FTP-DATA..., HTTP..., IMF..., SMB..., TFTP..., X509AF...\n  文件名: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  > 文件(F) 编辑(E) 视图(V) 跳转(G) 捕获(C) 分析(A) 统计(S) 电话(V)\n  > 打开(O) Ctrl+O\n  > 打开最近的文件(R)\n  > 合并(M)...\n  > 从 Hex 转储导入(I)...\n  > 关闭(C) Ctrl+W\n  > 保存(S) Ctrl+S\n  > 另存为(A)... Ctrl+Shift+S\n  > 文件集合\n  > 导出指定分组...\n  > 导出分组解析结果\n  > 导出分组字节流(B)... Ctrl+Shift+X\n\n[图6 截图] An image viewer displays a dark PayPal page with the PayPal logo centered and the exported PNG filename at the top.\n  Filename: logo_paypal_106x27.png\n  Displayed brand: PayPal\n  文件名: logo_paypal_106x27.png\n  > 编辑\n  > logo_paypal_106x27.png\n  > PayPal\n\n[图7 截图] A dark terminal-like interface shows an empty input area, dropdown controls, language flag icons, and a small angled tab labeled “BEN.”\n  > BEN\n  > United States flag\n  > Canada flag\n  > Portugal flag\n  > United Kingdom flag\n  > Australia flag\n\n[图8 截图] An HTTP POST request and headers are displayed, including a long Cookie value and a URL-encoded login body containing account credentials.\n  Request: POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1\n  Accept: text/html, application/xhtml+xml, */*\n  Referer: http://www.paypalaccountslogin.myddns.com/webapps/b68f0/webscr\n  Accept-Language: en-US\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountslogin.myddns.com\n  Content-Length: 1205\n  DNT: 1\n  Connection: Keep-Alive\n  Cookie-Control: no-cache\n  login_email: ronald.mcdonald@mcdonalds.com\n  login_password: imahappyclown\n  btnLogin: Login\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Referer: http://www.paypalaccountslogin.myddns.com/webapps/b68f0/webscr\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountslogin.myddns.com\n  > Content-Length: 1205\n  > Cookie-Control: no-cache\n  > _csrf=acSpvh36coEL4FdljIbUk1hvXpr2sT%2FbdMVKo%3D&locale..x=en_US&processSignin=main&login_email=ronald.mcdonald@mcdonalds.com&login_password=imahappyclown&btnLogin=Login&bp_mid=v%3D1%3Ba1%3D11%7Ea2%3D0%7Ea3%3D17840%7Ea4%3DMozilla%7Ea5%3DNetScape%7Ea6%3D5.0%28Windows+NT+6.1%3B+WOW64%3B+Trident%2F7.0%3B+S\n  > HTTP/1.1 200 OK\n\n[图9 截图] A browser page source and find bar are shown; the search term “account” finds highlighted HTML text stating that the account will be limited.\n  Find term: account\n  Visible page message: Your account will be limited for more than 15 days.\n  > account\n  > <div class=\"row-fluid\">\n  > <style>\n  > div.dotted {\n  > .overDue {\n  > <div class=\"layout1\">\n  > <p> &Rho; ay&Rho; al is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your accoun[unclear]\n  > and we need more information to help provide you with secure service. Until we can collect this information, your access to sensitive account feature[unclear]\n  > will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience. </p>\n  > <div class=\"overDue\"><strong>Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds. </strong></div>\n  > <div class=\"dotted\">\n\n实验结果汇总表（须填写）：\n\n题号\n\n调查内容\n\n你的结论\n\n1\n\n钓鱼站点域名（Host）\n\nHost: www.paypalaccountsloginn.myddns.com\\r\\n\n\n2\n\n登录页 HTML 标题\n\nLog in to your PayPal account\n\n3\n\nPNG的图片的数量\n\n2\n\n4\n\n登录账号／密码\n\nronald.mcdonald@mcdonalds.com/imahappyclown\n\n5\n\n账户受限相关文案\n\nYour account wiII be Iimited for more than 15 days.\n\nIt wiII continue to be Iimited and you now do not have the abiIity to withdraw funds.",
+  "process_section_text": "实验过程\n\n[图1 截图] Wireshark packet list filtered by HTTP, with an HTTP GET request and headers expanded in the packet-details pane.\n  Display filter: http\n  Selected packet: 6\n  Selected frame time: 0.268940\n  Source: 10.6.29.101\n  Destination: 116.203.71.114\n  Protocol: HTTP\n  Length: 352\n  Info: GET /webapps/b68f0/websrc HTTP/1.1\n  Host: www.paypalaccountslogin.mydns.com\n  Full request URI: http://www.paypalaccountslogin.mydns.com/webapps/b68f0/websrc\n  Response frame: 185\n  > No. Time Source Destination Protocol Length Info\n  > 6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1\n  > 185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)\n  > 389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1\n  > 627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-ru\n  > 646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1\n  > 662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-\n  > 674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1\n  > Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)\n  > Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)\n  > GET /webapps/b68f0/websrc HTTP/1.1\\r\\n\n  > Host: www.paypalaccountslogin.mydns.com\\r\\n\n\n[图2 截图] Wireshark packet list with a context menu open; the Follow Stream submenu exposes HTTP Stream and TCP Stream.\n  Selected source: 10.6.29.101\n  Selected destination: 116.203.71.114\n  Selected protocol: HTTP\n  Selected length: 352\n  Follow Stream option: HTTP Stream Ctrl+Alt+Shift+H\n  Follow Stream option: TCP Stream Ctrl+Alt+Shift+T\n  > Source Destination Protocol Length Info\n  > Mark/Unmark Selected Ctrl+M\n  > Ignore/Unignore Selected Ctrl+D\n  > 设置/取消设置 时间参考 Ctrl+T\n  > 时间平移... Ctrl+Shift+T\n  > 分组注释\n  > 编辑解析的名称\n  > 作为过滤器应用\n  > 准备作为过滤器\n  > 对过滤器对话\n  > 对话着色\n  > SCTP\n\n[图3 截图] A PayPal-branded login page displays empty Email and Password fields, plus Log In and Sign Up controls.\n  Brand: PayPal\n  Login button: Log In\n  Recovery link: Having trouble logging in?\n  Registration button: Sign Up\n  > PayPal\n  > Email\n  > Password\n  > Log In\n  > Having trouble logging in?\n  > Sign Up\n\n[图4 截图] An HTML source fragment shows a PayPal account-login title and script metadata containing long encoded values.\n  Title: Log in to your PayPal account\n  Meta charset: utf-8\n  Script metadata: script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: en-US\n  > <!-[endif]-->\n  > <head>\n  > <title>Log in to your PayPal account</title>\n  > <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n  > <meta charset=\"utf-8\">\n  > [unclear]\n\n[图5 截图] Wireshark's Chinese File menu is open at Export Objects, showing HTTP as the selected object-export protocol.\n  Capture title: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  Menu: 文件(F)\n  Selected export category: 导出对象\n  Selected export protocol: HTTP...\n  Visible export protocols: DICOM..., FTP-DATA..., HTTP..., IMF..., SMB..., TFTP..., X509AF...\n  文件名: Wireshark-tutorial-extracting-objects-5-pcaps.pcap\n  > 文件(F) 编辑(E) 视图(V) 跳转(G) 捕获(C) 分析(A) 统计(S) 电话(V)\n  > 打开(O) Ctrl+O\n  > 打开最近的文件(R)\n  > 合并(M)...\n  > 从 Hex 转储导入(I)...\n  > 关闭(C) Ctrl+W\n  > 保存(S) Ctrl+S\n  > 另存为(A)... Ctrl+Shift+S\n  > 文件集合\n  > 导出指定分组...\n  > 导出分组解析结果\n  > 导出分组字节流(B)... Ctrl+Shift+X\n\n[图6 截图] An image viewer displays a dark PayPal page with the PayPal logo centered and the exported PNG filename at the top.\n  Filename: logo_paypal_106x27.png\n  Displayed brand: PayPal\n  文件名: logo_paypal_106x27.png\n  > 编辑\n  > logo_paypal_106x27.png\n  > PayPal\n\n[图7 截图] A dark terminal-like interface shows an empty input area, dropdown controls, language flag icons, and a small angled tab labeled “BEN.”\n  > BEN\n  > United States flag\n  > Canada flag\n  > Portugal flag\n  > United Kingdom flag\n  > Australia flag\n\n[图8 截图] An HTTP POST request and headers are displayed, including a long Cookie value and a URL-encoded login body containing account credentials.\n  Request: POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1\n  Accept: text/html, application/xhtml+xml, */*\n  Referer: http://www.paypalaccountslogin.myddns.com/webapps/b68f0/webscr\n  Accept-Language: en-US\n  User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  Content-Type: application/x-www-form-urlencoded\n  Accept-Encoding: gzip, deflate\n  Host: www.paypalaccountslogin.myddns.com\n  Content-Length: 1205\n  DNT: 1\n  Connection: Keep-Alive\n  Cookie-Control: no-cache\n  login_email: ronald.mcdonald@mcdonalds.com\n  login_password: imahappyclown\n  btnLogin: Login\n  邮箱: ronald.mcdonald@mcdonalds.com\n  > POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1\n  > Accept: text/html, application/xhtml+xml, */*\n  > Referer: http://www.paypalaccountslogin.myddns.com/webapps/b68f0/webscr\n  > User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko\n  > Content-Type: application/x-www-form-urlencoded\n  > Accept-Encoding: gzip, deflate\n  > Host: www.paypalaccountslogin.myddns.com\n  > Content-Length: 1205\n  > Cookie-Control: no-cache\n  > _csrf=acSpvh36coEL4FdljIbUk1hvXpr2sT%2FbdMVKo%3D&locale..x=en_US&processSignin=main&login_email=ronald.mcdonald@mcdonalds.com&login_password=imahappyclown&btnLogin=Login&bp_mid=v%3D1%3Ba1%3D11%7Ea2%3D0%7Ea3%3D17840%7Ea4%3DMozilla%7Ea5%3DNetScape%7Ea6%3D5.0%28Windows+NT+6.1%3B+WOW64%3B+Trident%2F7.0%3B+S\n  > HTTP/1.1 200 OK\n\n[图9 截图] A browser page source and find bar are shown; the search term “account” finds highlighted HTML text stating that the account will be limited.\n  Find term: account\n  Visible page message: Your account will be limited for more than 15 days.\n  > account\n  > <div class=\"row-fluid\">\n  > <style>\n  > div.dotted {\n  > .overDue {\n  > <div class=\"layout1\">\n  > <p> &Rho; ay&Rho; al is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your accoun[unclear]\n  > and we need more information to help provide you with secure service. Until we can collect this information, your access to sensitive account feature[unclear]\n  > will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience. </p>\n  > <div class=\"overDue\"><strong>Your account will be limited for more than 15 days.\n  > It will continue to be limited and you now do not have the ability to withdraw funds. </strong></div>\n  > <div class=\"dotted\">",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 5,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list filtered by HTTP, with an HTTP GET request and headers expanded in the packet-details pane.",
+      "fields": [
+        {
+          "name": "Display filter",
+          "value": "http"
+        },
+        {
+          "name": "Selected packet",
+          "value": "6"
+        },
+        {
+          "name": "Selected frame time",
+          "value": "0.268940"
+        },
+        {
+          "name": "Source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Length",
+          "value": "352"
+        },
+        {
+          "name": "Info",
+          "value": "GET /webapps/b68f0/websrc HTTP/1.1"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountslogin.mydns.com"
+        },
+        {
+          "name": "Full request URI",
+          "value": "http://www.paypalaccountslogin.mydns.com/webapps/b68f0/websrc"
+        },
+        {
+          "name": "Response frame",
+          "value": "185"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "No. Time Source Destination Protocol Length Info",
+        "6 0.268940 10.6.29.101 116.203.71.114 HTTP 352 GET /webapps/b68f0/websrc HTTP/1.1",
+        "185 1.098491 116.203.71.114 10.6.29.101 HTTP 477 HTTP/1.1 200 OK (text/html)",
+        "389 1.707449 10.6.29.101 116.203.71.114 HTTP 229 POST /auth/verifychallenge HTTP/1.1",
+        "627 31.860929 10.6.29.101 116.203.71.114 HTTP 1259 POST /webapps/b68f0/websrc?cmd=_login-ru",
+        "646 35.007036 10.6.29.101 116.203.71.114 HTTP 1178 GET /myaccount HTTP/1.1",
+        "662 35.626959 10.6.29.101 116.203.71.114 HTTP 1301 GET /myaccount/6ee06/home?cmd=_account-",
+        "674 35.799903 10.6.29.101 116.203.71.114 HTTP 1221 GET /myaccount/css/app.css HTTP/1.1",
+        "Frame 6: Packet, 352 bytes on wire (2816 bits), 352 bytes captured (2816 bits)",
+        "Ethernet II, Src: HewlettPacka_1c:47:ae (00:08:02:1c:47:ae), Dst: Netgear_b6:93:f1 (20:e5:2a:b6:93:f1)",
+        "GET /webapps/b68f0/websrc HTTP/1.1\\r\\n",
+        "Host: www.paypalaccountslogin.mydns.com\\r\\n"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "packet_list",
+      "visible_summary": "Wireshark packet list with a context menu open; the Follow Stream submenu exposes HTTP Stream and TCP Stream.",
+      "fields": [
+        {
+          "name": "Selected source",
+          "value": "10.6.29.101"
+        },
+        {
+          "name": "Selected destination",
+          "value": "116.203.71.114"
+        },
+        {
+          "name": "Selected protocol",
+          "value": "HTTP"
+        },
+        {
+          "name": "Selected length",
+          "value": "352"
+        },
+        {
+          "name": "Follow Stream option",
+          "value": "HTTP Stream Ctrl+Alt+Shift+H"
+        },
+        {
+          "name": "Follow Stream option",
+          "value": "TCP Stream Ctrl+Alt+Shift+T"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Source Destination Protocol Length Info",
+        "Mark/Unmark Selected Ctrl+M",
+        "Ignore/Unignore Selected Ctrl+D",
+        "设置/取消设置 时间参考 Ctrl+T",
+        "时间平移... Ctrl+Shift+T",
+        "分组注释",
+        "编辑解析的名称",
+        "作为过滤器应用",
+        "准备作为过滤器",
+        "对过滤器对话",
+        "对话着色",
+        "SCTP"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "mail_client",
+      "visible_summary": "A PayPal-branded login page displays empty Email and Password fields, plus Log In and Sign Up controls.",
+      "fields": [
+        {
+          "name": "Brand",
+          "value": "PayPal"
+        },
+        {
+          "name": "Email field",
+          "value": ""
+        },
+        {
+          "name": "Password field",
+          "value": ""
+        },
+        {
+          "name": "Login button",
+          "value": "Log In"
+        },
+        {
+          "name": "Recovery link",
+          "value": "Having trouble logging in?"
+        },
+        {
+          "name": "Registration button",
+          "value": "Sign Up"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "PayPal",
+        "Email",
+        "Password",
+        "Log In",
+        "Having trouble logging in?",
+        "Sign Up"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "document_view",
+      "visible_summary": "An HTML source fragment shows a PayPal account-login title and script metadata containing long encoded values.",
+      "fields": [
+        {
+          "name": "Title",
+          "value": "Log in to your PayPal account"
+        },
+        {
+          "name": "Meta charset",
+          "value": "utf-8"
+        },
+        {
+          "name": "Script metadata",
+          "value": "script: node, template: , date: Jul 3, 2016 17:28:47 -07:00, country: US, language: en-US"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "<!-[endif]-->",
+        "<head>",
+        "<title>Log in to your PayPal account</title>",
+        "<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">",
+        "<meta charset=\"utf-8\">",
+        "[unclear]"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "other",
+      "visible_summary": "Wireshark's Chinese File menu is open at Export Objects, showing HTTP as the selected object-export protocol.",
+      "fields": [
+        {
+          "name": "Capture title",
+          "value": "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+        },
+        {
+          "name": "Menu",
+          "value": "文件(F)"
+        },
+        {
+          "name": "Selected export category",
+          "value": "导出对象"
+        },
+        {
+          "name": "Selected export protocol",
+          "value": "HTTP..."
+        },
+        {
+          "name": "Visible export protocols",
+          "value": "DICOM..., FTP-DATA..., HTTP..., IMF..., SMB..., TFTP..., X509AF..."
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "Wireshark-tutorial-extracting-objects-5-pcaps.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "文件(F) 编辑(E) 视图(V) 跳转(G) 捕获(C) 分析(A) 统计(S) 电话(V)",
+        "打开(O) Ctrl+O",
+        "打开最近的文件(R)",
+        "合并(M)...",
+        "从 Hex 转储导入(I)...",
+        "关闭(C) Ctrl+W",
+        "保存(S) Ctrl+S",
+        "另存为(A)... Ctrl+Shift+S",
+        "文件集合",
+        "导出指定分组...",
+        "导出分组解析结果",
+        "导出分组字节流(B)... Ctrl+Shift+X"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "document_view",
+      "visible_summary": "An image viewer displays a dark PayPal page with the PayPal logo centered and the exported PNG filename at the top.",
+      "fields": [
+        {
+          "name": "Filename",
+          "value": "logo_paypal_106x27.png"
+        },
+        {
+          "name": "Displayed brand",
+          "value": "PayPal"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "logo_paypal_106x27.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "编辑",
+        "logo_paypal_106x27.png",
+        "PayPal"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "other",
+      "visible_summary": "A dark terminal-like interface shows an empty input area, dropdown controls, language flag icons, and a small angled tab labeled “BEN.”",
+      "fields": [],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "BEN",
+        "United States flag",
+        "Canada flag",
+        "Portugal flag",
+        "United Kingdom flag",
+        "Australia flag"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "document_view",
+      "visible_summary": "An HTTP POST request and headers are displayed, including a long Cookie value and a URL-encoded login body containing account credentials.",
+      "fields": [
+        {
+          "name": "Request",
+          "value": "POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1"
+        },
+        {
+          "name": "Accept",
+          "value": "text/html, application/xhtml+xml, */*"
+        },
+        {
+          "name": "Referer",
+          "value": "http://www.paypalaccountslogin.myddns.com/webapps/b68f0/webscr"
+        },
+        {
+          "name": "Accept-Language",
+          "value": "en-US"
+        },
+        {
+          "name": "User-Agent",
+          "value": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/x-www-form-urlencoded"
+        },
+        {
+          "name": "Accept-Encoding",
+          "value": "gzip, deflate"
+        },
+        {
+          "name": "Host",
+          "value": "www.paypalaccountslogin.myddns.com"
+        },
+        {
+          "name": "Content-Length",
+          "value": "1205"
+        },
+        {
+          "name": "DNT",
+          "value": "1"
+        },
+        {
+          "name": "Connection",
+          "value": "Keep-Alive"
+        },
+        {
+          "name": "Cookie-Control",
+          "value": "no-cache"
+        },
+        {
+          "name": "login_email",
+          "value": "ronald.mcdonald@mcdonalds.com"
+        },
+        {
+          "name": "login_password",
+          "value": "imahappyclown"
+        },
+        {
+          "name": "btnLogin",
+          "value": "Login"
+        }
+      ],
+      "emails": [
+        "ronald.mcdonald@mcdonalds.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "POST /webapps/b68f0/webscr?cmd=_login-run&dispatch=73c271116b214b4be637118cda95ffbc HTTP/1.1",
+        "Accept: text/html, application/xhtml+xml, */*",
+        "Referer: http://www.paypalaccountslogin.myddns.com/webapps/b68f0/webscr",
+        "User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko",
+        "Content-Type: application/x-www-form-urlencoded",
+        "Accept-Encoding: gzip, deflate",
+        "Host: www.paypalaccountslogin.myddns.com",
+        "Content-Length: 1205",
+        "Cookie-Control: no-cache",
+        "_csrf=acSpvh36coEL4FdljIbUk1hvXpr2sT%2FbdMVKo%3D&locale..x=en_US&processSignin=main&login_email=ronald.mcdonald@mcdonalds.com&login_password=imahappyclown&btnLogin=Login&bp_mid=v%3D1%3Ba1%3D11%7Ea2%3D0%7Ea3%3D17840%7Ea4%3DMozilla%7Ea5%3DNetScape%7Ea6%3D5.0%28Windows+NT+6.1%3B+WOW64%3B+Trident%2F7.0%3B+S",
+        "HTTP/1.1 200 OK"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "document_view",
+      "visible_summary": "A browser page source and find bar are shown; the search term “account” finds highlighted HTML text stating that the account will be limited.",
+      "fields": [
+        {
+          "name": "Find term",
+          "value": "account"
+        },
+        {
+          "name": "Visible page message",
+          "value": "Your account will be limited for more than 15 days."
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "account",
+        "<div class=\"row-fluid\">",
+        "<style>",
+        "div.dotted {",
+        ".overDue {",
+        "<div class=\"layout1\">",
+        "<p> &Rho; ay&Rho; al is constantly working to ensure security by regularly screening the accounts in our system. We recently reviewed your accoun[unclear]",
+        "and we need more information to help provide you with secure service. Until we can collect this information, your access to sensitive account feature[unclear]",
+        "will be limited. We would like to restore your access as soon as possible, and we apologize for the inconvenience. </p>",
+        "<div class=\"overDue\"><strong>Your account will be limited for more than 15 days.",
+        "It will continue to be limited and you now do not have the ability to withdraw funds. </strong></div>",
+        "<div class=\"dotted\">"
+      ]
+    }
+  ]
+}

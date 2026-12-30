@@ -1,0 +1,719 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S034",
+  "student_name": "S034",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析实验报告\n姓名      S034\n学号   S034\n2025年7月7日\n基于Wireshark的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。\n幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n1.环境;\n利用WinHex与Wiresahrk分析给定网络数据流文件“逃逸事件”\n2.要求：\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等打开转储的 eml 格式文件，提取文件和邮件内容。\n（5）完成邮件信息重建，并回答上述问题。\n实验过程\n（1）、用wireshark打开“逃逸事件”文件\n（2）、分析并记录协议包信息\n（3）、重建并保存相关内容\n（4）.提取文件内容\n（5）、回答问题\n1.Ann电邮地址：<sneakyg33k@aol.com>\n2.邮箱口令：558r00lz\n3.秘密爱人电邮地址：<mistersecretx@aol.com>\n4.携带的东西：Bring your fake passport and a bathing suit\n5.附件名称：secretrendezvous\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n7.约会地点：墨西哥卡门海滩\n8.图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "实验过程\n\n（1）、用wireshark打开“逃逸事件”文件\n\n[图1 截图] Wireshark 主界面，显示打开的 PCAP 文件「逃逸事件.pcap」中前 30 个数据包列表，包含 Source/Destination/Protocol 等列，底部为选中的 Frame 1 的细节及十六进制转储。\n  No.: 1\n  Time(相对): 0.000000\n  Source: 192.168.1.10\n  Destination: 192.168.1.30\n  Protocol: Syslog\n  Frame 1 详情信息: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  文件名: 逃逸事件.pcap\n  > 逃逸事件.pcap\n  > No.    Time           Source           Destination    Protocol  Length\n  > 1 0.000000    192.168.1.10    192.168.1.30    Syslog\n  > 2 1.404968    VMware_c0:00:02   Dell_4d:4f:ae   ARP\n  > 3 2.495261    Dell_4d:4f:ae   VMware_c0:00:02   ARP\n  > 4 5.498170    VMware_f0:ee:14   VMware_f0:ee:14   ARP\n  > 5 5.498170    VMware_f0:ee:14   VMware_f0:ee:14   ARP\n  > 8 17.955178   192.168.1.10    192.168.1.30    Syslog\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  > Ethernet II, Src: VMware_f0:ee:14, Dst: Dell_4d:4f:ae\n  > Internet Protocol Version 4, Src: 192.168.1.30, Dst: 192.168.1.10\n  > User Datagram Protocol, Src Port: 3503 (3503), Dst Port: 514 (syslog)\n\n（2）、分析并记录协议包信息\n\n[图2 截图] Wireshark 包列表的局部截图，仅显示包编号 60-83 行的 Source/Destination/Protocol 列，全部协议均为 SMTP（其中一行显示 SMTP/I...），通信两端为 192.168.1.159 与 64.12.102.142。\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 192.168.1.159 / 64.12.102.142\n  Protocol: SMTP\n  > 60  83.109678  192.168.1.159   64.12.102.142   SMTP\n  > 62  83.220242  64.12.102.142   192.168.1.159   SMTP\n  > 63  83.221008  192.168.1.159   64.12.102.142   SMTP\n  > 65  83.331342  64.12.102.142   192.168.1.159   SMTP\n  > 68  83.462637  64.12.102.142   192.168.1.159   SMTP\n  > 69  83.465436  192.168.1.159   64.12.102.142   SMTP\n  > 80  83.811862  192.168.1.159   64.12.102.142   SMTP/I...\n  > 82  84.148651  64.12.102.142   192.168.1.159   SMTP\n  > 83  84.149429  192.168.1.159   64.12.102.142   SMTP\n\n[图3 截图] Wireshark 对逃逸事件.pcap 的 TCP 流追踪（tcp.stream eq 0）窗口，显示 SMTP 会话起始部分：服务器 banner、EHLO 响应、AUTH LOGIN 的 Base64 认证串、登录成功、MAIL FROM、RCPT TO 及邮件头部。\n  服务器 banner: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  客户端标识: EHLO annlaptop\n  AUTH 类型: AUTH LOGIN PLAIN XAOL-UAS-MB\n  认证 challenge (用户名): 334 VXNlcm5hbWU6\n  认证 challenge (口令): 334 UGFzc3dvcmQ6\n  认证响应 - 用户名: c251YWT5ZzMza0Bhb2wuY29t\n  认证响应 - 口令: NTU4cjAwbHo=\n  认证结果: 235 AUTHENTICATION SUCCESSFUL\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <sec558@gmail.com>\n  From: \"Ann DercOVER\" <sneakyg33k@aol.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  X-Priority: 3\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, EHLO, MAIL FROM, RCPT TO\n  > Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c251YWT5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n\n[图4 截图] 同一 TCP 追踪流后续部分，显示邮件正文的 MIME 多部分组成（text/plain、text/html）、HTML 源、正文内容「Sorry-- I can't do lunch next week...」、结束符、QUIT 与服务器关闭通道。\n  X-Priority: 3\n  X-MS-Mail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  Part 1 Content-Type: text/plain; charset=\"iso-8859-1\"\n  Part 1 Encoding: quoted-printable\n  Part 2 Content-Type: text/html; charset=\"iso-8859-1\"\n  Part 2 Encoding: quoted-printable\n  正文: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  服务器响应: 250 OK\n  客户端命令: QUIT\n  服务器响应: 221 SERVICE CLOSING CHANNEL\n  SMTP: QUIT\n  > X-Priority: 3\n  > X-MS-Mail-Priority: Normal\n  > X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  > X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  > This is a multi-part message in MIME format.\n  > ------=_NextPart_000_0006_01CA497C.3E4B6020\n  > Content-Type: text/plain; charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > <DIV><FONT face=3DArial size=3D2>Sorry-- I can't do lunch next week after all.=20 Heading out of town. Another time! -Ann</FONT></DIV></BODY></HTML>\n  > ------=_NextPart_000_0006_01CA497C.3E4B6020--\n  > .\n\n[图5 截图] Wireshark 包列表的局部截图，显示包编号 116-134 行的 Source/Destination/Protocol 列，全部协议为 SMTP，通信两端为 192.168.1.159 与 64.12.102.142（与图2同一会话的后续包）。\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 192.168.1.159 / 64.12.102.142\n  Protocol: SMTP\n  > 116 243.078003  64.12.102.142   192.168.1.159   SMTP\n  > 117 243.079029  192.168.1.159   64.12.102.142   SMTP\n  > 119 243.191340  64.12.102.142   192.168.1.159   SMTP\n  > 120 243.193067  192.168.1.159   64.12.102.142   SMTP\n  > 122 243.301425  64.12.102.142   192.168.1.159   SMTP\n  > 123 243.302383  192.168.1.159   64.12.102.142   SMTP\n  > 125 243.413344  64.12.102.142   192.168.1.159   SMTP\n  > 131 243.657931  64.12.102.142   192.168.1.159   SMTP\n  > 132 243.658756  192.168.1.159   64.12.102.142   SMTP\n  > 134 243.773394  64.12.102.142   192.168.1.159   SMTP\n\n[图6 截图] Wireshark 追踪 TCP 流的另一段，包含 SMTP AUTH LOGIN、Base64 口令、MAIL FROM、RCPT TO 以及第二封邮件的头部与 MIME 多部分结构，正文位于 text/plain 部分。\n  客户端命令: EHLO annlaptop\n  认证命令: AUTH LOGIN\n  认证响应（用户名）: c251YWT5ZzMza0Bhb2wuY29t\n  认证响应（口令）: NTU4cjAwbHo=\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  From: \"Ann DercOVER\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  text/plain Content-Type: text/plain; charset=\"iso-8859-1\"\n  text/html Content-Type: text/html; charset=\"iso-8859-1\"\n  text/plain 正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > EHLO annlaptop\n  > AUTH LOGIN\n  > c251YWT5ZzMza0Bhb2wuY29t\n  > NTU4cjAwbHo=\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > RCPT TO: <mistersecretx@aol.com>\n  > DATA\n  > Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  > From: \"Ann DercOVER\" <sneakyg33k@aol.com>\n  > To: <mistersecretx@aol.com>\n  > Subject: rendezvous\n  > Date: Sat, 10 Oct 2009 07:38:10 -0600\n\n[图7 截图] MIME 多部分邮件原文片段，显示 text/plain 与 text/html 两个正文部分（内容相同：'Hi sweetheart! Bring your fake passport and a bathing suit…'），随后是 application/octet-stream 附件部分，附件文件名为 secretrendezvous.docx，传输编码 base64。\n  Boundary: _NextPart_001_000E_01CA497C.9DEC1E70\n  Content-Type (part 1): text/plain; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (part 1): quoted-printable\n  Content-Type (part 2): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (part 2): quoted-printable\n  Content-Type (attachment): application/octet-stream; name=\"secretrendezvous.docx\"\n  Content-Transfer-Encoding (attachment): base64\n  Content-Disposition: attachment; filename=\"secretrendezvous.docx\"\n  文件名: secretrendezvous.docx\n  > ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/plain; charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address = attached. love, Ann\n  > ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/html; charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">\n  > <HTML><HEAD>\n  > <META http-equiv=3DContent-Type content=3D\"text/html; = charset=3Diso-8859-1\">\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n  > <STYLE></STYLE></HEAD><BODY bgColor=3D#ffffff><DIV><FONT face=3DArial size=3D2>Hi sweetheart! Bring your fake passport = and a=20 bathing suit. Address attached. love, Ann</FONT></DIV></BODY></HTML>\n\n（3）、重建并保存相关内容\n\n[图8 截图] Outlook 邮件客户端窗口，邮件主题 'lunch next week'。发件人 Ann Dercover <sneakyg33k@aol.com>，收件人 sec558@gmail.com，时间 周六 2009/10/10 21:35。正文：'Sorry-- I can't do lunch next week after all. Heading out of town. Another\n  窗口标题: lunch next week\n  主题: lunch next week\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  Date: 周六 2009/10/10 21:35\n  Body: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > 复制到   全部答复   缩放   打印   ...\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 回复   转发\n\n[图9 截图] Outlook 邮件客户端窗口，邮件主题 'rendezvous'。发件人 Ann Dercover <sneakyg33k@aol.com>，收件人 mistersecretx@aol.com，时间 周六 2009/10/10 21:38。含附件 secretrendezvous.docx（已保存）。正文：'Hi sweetheart! Bring your fake passport and\n  窗口标题: rendezvous\n  主题: rendezvous\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Date: 周六 2009/10/10 21:38\n  附件: secretrendezvous.docx (已保存)\n  Body: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous\n  > 复制到   全部答复   缩放   打印   ...\n  > rendezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecretx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 已保存\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 回复   转发\n\n（4）.提取文件内容\n\n[图10 截图] Google 地图截图，标注地点 Playa del Carmen（墨西哥）。信息气泡显示地址 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico，电话 01 984 873 4000。地图可见 Galaxia del Carmen、Misión del Carmen、Mundo Hab\n  标题文本: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地点名称: Playa del Carmen\n  评分: ★★★★☆ 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  比例尺: 2000 ft / 1 km\n  视图控件: More... / Map / Satellite / Terrain\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  可见街道/街区: Galaxia del Carmen, Misión del Carmen, Mundo Habitát, Sac Pacal, Tohoku / Zazil-ha, Ejidal, Calica, Playa del Carmen, Constituyentes, 115 Av Nte, 22 Nte, 26 Nte, 85 Av. Nte, Benito Juárez, 30 Avenida Nte\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...   Map   Satellite   Terrain\n  > Playa del Carmen\n  > ★★★★☆  36 reviews  - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Habitát\n\n（5）、回答问题\n\n1.Ann电邮地址：<sneakyg33k@aol.com>\n\n2.邮箱口令：558r00lz\n\n3.秘密爱人电邮地址：<mistersecretx@aol.com>\n\n4.携带的东西：Bring your fake passport and a bathing suit\n\n5.附件名称：secretrendezvous\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：墨西哥卡门海滩\n\n8.图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "实验过程\n\n（1）、用wireshark打开“逃逸事件”文件\n\n[图1 截图] Wireshark 主界面，显示打开的 PCAP 文件「逃逸事件.pcap」中前 30 个数据包列表，包含 Source/Destination/Protocol 等列，底部为选中的 Frame 1 的细节及十六进制转储。\n  No.: 1\n  Time(相对): 0.000000\n  Source: 192.168.1.10\n  Destination: 192.168.1.30\n  Protocol: Syslog\n  Frame 1 详情信息: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  文件名: 逃逸事件.pcap\n  > 逃逸事件.pcap\n  > No.    Time           Source           Destination    Protocol  Length\n  > 1 0.000000    192.168.1.10    192.168.1.30    Syslog\n  > 2 1.404968    VMware_c0:00:02   Dell_4d:4f:ae   ARP\n  > 3 2.495261    Dell_4d:4f:ae   VMware_c0:00:02   ARP\n  > 4 5.498170    VMware_f0:ee:14   VMware_f0:ee:14   ARP\n  > 5 5.498170    VMware_f0:ee:14   VMware_f0:ee:14   ARP\n  > 8 17.955178   192.168.1.10    192.168.1.30    Syslog\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  > Ethernet II, Src: VMware_f0:ee:14, Dst: Dell_4d:4f:ae\n  > Internet Protocol Version 4, Src: 192.168.1.30, Dst: 192.168.1.10\n  > User Datagram Protocol, Src Port: 3503 (3503), Dst Port: 514 (syslog)\n\n（2）、分析并记录协议包信息\n\n[图2 截图] Wireshark 包列表的局部截图，仅显示包编号 60-83 行的 Source/Destination/Protocol 列，全部协议均为 SMTP（其中一行显示 SMTP/I...），通信两端为 192.168.1.159 与 64.12.102.142。\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 192.168.1.159 / 64.12.102.142\n  Protocol: SMTP\n  > 60  83.109678  192.168.1.159   64.12.102.142   SMTP\n  > 62  83.220242  64.12.102.142   192.168.1.159   SMTP\n  > 63  83.221008  192.168.1.159   64.12.102.142   SMTP\n  > 65  83.331342  64.12.102.142   192.168.1.159   SMTP\n  > 68  83.462637  64.12.102.142   192.168.1.159   SMTP\n  > 69  83.465436  192.168.1.159   64.12.102.142   SMTP\n  > 80  83.811862  192.168.1.159   64.12.102.142   SMTP/I...\n  > 82  84.148651  64.12.102.142   192.168.1.159   SMTP\n  > 83  84.149429  192.168.1.159   64.12.102.142   SMTP\n\n[图3 截图] Wireshark 对逃逸事件.pcap 的 TCP 流追踪（tcp.stream eq 0）窗口，显示 SMTP 会话起始部分：服务器 banner、EHLO 响应、AUTH LOGIN 的 Base64 认证串、登录成功、MAIL FROM、RCPT TO 及邮件头部。\n  服务器 banner: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  客户端标识: EHLO annlaptop\n  AUTH 类型: AUTH LOGIN PLAIN XAOL-UAS-MB\n  认证 challenge (用户名): 334 VXNlcm5hbWU6\n  认证 challenge (口令): 334 UGFzc3dvcmQ6\n  认证响应 - 用户名: c251YWT5ZzMza0Bhb2wuY29t\n  认证响应 - 口令: NTU4cjAwbHo=\n  认证结果: 235 AUTHENTICATION SUCCESSFUL\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <sec558@gmail.com>\n  From: \"Ann DercOVER\" <sneakyg33k@aol.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  X-Priority: 3\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, AUTHENTICATION SUCCESSFUL, DATA, EHLO, MAIL FROM, RCPT TO\n  > Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c251YWT5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n\n[图4 截图] 同一 TCP 追踪流后续部分，显示邮件正文的 MIME 多部分组成（text/plain、text/html）、HTML 源、正文内容「Sorry-- I can't do lunch next week...」、结束符、QUIT 与服务器关闭通道。\n  X-Priority: 3\n  X-MS-Mail-Priority: Normal\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  Part 1 Content-Type: text/plain; charset=\"iso-8859-1\"\n  Part 1 Encoding: quoted-printable\n  Part 2 Content-Type: text/html; charset=\"iso-8859-1\"\n  Part 2 Encoding: quoted-printable\n  正文: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  服务器响应: 250 OK\n  客户端命令: QUIT\n  服务器响应: 221 SERVICE CLOSING CHANNEL\n  SMTP: QUIT\n  > X-Priority: 3\n  > X-MS-Mail-Priority: Normal\n  > X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  > X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180\n  > This is a multi-part message in MIME format.\n  > ------=_NextPart_000_0006_01CA497C.3E4B6020\n  > Content-Type: text/plain; charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > <DIV><FONT face=3DArial size=3D2>Sorry-- I can't do lunch next week after all.=20 Heading out of town. Another time! -Ann</FONT></DIV></BODY></HTML>\n  > ------=_NextPart_000_0006_01CA497C.3E4B6020--\n  > .\n\n[图5 截图] Wireshark 包列表的局部截图，显示包编号 116-134 行的 Source/Destination/Protocol 列，全部协议为 SMTP，通信两端为 192.168.1.159 与 64.12.102.142（与图2同一会话的后续包）。\n  Source: 192.168.1.159 / 64.12.102.142\n  Destination: 192.168.1.159 / 64.12.102.142\n  Protocol: SMTP\n  > 116 243.078003  64.12.102.142   192.168.1.159   SMTP\n  > 117 243.079029  192.168.1.159   64.12.102.142   SMTP\n  > 119 243.191340  64.12.102.142   192.168.1.159   SMTP\n  > 120 243.193067  192.168.1.159   64.12.102.142   SMTP\n  > 122 243.301425  64.12.102.142   192.168.1.159   SMTP\n  > 123 243.302383  192.168.1.159   64.12.102.142   SMTP\n  > 125 243.413344  64.12.102.142   192.168.1.159   SMTP\n  > 131 243.657931  64.12.102.142   192.168.1.159   SMTP\n  > 132 243.658756  192.168.1.159   64.12.102.142   SMTP\n  > 134 243.773394  64.12.102.142   192.168.1.159   SMTP\n\n[图6 截图] Wireshark 追踪 TCP 流的另一段，包含 SMTP AUTH LOGIN、Base64 口令、MAIL FROM、RCPT TO 以及第二封邮件的头部与 MIME 多部分结构，正文位于 text/plain 部分。\n  客户端命令: EHLO annlaptop\n  认证命令: AUTH LOGIN\n  认证响应（用户名）: c251YWT5ZzMza0Bhb2wuY29t\n  认证响应（口令）: NTU4cjAwbHo=\n  MAIL FROM: <sneakyg33k@aol.com>\n  RCPT TO: <mistersecretx@aol.com>\n  From: \"Ann DercOVER\" <sneakyg33k@aol.com>\n  To: <mistersecretx@aol.com>\n  Subject: rendezvous\n  Date: Sat, 10 Oct 2009 07:38:10 -0600\n  Content-Type: multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\"\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  text/plain Content-Type: text/plain; charset=\"iso-8859-1\"\n  text/html Content-Type: text/html; charset=\"iso-8859-1\"\n  text/plain 正文: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > EHLO annlaptop\n  > AUTH LOGIN\n  > c251YWT5ZzMza0Bhb2wuY29t\n  > NTU4cjAwbHo=\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > RCPT TO: <mistersecretx@aol.com>\n  > DATA\n  > Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>\n  > From: \"Ann DercOVER\" <sneakyg33k@aol.com>\n  > To: <mistersecretx@aol.com>\n  > Subject: rendezvous\n  > Date: Sat, 10 Oct 2009 07:38:10 -0600\n\n[图7 截图] MIME 多部分邮件原文片段，显示 text/plain 与 text/html 两个正文部分（内容相同：'Hi sweetheart! Bring your fake passport and a bathing suit…'），随后是 application/octet-stream 附件部分，附件文件名为 secretrendezvous.docx，传输编码 base64。\n  Boundary: _NextPart_001_000E_01CA497C.9DEC1E70\n  Content-Type (part 1): text/plain; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (part 1): quoted-printable\n  Content-Type (part 2): text/html; charset=\"iso-8859-1\"\n  Content-Transfer-Encoding (part 2): quoted-printable\n  Content-Type (attachment): application/octet-stream; name=\"secretrendezvous.docx\"\n  Content-Transfer-Encoding (attachment): base64\n  Content-Disposition: attachment; filename=\"secretrendezvous.docx\"\n  文件名: secretrendezvous.docx\n  > ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/plain; charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address = attached. love, Ann\n  > ------=_NextPart_001_000E_01CA497C.9DEC1E70\n  > Content-Type: text/html; charset=\"iso-8859-1\"\n  > Content-Transfer-Encoding: quoted-printable\n  > <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">\n  > <HTML><HEAD>\n  > <META http-equiv=3DContent-Type content=3D\"text/html; = charset=3Diso-8859-1\">\n  > <META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>\n  > <STYLE></STYLE></HEAD><BODY bgColor=3D#ffffff><DIV><FONT face=3DArial size=3D2>Hi sweetheart! Bring your fake passport = and a=20 bathing suit. Address attached. love, Ann</FONT></DIV></BODY></HTML>\n\n（3）、重建并保存相关内容\n\n[图8 截图] Outlook 邮件客户端窗口，邮件主题 'lunch next week'。发件人 Ann Dercover <sneakyg33k@aol.com>，收件人 sec558@gmail.com，时间 周六 2009/10/10 21:35。正文：'Sorry-- I can't do lunch next week after all. Heading out of town. Another\n  窗口标题: lunch next week\n  主题: lunch next week\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: sec558@gmail.com\n  Date: 周六 2009/10/10 21:35\n  Body: Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > 复制到   全部答复   缩放   打印   ...\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 回复   转发\n\n[图9 截图] Outlook 邮件客户端窗口，邮件主题 'rendezvous'。发件人 Ann Dercover <sneakyg33k@aol.com>，收件人 mistersecretx@aol.com，时间 周六 2009/10/10 21:38。含附件 secretrendezvous.docx（已保存）。正文：'Hi sweetheart! Bring your fake passport and\n  窗口标题: rendezvous\n  主题: rendezvous\n  From: Ann Dercover <sneakyg33k@aol.com>\n  To: mistersecretx@aol.com\n  Date: 周六 2009/10/10 21:38\n  附件: secretrendezvous.docx (已保存)\n  Body: Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > rendezvous\n  > 复制到   全部答复   缩放   打印   ...\n  > rendezvous\n  > secretr....docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人: mistersecretx@aol.com\n  > 周六 2009/10/10 21:38\n  > secretrendezvous.docx\n  > 已保存\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 回复   转发\n\n（4）.提取文件内容\n\n[图10 截图] Google 地图截图，标注地点 Playa del Carmen（墨西哥）。信息气泡显示地址 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico，电话 01 984 873 4000。地图可见 Galaxia del Carmen、Misión del Carmen、Mundo Hab\n  标题文本: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地点名称: Playa del Carmen\n  评分: ★★★★☆ 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  比例尺: 2000 ft / 1 km\n  视图控件: More... / Map / Satellite / Terrain\n  版权: ©2009 Google - Map data ©2009 INEGI - Terms of Use\n  可见街道/街区: Galaxia del Carmen, Misión del Carmen, Mundo Habitát, Sac Pacal, Tohoku / Zazil-ha, Ejidal, Calica, Playa del Carmen, Constituyentes, 115 Av Nte, 22 Nte, 26 Nte, 85 Av. Nte, Benito Juárez, 30 Avenida Nte\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > More...   Map   Satellite   Terrain\n  > Playa del Carmen\n  > ★★★★☆  36 reviews  - more info »\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions · Search nearby\n  > Zoom here · Save to My Maps · Send Edit\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Habitát\n\n（5）、回答问题\n\n1.Ann电邮地址：<sneakyg33k@aol.com>\n\n2.邮箱口令：558r00lz\n\n3.秘密爱人电邮地址：<mistersecretx@aol.com>\n\n4.携带的东西：Bring your fake passport and a bathing suit\n\n5.附件名称：secretrendezvous\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：墨西哥卡门海滩\n\n8.图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "sneakyg33k@aol.com",
+      "answer_candidates": [
+        "sneakyg33k@aol.com",
+        "、用wireshark打开“逃逸事件”文件",
+        "Ann电邮地址：<sneakyg33k@aol.com>",
+        "Ann电邮地址：<sneakyg33k@aol.com>",
+        "1.Ann电邮地址：<sneakyg33k@aol.com>",
+        "1.Ann电邮地址：<sneakyg33k@aol.com>"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "邮箱口令：558r00lz",
+      "answer_candidates": [
+        "邮箱口令：558r00lz",
+        "、分析并记录协议包信息",
+        "邮箱口令：558r00lz",
+        "邮箱口令：558r00lz",
+        "2.邮箱口令：558r00lz"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "mistersecretx@aol.com",
+      "answer_candidates": [
+        "mistersecretx@aol.com",
+        "、重建并保存相关内容",
+        "秘密爱人电邮地址：<mistersecretx@aol.com>",
+        "秘密爱人电邮地址：<mistersecretx@aol.com>",
+        "3.秘密爱人电邮地址：<mistersecretx@aol.com>"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "携带的东西：Bring your fake passport and a bathing suit",
+      "answer_candidates": [
+        "携带的东西：Bring your fake passport and a bathing suit",
+        ".提取文件内容",
+        "携带的东西：Bring your fake passport and a bathing suit",
+        "携带的东西：Bring your fake passport and a bathing suit",
+        "4.携带的东西：Bring your fake passport and a bathing suit"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "附件名称：secretrendezvous",
+      "answer_candidates": [
+        "附件名称：secretrendezvous",
+        "、回答问题",
+        "附件名称：secretrendezvous",
+        "附件名称：secretrendezvous",
+        "5.附件名称：secretrendezvous"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": [
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "墨西哥",
+      "answer_candidates": [
+        "约会地点：墨西哥卡门海滩",
+        "约会地点：墨西哥卡门海滩",
+        "约会地点：墨西哥卡门海滩",
+        "7.约会地点：墨西哥卡门海滩"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": [
+        "图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7",
+        "8.图片的MD5哈希值是：aadeace50997b1ba24b09ac2ef1940b7"
+      ]
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面，显示打开的 PCAP 文件「逃逸事件.pcap」中前 30 个数据包列表，包含 Source/Destination/Protocol 等列，底部为选中的 Frame 1 的细节及十六进制转储。",
+      "fields": [
+        {
+          "name": "No.",
+          "value": "1"
+        },
+        {
+          "name": "Time(相对)",
+          "value": "0.000000"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.10"
+        },
+        {
+          "name": "Destination",
+          "value": "192.168.1.30"
+        },
+        {
+          "name": "Protocol",
+          "value": "Syslog"
+        },
+        {
+          "name": "Frame 1 详情信息",
+          "value": "230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "逃逸事件.pcap",
+        "No.    Time           Source           Destination    Protocol  Length",
+        "1 0.000000    192.168.1.10    192.168.1.30    Syslog",
+        "2 1.404968    VMware_c0:00:02   Dell_4d:4f:ae   ARP",
+        "3 2.495261    Dell_4d:4f:ae   VMware_c0:00:02   ARP",
+        "4 5.498170    VMware_f0:ee:14   VMware_f0:ee:14   ARP",
+        "5 5.498170    VMware_f0:ee:14   VMware_f0:ee:14   ARP",
+        "8 17.955178   192.168.1.10    192.168.1.30    Syslog",
+        "Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)",
+        "Ethernet II, Src: VMware_f0:ee:14, Dst: Dell_4d:4f:ae",
+        "Internet Protocol Version 4, Src: 192.168.1.30, Dst: 192.168.1.10",
+        "User Datagram Protocol, Src Port: 3503 (3503), Dst Port: 514 (syslog)"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 包列表的局部截图，仅显示包编号 60-83 行的 Source/Destination/Protocol 列，全部协议均为 SMTP（其中一行显示 SMTP/I...），通信两端为 192.168.1.159 与 64.12.102.142。",
+      "fields": [
+        {
+          "name": "Source",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Destination",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "60  83.109678  192.168.1.159   64.12.102.142   SMTP",
+        "62  83.220242  64.12.102.142   192.168.1.159   SMTP",
+        "63  83.221008  192.168.1.159   64.12.102.142   SMTP",
+        "65  83.331342  64.12.102.142   192.168.1.159   SMTP",
+        "68  83.462637  64.12.102.142   192.168.1.159   SMTP",
+        "69  83.465436  192.168.1.159   64.12.102.142   SMTP",
+        "80  83.811862  192.168.1.159   64.12.102.142   SMTP/I...",
+        "82  84.148651  64.12.102.142   192.168.1.159   SMTP",
+        "83  84.149429  192.168.1.159   64.12.102.142   SMTP"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 对逃逸事件.pcap 的 TCP 流追踪（tcp.stream eq 0）窗口，显示 SMTP 会话起始部分：服务器 banner、EHLO 响应、AUTH LOGIN 的 Base64 认证串、登录成功、MAIL FROM、RCPT TO 及邮件头部。",
+      "fields": [
+        {
+          "name": "服务器 banner",
+          "value": "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400"
+        },
+        {
+          "name": "客户端标识",
+          "value": "EHLO annlaptop"
+        },
+        {
+          "name": "AUTH 类型",
+          "value": "AUTH LOGIN PLAIN XAOL-UAS-MB"
+        },
+        {
+          "name": "认证 challenge (用户名)",
+          "value": "334 VXNlcm5hbWU6"
+        },
+        {
+          "name": "认证 challenge (口令)",
+          "value": "334 UGFzc3dvcmQ6"
+        },
+        {
+          "name": "认证响应 - 用户名",
+          "value": "c251YWT5ZzMza0Bhb2wuY29t"
+        },
+        {
+          "name": "认证响应 - 口令",
+          "value": "NTU4cjAwbHo="
+        },
+        {
+          "name": "认证结果",
+          "value": "235 AUTHENTICATION SUCCESSFUL"
+        },
+        {
+          "name": "MAIL FROM",
+          "value": "<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "RCPT TO",
+          "value": "<sec558@gmail.com>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann DercOVER\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "lunch next week"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:35:30 -0600"
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<000901ca49ae$89d698c0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "AUTHENTICATION SUCCESSFUL",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap",
+        "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250 HELP",
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c251YWT5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "同一 TCP 追踪流后续部分，显示邮件正文的 MIME 多部分组成（text/plain、text/html）、HTML 源、正文内容「Sorry-- I can't do lunch next week...」、结束符、QUIT 与服务器关闭通道。",
+      "fields": [
+        {
+          "name": "X-Priority",
+          "value": "3"
+        },
+        {
+          "name": "X-MS-Mail-Priority",
+          "value": "Normal"
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        },
+        {
+          "name": "X-MimeOLE",
+          "value": "Produced By Microsoft MimeOLE V6.00.2900.2180"
+        },
+        {
+          "name": "Part 1 Content-Type",
+          "value": "text/plain; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Part 1 Encoding",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "Part 2 Content-Type",
+          "value": "text/html; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Part 2 Encoding",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "正文",
+          "value": "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+        },
+        {
+          "name": "服务器响应",
+          "value": "250 OK"
+        },
+        {
+          "name": "客户端命令",
+          "value": "QUIT"
+        },
+        {
+          "name": "服务器响应",
+          "value": "221 SERVICE CLOSING CHANNEL"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "QUIT"
+      ],
+      "raw_lines": [
+        "X-Priority: 3",
+        "X-MS-Mail-Priority: Normal",
+        "X-Mailer: Microsoft Outlook Express 6.00.2900.2180",
+        "X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180",
+        "This is a multi-part message in MIME format.",
+        "------=_NextPart_000_0006_01CA497C.3E4B6020",
+        "Content-Type: text/plain; charset=\"iso-8859-1\"",
+        "Content-Transfer-Encoding: quoted-printable",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "<DIV><FONT face=3DArial size=3D2>Sorry-- I can't do lunch next week after all.=20 Heading out of town. Another time! -Ann</FONT></DIV></BODY></HTML>",
+        "------=_NextPart_000_0006_01CA497C.3E4B6020--",
+        "."
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 包列表的局部截图，显示包编号 116-134 行的 Source/Destination/Protocol 列，全部协议为 SMTP，通信两端为 192.168.1.159 与 64.12.102.142（与图2同一会话的后续包）。",
+      "fields": [
+        {
+          "name": "Source",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Destination",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "116 243.078003  64.12.102.142   192.168.1.159   SMTP",
+        "117 243.079029  192.168.1.159   64.12.102.142   SMTP",
+        "119 243.191340  64.12.102.142   192.168.1.159   SMTP",
+        "120 243.193067  192.168.1.159   64.12.102.142   SMTP",
+        "122 243.301425  64.12.102.142   192.168.1.159   SMTP",
+        "123 243.302383  192.168.1.159   64.12.102.142   SMTP",
+        "125 243.413344  64.12.102.142   192.168.1.159   SMTP",
+        "131 243.657931  64.12.102.142   192.168.1.159   SMTP",
+        "132 243.658756  192.168.1.159   64.12.102.142   SMTP",
+        "134 243.773394  64.12.102.142   192.168.1.159   SMTP"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 追踪 TCP 流的另一段，包含 SMTP AUTH LOGIN、Base64 口令、MAIL FROM、RCPT TO 以及第二封邮件的头部与 MIME 多部分结构，正文位于 text/plain 部分。",
+      "fields": [
+        {
+          "name": "客户端命令",
+          "value": "EHLO annlaptop"
+        },
+        {
+          "name": "认证命令",
+          "value": "AUTH LOGIN"
+        },
+        {
+          "name": "认证响应（用户名）",
+          "value": "c251YWT5ZzMza0Bhb2wuY29t"
+        },
+        {
+          "name": "认证响应（口令）",
+          "value": "NTU4cjAwbHo="
+        },
+        {
+          "name": "MAIL FROM",
+          "value": "<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "RCPT TO",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann DercOVER\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<mistersecretx@aol.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "rendezvous"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:38:10 -0600"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/mixed; boundary=\"----=_NextPart_000_000D_01CA497C.9DEC1E70\""
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<001101ca49ae$e93e45b0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "text/plain Content-Type",
+          "value": "text/plain; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "text/html Content-Type",
+          "value": "text/html; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "text/plain 正文",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "EHLO annlaptop",
+        "AUTH LOGIN",
+        "c251YWT5ZzMza0Bhb2wuY29t",
+        "NTU4cjAwbHo=",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "RCPT TO: <mistersecretx@aol.com>",
+        "DATA",
+        "Message-ID: <001101ca49ae$e93e45b0$9f01a8c0@annlaptop>",
+        "From: \"Ann DercOVER\" <sneakyg33k@aol.com>",
+        "To: <mistersecretx@aol.com>",
+        "Subject: rendezvous",
+        "Date: Sat, 10 Oct 2009 07:38:10 -0600"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "other",
+      "visible_summary": "MIME 多部分邮件原文片段，显示 text/plain 与 text/html 两个正文部分（内容相同：'Hi sweetheart! Bring your fake passport and a bathing suit…'），随后是 application/octet-stream 附件部分，附件文件名为 secretrendezvous.docx，传输编码 base64。",
+      "fields": [
+        {
+          "name": "Boundary",
+          "value": "_NextPart_001_000E_01CA497C.9DEC1E70"
+        },
+        {
+          "name": "Content-Type (part 1)",
+          "value": "text/plain; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (part 1)",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "Content-Type (part 2)",
+          "value": "text/html; charset=\"iso-8859-1\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (part 2)",
+          "value": "quoted-printable"
+        },
+        {
+          "name": "Content-Type (attachment)",
+          "value": "application/octet-stream; name=\"secretrendezvous.docx\""
+        },
+        {
+          "name": "Content-Transfer-Encoding (attachment)",
+          "value": "base64"
+        },
+        {
+          "name": "Content-Disposition",
+          "value": "attachment; filename=\"secretrendezvous.docx\""
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "------=_NextPart_001_000E_01CA497C.9DEC1E70",
+        "Content-Type: text/plain; charset=\"iso-8859-1\"",
+        "Content-Transfer-Encoding: quoted-printable",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address = attached. love, Ann",
+        "------=_NextPart_001_000E_01CA497C.9DEC1E70",
+        "Content-Type: text/html; charset=\"iso-8859-1\"",
+        "Content-Transfer-Encoding: quoted-printable",
+        "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\">",
+        "<HTML><HEAD>",
+        "<META http-equiv=3DContent-Type content=3D\"text/html; = charset=3Diso-8859-1\">",
+        "<META content=3D\"MSHTML 6.00.2900.2853\" name=3DGENERATOR>",
+        "<STYLE></STYLE></HEAD><BODY bgColor=3D#ffffff><DIV><FONT face=3DArial size=3D2>Hi sweetheart! Bring your fake passport = and a=20 bathing suit. Address attached. love, Ann</FONT></DIV></BODY></HTML>"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件客户端窗口，邮件主题 'lunch next week'。发件人 Ann Dercover <sneakyg33k@aol.com>，收件人 sec558@gmail.com，时间 周六 2009/10/10 21:35。正文：'Sorry-- I can't do lunch next week after all. Heading out of town. Another ",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "主题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "Date",
+          "value": "周六 2009/10/10 21:35"
+        },
+        {
+          "name": "Body",
+          "value": "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "lunch next week",
+        "复制到   全部答复   缩放   打印   ...",
+        "lunch next week",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: sec558@gmail.com",
+        "周六 2009/10/10 21:35",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "回复   转发"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "email_client",
+      "visible_summary": "Outlook 邮件客户端窗口，邮件主题 'rendezvous'。发件人 Ann Dercover <sneakyg33k@aol.com>，收件人 mistersecretx@aol.com，时间 周六 2009/10/10 21:38。含附件 secretrendezvous.docx（已保存）。正文：'Hi sweetheart! Bring your fake passport and ",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "rendezvous"
+        },
+        {
+          "name": "主题",
+          "value": "rendezvous"
+        },
+        {
+          "name": "From",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "Date",
+          "value": "周六 2009/10/10 21:38"
+        },
+        {
+          "name": "附件",
+          "value": "secretrendezvous.docx (已保存)"
+        },
+        {
+          "name": "Body",
+          "value": "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "rendezvous",
+        "复制到   全部答复   缩放   打印   ...",
+        "rendezvous",
+        "secretr....docx",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人: mistersecretx@aol.com",
+        "周六 2009/10/10 21:38",
+        "secretrendezvous.docx",
+        "已保存",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+        "回复   转发"
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "map",
+      "visible_summary": "Google 地图截图，标注地点 Playa del Carmen（墨西哥）。信息气泡显示地址 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico，电话 01 984 873 4000。地图可见 Galaxia del Carmen、Misión del Carmen、Mundo Hab",
+      "fields": [
+        {
+          "name": "标题文本",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "地点名称",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★★★☆ 36 reviews"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "比例尺",
+          "value": "2000 ft / 1 km"
+        },
+        {
+          "name": "视图控件",
+          "value": "More... / Map / Satellite / Terrain"
+        },
+        {
+          "name": "版权",
+          "value": "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+        },
+        {
+          "name": "可见街道/街区",
+          "value": "Galaxia del Carmen, Misión del Carmen, Mundo Habitát, Sac Pacal, Tohoku / Zazil-ha, Ejidal, Calica, Playa del Carmen, Constituyentes, 115 Av Nte, 22 Nte, 26 Nte, 85 Av. Nte, Benito Juárez, 30 Avenida Nte"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "More...   Map   Satellite   Terrain",
+        "Playa del Carmen",
+        "★★★★☆  36 reviews  - more info »",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions · Search nearby",
+        "Zoom here · Save to My Maps · Send Edit",
+        "Galaxia del Carmen",
+        "Misión del Carmen",
+        "Mundo Habitát"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S047",
+  "student_name": "S047",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于Wireshark的网络数据流逆向分析实验实验报告\n姓名    S047\n学号    S047\n2025年7月8日\n基于 Wireshark 的网络数据流逆向分析\n实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据：\nAnn 的电邮地址是什么？\nAnn 邮箱口令是什么？\nAnn 秘密爱人的电邮地址是什么？\nAnn 告诉她爱人携带哪两个东西？\nAnn 发送给她爱人的附件名称是什么？\nAnn 发送给她爱人的附件的 md5 哈希值是什么？\n他们约会地点在哪个国家、哪个城市？\n嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n分析该网络数据流，围绕以下问题展开调查，提取相关证据：\nAnn 的电邮地址是什么？\nAnn 邮箱口令是什么？\nAnn 秘密爱人的电邮地址是什么？\nAnn 告诉她爱人携带哪两个东西？\nAnn 发送给她爱人的附件名称是什么？\nAnn 发送给她爱人的附件的 md5 哈希值是什么？\n他们约会地点在哪个国家、哪个城市？\n嵌入在文档中的图片的 md5 哈希值是什么？\n四、实验过程\n启动wireshark打开数据包文件，在Wireshark过滤器栏输入：smtp ，查看筛选出的所有SMTP协议相关数据包\n右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息\n另存为“.eml”格式文件；\n（1）Ann 的电邮地址是什么？\nAnn 的电邮地址是sneakyg33k@aol.com\n（2）Ann 邮箱口令是什么？\n558r00lz\n（3）Ann 秘密爱人的电邮地址是什么？\nsec558@gmail.com\n（4）Ann 告诉她爱人携带哪两个东西？\n携带fake passport and a bathing suit.\n（5）Ann 发送给她爱人的附件名称是什么？\nSecretrendezvous.\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n哈希值为9e423e11db88f01bbff81172839e1923\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\nMD5哈希值为aadeace50997b1ba24b09ac2ef1940b7\n1.Ann邮箱地址：sneakyg33k@aol.com\n2.Ann邮箱口令：558r00lz\n3.情人的电邮地址：sec558@gmail.com\n4.携带的两个东西：fake passport and a bathing suit.\n5.附件名称：secretrendezvous.docx\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n7.约会地点：Playa del Carmen\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "四、实验过程\n\n启动wireshark打开数据包文件，在Wireshark过滤器栏输入：smtp ，查看筛选出的所有SMTP协议相关数据包\n\n[图1 截图] Wireshark 主窗口，显示过滤器 smtp 后的 SMTP 数据包列表。包含 ESMTP 握手、AUTH LOGIN、Base64 用户名/口令、MAIL FROM、RCPT TO 及 DATA 等会话阶段。\n  Filter: smtp\n  Title: 逃逸事件.pcap - Wireshark\n  Column:No.: 56, 57, 59, 60, 62, 63, 65, 66, 68, 69, 71, 72, 74, 75, 77\n  Column:Protocol: SMTP\n  Column:Source: 64.12.102.142 / 192.168.1.159\n  Column:Destination: 192.168.1.159 / 64.12.102.142\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN X\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZmZa0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4c jAwbHo=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n\n右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息\n\n另存为“.eml”格式文件；\n\n[图2 截图] Wireshark 追踪 TCP 流（tcp.stream eq 0）窗口，显示 ASCII 编码的完整 SMTP 会话文本，含 EHLO、AUTH LOGIN 挑战/应答、MAIL FROM/RCPT TO 及邮件 MIME 头。\n  Title: Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap\n  Display Filter: tcp.stream eq 0\n  Show data as: ASCII\n  Entire conversation: 2002 bytes\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图3 截图] 邮件客户端 Outlook Web 界面，展示主题为 lunch next week 的邮件。发件人 Ann Dercover，收件人 sec558@gmail.com，正文为取消午餐的简短回复。\n  主题: lunch next week\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周六 2009/10/10 21:35\n  按钮: 复制到 / 全部答复 / 缩放 / 打印\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\nAnn 的电邮地址是sneakyg33k@aol.com\n\n558r00lz\n\nsec558@gmail.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n[图4 截图] 邮件客户端界面，展示 Ann Dercover 发给 mistersecretx 的邮件，带有 secretrendezvous.docx 附件，正文提示带假护照与泳衣并提到附件中的地址。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  日期: 周六 2009/10...\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > 周六 2009/10\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n携带fake passport and a bathing suit.\n\n[图5 截图] 邮件客户端列表条目视图，显示发件人 Ann Dercover、收件人 mistersecretx@aol.com 及 secretrendezvous.docx 附件缩略图与大小。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > secretrendezvous.docx\n  > 203 KB\n\nSecretrendezvous.\n\n哈希值为9e423e11db88f01bbff81172839e1923\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n[图6 截图] Google 地图视图，定位至墨西哥 Playa del Carmen。地图上多个字母标记 A-G 表示线索点，比例尺 200 ft / 1 km。\n  Map controls: More... / Map / Satellite / Terrain\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  Phone: 01 984-873 4000\n  Links: Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit\n  Scale: 200 ft / 1 km\n  Map data: ©2009 Google - Map data ©2009 INEGI\n  Map markers: A, B, C, D, E, F, G, H, I, J\n  > Galaxia del Carmen\n  > Mundo Habitat\n  > Misión del Carmen\n  > 115 Av. Nte\n  > 22 Av. Nte\n  > 26 Nte\n  > Constituyentes\n  > 85 Av. Nte\n  > Bac Pacal\n  > Tonoku / Zazil-ha\n  > Playa del Carmen\n  > Calica\n\nMD5哈希值为aadeace50997b1ba24b09ac2ef1940b7\n\n1.Ann邮箱地址：sneakyg33k@aol.com\n\n2.Ann邮箱口令：558r00lz\n\n3.情人的电邮地址：sec558@gmail.com\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：Playa del Carmen\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "四、实验过程\n\n启动wireshark打开数据包文件，在Wireshark过滤器栏输入：smtp ，查看筛选出的所有SMTP协议相关数据包\n\n[图1 截图] Wireshark 主窗口，显示过滤器 smtp 后的 SMTP 数据包列表。包含 ESMTP 握手、AUTH LOGIN、Base64 用户名/口令、MAIL FROM、RCPT TO 及 DATA 等会话阶段。\n  Filter: smtp\n  Title: 逃逸事件.pcap - Wireshark\n  Column:No.: 56, 57, 59, 60, 62, 63, 65, 66, 68, 69, 71, 72, 74, 75, 77\n  Column:Protocol: SMTP\n  Column:Source: 64.12.102.142 / 192.168.1.159\n  Column:Destination: 192.168.1.159 / 64.12.102.142\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > 56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > 57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop\n  > 59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN X\n  > 60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN\n  > 62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6\n  > 63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZmZa0Bhb2wuY29t\n  > 65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6\n  > 66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4c jAwbHo=\n  > 68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL\n  > 69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>\n  > 71 83.578844 64.12.102.142 192.168.1.159 SMTP S: 250 OK\n  > 72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>\n\n右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息\n\n另存为“.eml”格式文件；\n\n[图2 截图] Wireshark 追踪 TCP 流（tcp.stream eq 0）窗口，显示 ASCII 编码的完整 SMTP 会话文本，含 EHLO、AUTH LOGIN 挑战/应答、MAIL FROM/RCPT TO 及邮件 MIME 头。\n  Title: Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap\n  Display Filter: tcp.stream eq 0\n  Show data as: ASCII\n  Entire conversation: 2002 bytes\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, RCPT TO\n  > 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400\n  > EHLO annlaptop\n  > 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net\n  > 250-AUTH=LOGIN PLAIN XAOL-UAS-MB\n  > 250-AUTH LOGIN PLAIN XAOL-UAS-MB\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n\n[图3 截图] 邮件客户端 Outlook Web 界面，展示主题为 lunch next week 的邮件。发件人 Ann Dercover，收件人 sec558@gmail.com，正文为取消午餐的简短回复。\n  主题: lunch next week\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: sec558@gmail.com\n  日期: 周六 2009/10/10 21:35\n  按钮: 复制到 / 全部答复 / 缩放 / 打印\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  > lunch next week\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：sec558@gmail.com\n  > 周六 2009/10/10 21:35\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n  > 答复\n  > 转发\n\nAnn 的电邮地址是sneakyg33k@aol.com\n\n558r00lz\n\nsec558@gmail.com\n\n（4）Ann 告诉她爱人携带哪两个东西？\n\n[图4 截图] 邮件客户端界面，展示 Ann Dercover 发给 mistersecretx 的邮件，带有 secretrendezvous.docx 附件，正文提示带假护照与泳衣并提到附件中的地址。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  日期: 周六 2009/10...\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > 周六 2009/10\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n携带fake passport and a bathing suit.\n\n[图5 截图] 邮件客户端列表条目视图，显示发件人 Ann Dercover、收件人 mistersecretx@aol.com 及 secretrendezvous.docx 附件缩略图与大小。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > secretrendezvous.docx\n  > 203 KB\n\nSecretrendezvous.\n\n哈希值为9e423e11db88f01bbff81172839e1923\n\n（7）他们约会地点在哪个国家、哪个城市？\n\n[图6 截图] Google 地图视图，定位至墨西哥 Playa del Carmen。地图上多个字母标记 A-G 表示线索点，比例尺 200 ft / 1 km。\n  Map controls: More... / Map / Satellite / Terrain\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  Phone: 01 984-873 4000\n  Links: Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit\n  Scale: 200 ft / 1 km\n  Map data: ©2009 Google - Map data ©2009 INEGI\n  Map markers: A, B, C, D, E, F, G, H, I, J\n  > Galaxia del Carmen\n  > Mundo Habitat\n  > Misión del Carmen\n  > 115 Av. Nte\n  > 22 Av. Nte\n  > 26 Nte\n  > Constituyentes\n  > 85 Av. Nte\n  > Bac Pacal\n  > Tonoku / Zazil-ha\n  > Playa del Carmen\n  > Calica\n\nMD5哈希值为aadeace50997b1ba24b09ac2ef1940b7\n\n1.Ann邮箱地址：sneakyg33k@aol.com\n\n2.Ann邮箱口令：558r00lz\n\n3.情人的电邮地址：sec558@gmail.com\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：Playa del Carmen\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "Ann邮箱地址：sneakyg33k@aol.com",
+      "answer_candidates": [
+        "Ann邮箱地址：sneakyg33k@aol.com",
+        "Ann邮箱地址：sneakyg33k@aol.com",
+        "Ann邮箱地址：sneakyg33k@aol.com",
+        "1.Ann邮箱地址：sneakyg33k@aol.com",
+        "1.Ann邮箱地址：sneakyg33k@aol.com"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "Ann邮箱口令：558r00lz",
+      "answer_candidates": [
+        "Ann邮箱口令：558r00lz",
+        "Ann邮箱口令：558r00lz",
+        "Ann邮箱口令：558r00lz",
+        "2.Ann邮箱口令：558r00lz",
+        "2.Ann邮箱口令：558r00lz"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "情人的电邮地址：sec558@gmail.com",
+      "answer_candidates": [
+        "情人的电邮地址：sec558@gmail.com",
+        "情人的电邮地址：sec558@gmail.com",
+        "情人的电邮地址：sec558@gmail.com",
+        "3.情人的电邮地址：sec558@gmail.com"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "携带的两个东西：fake passport and a bathing suit.",
+      "answer_candidates": [
+        "携带的两个东西：fake passport and a bathing suit.",
+        "携带的两个东西：fake passport and a bathing suit.",
+        "携带的两个东西：fake passport and a bathing suit.",
+        "4.携带的两个东西：fake passport and a bathing suit."
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "附件名称：secretrendezvous.docx",
+      "answer_candidates": [
+        "附件名称：secretrendezvous.docx",
+        "附件名称：secretrendezvous.docx",
+        "附件名称：secretrendezvous.docx",
+        "5.附件名称：secretrendezvous.docx"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": [
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "附件MD5哈希值：9e423e11db88f01bbff81172839e1923",
+        "6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "Playa del Carmen",
+      "answer_candidates": [
+        "约会地点：Playa del Carmen",
+        "约会地点：Playa del Carmen",
+        "约会地点：Playa del Carmen",
+        "7.约会地点：Playa del Carmen"
+      ]
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": [
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+        "8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7"
+      ]
+    }
+  ],
+  "question_sections": {
+    "4": "（4）Ann 告诉她爱人携带哪两个东西？\n\n[图4 截图] 邮件客户端界面，展示 Ann Dercover 发给 mistersecretx 的邮件，带有 secretrendezvous.docx 附件，正文提示带假护照与泳衣并提到附件中的地址。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  日期: 周六 2009/10...\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > 周六 2009/10\n  > secretrendezvous.docx\n  > 203 KB\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n  > 答复\n  > 转发\n\n携带fake passport and a bathing suit.\n\n[图5 截图] 邮件客户端列表条目视图，显示发件人 Ann Dercover、收件人 mistersecretx@aol.com 及 secretrendezvous.docx 附件缩略图与大小。\n  发件人: Ann Dercover<sneakyg33k@aol.com>\n  收件人: mistersecretx@aol.com\n  附件名: secretrendezvous.docx\n  附件大小: 203 KB\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: secretrendezvous.docx\n  > Ann Dercover<sneakyg33k@aol.com>\n  > 收件人：mistersecretx@aol.com\n  > secretrendezvous.docx\n  > 203 KB\n\nSecretrendezvous.\n\n哈希值为9e423e11db88f01bbff81172839e1923",
+    "7": "（7）他们约会地点在哪个国家、哪个城市？\n\n[图6 截图] Google 地图视图，定位至墨西哥 Playa del Carmen。地图上多个字母标记 A-G 表示线索点，比例尺 200 ft / 1 km。\n  Map controls: More... / Map / Satellite / Terrain\n  Place name: Playa del Carmen\n  Reviews: 36 reviews\n  Address: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  Phone: 01 984-873 4000\n  Links: Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit\n  Scale: 200 ft / 1 km\n  Map data: ©2009 Google - Map data ©2009 INEGI\n  Map markers: A, B, C, D, E, F, G, H, I, J\n  > Galaxia del Carmen\n  > Mundo Habitat\n  > Misión del Carmen\n  > 115 Av. Nte\n  > 22 Av. Nte\n  > 26 Nte\n  > Constituyentes\n  > 85 Av. Nte\n  > Bac Pacal\n  > Tonoku / Zazil-ha\n  > Playa del Carmen\n  > Calica\n\nMD5哈希值为aadeace50997b1ba24b09ac2ef1940b7\n\n1.Ann邮箱地址：sneakyg33k@aol.com\n\n2.Ann邮箱口令：558r00lz\n\n3.情人的电邮地址：sec558@gmail.com\n\n4.携带的两个东西：fake passport and a bathing suit.\n\n5.附件名称：secretrendezvous.docx\n\n6.附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n7.约会地点：Playa del Carmen\n\n8.图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7"
+  },
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark 主窗口，显示过滤器 smtp 后的 SMTP 数据包列表。包含 ESMTP 握手、AUTH LOGIN、Base64 用户名/口令、MAIL FROM、RCPT TO 及 DATA 等会话阶段。",
+      "fields": [
+        {
+          "name": "Filter",
+          "value": "smtp"
+        },
+        {
+          "name": "Title",
+          "value": "逃逸事件.pcap - Wireshark"
+        },
+        {
+          "name": "Column:No.",
+          "value": "56, 57, 59, 60, 62, 63, 65, 66, 68, 69, 71, 72, 74, 75, 77"
+        },
+        {
+          "name": "Column:Protocol",
+          "value": "SMTP"
+        },
+        {
+          "name": "Column:Source",
+          "value": "64.12.102.142 / 192.168.1.159"
+        },
+        {
+          "name": "Column:Destination",
+          "value": "192.168.1.159 / 64.12.102.142"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "56 82.988997 64.12.102.142 192.168.1.159 SMTP S: 220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "57 82.998439 192.168.1.159 64.12.102.142 SMTP C: EHLO annlaptop",
+        "59 83.107523 64.12.102.142 192.168.1.159 SMTP S: 250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net | 250-AUTH=LOGIN PLAIN X",
+        "60 83.109678 192.168.1.159 64.12.102.142 SMTP C: AUTH LOGIN",
+        "62 83.220242 64.12.102.142 192.168.1.159 SMTP S: 334 VXNlcm5hbWU6",
+        "63 83.221008 192.168.1.159 64.12.102.142 SMTP C: c251Ywt5ZmZa0Bhb2wuY29t",
+        "65 83.331342 64.12.102.142 192.168.1.159 SMTP S: 334 UGFzc3dvcmQ6",
+        "66 83.331953 192.168.1.159 64.12.102.142 SMTP C: NTU4c jAwbHo=",
+        "68 83.462637 64.12.102.142 192.168.1.159 SMTP S: 235 AUTHENTICATION SUCCESSFUL",
+        "69 83.465436 192.168.1.159 64.12.102.142 SMTP C: MAIL FROM: <sneakyg33k@aol.com>",
+        "71 83.578844 64.12.102.142 192.168.1.159 SMTP S: 250 OK",
+        "72 83.579698 192.168.1.159 64.12.102.142 SMTP C: RCPT TO: <sec558@gmail.com>"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 追踪 TCP 流（tcp.stream eq 0）窗口，显示 ASCII 编码的完整 SMTP 会话文本，含 EHLO、AUTH LOGIN 挑战/应答、MAIL FROM/RCPT TO 及邮件 MIME 头。",
+      "fields": [
+        {
+          "name": "Title",
+          "value": "Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃逸事件.pcap"
+        },
+        {
+          "name": "Display Filter",
+          "value": "tcp.stream eq 0"
+        },
+        {
+          "name": "Show data as",
+          "value": "ASCII"
+        },
+        {
+          "name": "Entire conversation",
+          "value": "2002 bytes"
+        },
+        {
+          "name": "10 客户端分组, 10 服务器分组, 18 turn(s).",
+          "value": ""
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "220 cia-mc06.mx.aol.com ESMTP mail_cia-mc06.1; Sat, 10 Oct 2009 15:35:16 -0400",
+        "EHLO annlaptop",
+        "250-cia-mc06.mx.aol.com host-69-140-19-190.static.comcast.net",
+        "250-AUTH=LOGIN PLAIN XAOL-UAS-MB",
+        "250-AUTH LOGIN PLAIN XAOL-UAS-MB",
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端 Outlook Web 界面，展示主题为 lunch next week 的邮件。发件人 Ann Dercover，收件人 sec558@gmail.com，正文为取消午餐的简短回复。",
+      "fields": [
+        {
+          "name": "主题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558@gmail.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009/10/10 21:35"
+        },
+        {
+          "name": "按钮",
+          "value": "复制到 / 全部答复 / 缩放 / 打印"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "lunch next week",
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：sec558@gmail.com",
+        "周六 2009/10/10 21:35",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端界面，展示 Ann Dercover 发给 mistersecretx 的邮件，带有 secretrendezvous.docx 附件，正文提示带假护照与泳衣并提到附件中的地址。",
+      "fields": [
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "日期",
+          "value": "周六 2009/10..."
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：mistersecretx@aol.com",
+        "周六 2009/10",
+        "secretrendezvous.docx",
+        "203 KB",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann",
+        "答复",
+        "转发"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "email_client",
+      "visible_summary": "邮件客户端列表条目视图，显示发件人 Ann Dercover、收件人 mistersecretx@aol.com 及 secretrendezvous.docx 附件缩略图与大小。",
+      "fields": [
+        {
+          "name": "发件人",
+          "value": "Ann Dercover<sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx@aol.com"
+        },
+        {
+          "name": "附件名",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "附件大小",
+          "value": "203 KB"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Ann Dercover<sneakyg33k@aol.com>",
+        "收件人：mistersecretx@aol.com",
+        "secretrendezvous.docx",
+        "203 KB"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "map",
+      "visible_summary": "Google 地图视图，定位至墨西哥 Playa del Carmen。地图上多个字母标记 A-G 表示线索点，比例尺 200 ft / 1 km。",
+      "fields": [
+        {
+          "name": "Map controls",
+          "value": "More... / Map / Satellite / Terrain"
+        },
+        {
+          "name": "Place name",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "Reviews",
+          "value": "36 reviews"
+        },
+        {
+          "name": "Address",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "Phone",
+          "value": "01 984-873 4000"
+        },
+        {
+          "name": "Links",
+          "value": "Get directions · Search nearby · Zoom here · Save to My Maps · Send Edit"
+        },
+        {
+          "name": "Scale",
+          "value": "200 ft / 1 km"
+        },
+        {
+          "name": "Map data",
+          "value": "©2009 Google - Map data ©2009 INEGI"
+        },
+        {
+          "name": "Map markers",
+          "value": "A, B, C, D, E, F, G, H, I, J"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Galaxia del Carmen",
+        "Mundo Habitat",
+        "Misión del Carmen",
+        "115 Av. Nte",
+        "22 Av. Nte",
+        "26 Nte",
+        "Constituyentes",
+        "85 Av. Nte",
+        "Bac Pacal",
+        "Tonoku / Zazil-ha",
+        "Playa del Carmen",
+        "Calica"
+      ]
+    }
+  ]
+}

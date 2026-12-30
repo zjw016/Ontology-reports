@@ -1,0 +1,539 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S011",
+  "student_name": "S011",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n网络数据流逆向分析\n实验报告\n姓名    S011\n学号   S011\n2025年7月7日\n网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。 幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分 析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可 能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark 分析该网络数据流，围绕以下问题展开调查，提取相关证据：\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n1.WinHex软件\n2网络数据流文件：潜逃之谜.pcap 文件。\n3.实验要求：\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记 录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右 键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另 存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n（1）识别 SMTP 协议流并重建邮件内容\n使用流跟踪功能重建邮件\nAnn 的电邮地址：<sneakyg33k@aol.com>\n对方的电邮地址：<mistersecretx@aol.com>\n正文内容：Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann ：携带物品为假护照（fake passport） 和泳衣（bathing suit）。\n附件名称：secretrendezvous.docx\n约会地点：Playa del Carmen（属于墨西哥）\n提取账号密码：\nBase64解码：\n密码：558r00lz\n（4）提取附件信息并解析MD5码\n附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "四、实验过程\n\n（1）识别 SMTP 协议流并重建邮件内容\n\n[图1 截图] Wireshark 数据包详情窗格，显示 Frame 57 的 Ethernet II 与 Internet Protocol 头部信息，下方十六进制窗口中蓝色高亮显示明文 SMTP 命令 \"EHLO annlaptop\\r\\n\"。\n  Frame: 57, 70 bytes on wire (560 bits), 70 bytes captured\n  Ethernet Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Type: IP (0x0800)\n  IP Src: 192.168.1.159\n  IP Dst: 64.12.102.142\n  IP Version: 4\n  高亮明文: EHLO annlaptop\n  SMTP: EHLO\n  > Frame 57: 70 bytes on wire (560 bits), 70 bytes captured (560 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Destination: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Source: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  > Type: IP (0x0800)\n  > Internet Protocol, Src: 192.168.1.159 (192.168.1.159), Dst: 64.12.102.142 (64.12.102.142)\n  > Version: 4\n  > 0010  00 38 00 7d 40 00 80 06  91 61 c0 a8 01 9f 40 0c    .8.}@.... .a...@.\n  > 0020  66 8e 04 0c 02 4b 91 c9  13 73 26 36 00 38 50 18    f....K.. .s&6.8P.\n  > 0030  fa a0 00 81 00 00 45 48  4c 4f 20 61 6e 6e 6c 61    .......EH LO annla\n  > 0040  70 74 0f 0a                                     ptop..\n  > 高亮内容: EHLO annlaptop\n\n使用流跟踪功能重建邮件\n\n[图2 截图] Wireshark Follow TCP Stream 窗口，显示客户端与 SMTP 服务器的完整对话，包含 EHLO、AUTH LOGIN、用户名/口令 Base64、邮件提交、邮件原文及 HTML 正文。\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  X-Priority: 3\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, QUIT, RCPT TO\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYWt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n\n[图3 截图] 邮箱客户端预览 test.eml 邮件，主题为 \"lunch next week\"，发件人 Ann Dercover (sneakyg33k) 至 sec558。\n  文件名: test.eml\n  大小: 1.96KB\n  主题: lunch next week\n  发件人: Ann Dercover\n  发件邮箱: sneakyg33k@aol.com\n  收件人: sec558\n  日期: 2009年10月10日 (周六) 21:35\n  邮箱: sneakyg33k@aol.com\n  文件名: test.eml\n  > WPS Office\n  > 找稻壳模板\n  > S011 S011(4)\n  > test.eml\n  > test.eml  1.96KB\n  > lunch next week\n  > Ann Dercover\n  > 2009年10月10日 (周六) 21:35\n  > 发至 sec558  详情\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n[图4 截图] WPS 打开的文档页面，显示一段约会文字 \"Meet me at the fountain near the rendezvous point...\"，并嵌入一张 Google 地图截图，标注地点为 Playa del Carmen, Mexico。\n  文档正文: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  Google 地图标题: Playa del Carmen\n  评分: ★★★★☆  36 reviews - more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  > 找稻壳模板\n  > test.eml\n  > test1.eml\n  > sec...\n  > Times New Roman\n  > 小四\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Habitat\n  > More... | Map | Satellite | Terrain\n  > Playa del Carmen\n\nAnn 的电邮地址：<sneakyg33k@aol.com>\n\n对方的电邮地址：<mistersecretx@aol.com>\n\n正文内容：Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann ：携带物品为假护照（fake passport） 和泳衣（bathing suit）。\n\n附件名称：secretrendezvous.docx\n\n约会地点：Playa del Carmen（属于墨西哥）\n\n提取账号密码：\n\n[图5 截图] Wireshark 主界面，使用过滤器 smtp.req.command == \"AUTH\" 显示两条 SMTP AUTH LOGIN 报文，详情窗格展开 Frame 60 的 TCP/SMTP 头部，高亮显示明文命令 \"AUTH LOGIN\"。\n  Wireshark 标题: 逃逸事件.pcap - Wireshark\n  过滤器: smtp.req.command == \"AUTH\"\n  Frame 60 Source: 192.168.1.159\n  Frame 60 Destination: 64.12.102.142\n  Frame 60 Protocol: SMTP\n  Frame 60 Info: C: AUTH LOGIN\n  Frame 120 Source: 192.168.1.159\n  Frame 120 Destination: 64.12.102.142\n  Frame 120 Info: C: AUTH LOGIN\n  Sequence number: 17 (relative sequence number)\n  Acknowledgement number: 332 (relative ack number)\n  Header length: 20 bytes\n  Flags: 0x18 (PSH, ACK)\n  Window size: 63909\n  Checksum: 0x1ea3 [validation disabled]\n  SMTP Command: AUTH LOGIN\n  SMTP Request parameter: LOGIN\n  状态栏包信息: Command (smtp.req.command), 4 bytes; Packets: 572 Displayed: 2\n  文件名: 逃逸事件.pcap\n  SMTP: AUTH LOGIN\n  > 逃逸事件.pcap - Wireshark\n  > File Edit View Go Capture Analyze Statistics Telephony Tools Help\n  > Filter: smtp.req.command == \"AUTH\"\n  > No.   Time        Source           Destination       Protocol Info\n  > 60   83.109678   192.168.1.159   64.12.102.142     SMTP    C: AUTH LOGIN\n  > 120  243.193067  192.168.1.159   64.12.102.142     SMTP    C: AUTH LOGIN\n  > Sequence number: 17   (relative sequence number)\n  > [Next sequence number: 29   (relative sequence number)]\n  > Acknowledgement number: 332  (relative ack number)\n  > Header length: 20 bytes\n  > Flags: 0x18 (PSH, ACK)\n  > Window size: 63909\n\nBase64解码：\n\n[图6 截图] Base64 解码网页，将两段 Base64 串合并解码，下方输出区显示 \"sneakyg33k@aol.com558r00lz\"，源字符集 UTF-8。\n  工具标题: 从 Base64 格式解码\n  说明: 只需输入您的数据，然后按下解码按钮即可。\n  输入区: c25lYWt5ZzMza0Bhb2wuY29t\\nNTU4cjAwbHo=\n  输出区: sneakyg33k@aol.com558r00lz\n  字符集: UTF-8 格式\n  实时模式: 实时模式关闭\n  邮箱: sneakyg33k@aol.com\n  > 从 Base64 格式解码\n  > 只需输入您的数据，然后按下解码按钮即可。\n  > c25lYWt5ZzMza0Bhb2wuY29t\n  > NTU4cjAwbHo=\n  > 对于编码的二进制文件（如图像、文档等），请使用本页下方稍远的文件上传表单。\n  > UTF-8 格式\n  > 源字符集。\n  > 单独解码每一行（当您有多个条目时很有用）。\n  > 实时模式关闭\n  > 在您键入或粘贴时实时解码（仅支持 UTF-8 字符集）。\n  > 解码\n  > 将您的数据解码到下面的区域。\n\n[图7 截图] 网页版 Base64 解码工具页面，输入框中含两段 Base64 字符串并执行解码操作，下方输出区显示解码结果。\n  页面标题: 从 Base64 格式解码\n  副标题: 只需输入您的数据，然后按下解码按钮即可。\n  字符集: UTF-8 格式\n  实时模式: 实时模式关闭\n  按钮: 解码\n  邮箱: sneakyg33k@aol.com\n  > 从 Base64 格式解码\n  > 只需输入您的数据，然后按下解码按钮即可。\n  > c25lYWt5ZzMza0Bhb2wuY29t\n  > NTU4cjAwlHo=\n  > 对于编码的二进制文件（如图像、文档等），请使用本页下方稍远的文件上传表单。\n  > UTF-8 格式\n  > 源字符集。\n  > 单独解码每一行（当您有多个条目时很有用）。\n  > 实时模式关闭\n  > 在您键入或粘贴时实时解码（仅支持 UTF-8 字符集）。\n  > 解码\n  > sneakyg33k@aol.com558r00l2\n\n密码：558r00lz\n\n（4）提取附件信息并解析MD5码\n\n[图8 截图] Windows 命令提示符窗口，使用 certutil -hashfile 命令对 secretrendezvous.docx 计算 MD5 哈希。首次执行因文件被占用失败，第二次成功输出 MD5 值。\n  操作系统: Microsoft Windows [版本 10.0.22631.5335]\n  版权: (c) Microsoft Corporation。保留所有权利。\n  用户路径: C:\\Users\\43133\n  命令1: certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5\n  错误码: 0x80070020 (WIN32: 32 ERROR_SHARING_VIOLATION)\n  错误说明: CertUtil: 另一个程序正在使用此文件，进程无法访问。\n  MD5 哈希值: 9e423e11db88f01bbff81172839e1923\n  状态: CertUtil: -hashfile 命令成功完成。\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\43133>certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5\n  > CertUtil: -hashfile 失败: 0x80070020 (WIN32: 32 ERROR_SHARING_VIOLATION)\n  > CertUtil: 另一个程序正在使用此文件，进程无法访问。\n  > C:\\Users\\43133>certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\43133\\Downloads\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n\n附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "process_section_text": "四、实验过程\n\n（1）识别 SMTP 协议流并重建邮件内容\n\n[图1 截图] Wireshark 数据包详情窗格，显示 Frame 57 的 Ethernet II 与 Internet Protocol 头部信息，下方十六进制窗口中蓝色高亮显示明文 SMTP 命令 \"EHLO annlaptop\\r\\n\"。\n  Frame: 57, 70 bytes on wire (560 bits), 70 bytes captured\n  Ethernet Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  Ethernet Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  Type: IP (0x0800)\n  IP Src: 192.168.1.159\n  IP Dst: 64.12.102.142\n  IP Version: 4\n  高亮明文: EHLO annlaptop\n  SMTP: EHLO\n  > Frame 57: 70 bytes on wire (560 bits), 70 bytes captured (560 bits)\n  > Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Destination: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)\n  > Source: Dell_4d:4f:ae (00:21:70:4d:4f:ae)\n  > Type: IP (0x0800)\n  > Internet Protocol, Src: 192.168.1.159 (192.168.1.159), Dst: 64.12.102.142 (64.12.102.142)\n  > Version: 4\n  > 0010  00 38 00 7d 40 00 80 06  91 61 c0 a8 01 9f 40 0c    .8.}@.... .a...@.\n  > 0020  66 8e 04 0c 02 4b 91 c9  13 73 26 36 00 38 50 18    f....K.. .s&6.8P.\n  > 0030  fa a0 00 81 00 00 45 48  4c 4f 20 61 6e 6e 6c 61    .......EH LO annla\n  > 0040  70 74 0f 0a                                     ptop..\n  > 高亮内容: EHLO annlaptop\n\n使用流跟踪功能重建邮件\n\n[图2 截图] Wireshark Follow TCP Stream 窗口，显示客户端与 SMTP 服务器的完整对话，包含 EHLO、AUTH LOGIN、用户名/口令 Base64、邮件提交、邮件原文及 HTML 正文。\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  X-Priority: 3\n  X-Mailer: Microsoft Outlook Express 6.00.2900.2180\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  SMTP: AUTH LOGIN, DATA, EHLO, MAIL FROM, QUIT, RCPT TO\n  > 250-STARTTLS\n  > 250-CHUNKING\n  > 250-BINARYMIME\n  > 250-X-AOL-FWD-BY-REF\n  > 250-X-AOL-DIV_TAG\n  > 250-X-AOL-OUTBOX-COPY\n  > 250 HELP\n  > AUTH LOGIN\n  > 334 VXNlcm5hbWU6\n  > c25lYWt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n\n[图3 截图] 邮箱客户端预览 test.eml 邮件，主题为 \"lunch next week\"，发件人 Ann Dercover (sneakyg33k) 至 sec558。\n  文件名: test.eml\n  大小: 1.96KB\n  主题: lunch next week\n  发件人: Ann Dercover\n  发件邮箱: sneakyg33k@aol.com\n  收件人: sec558\n  日期: 2009年10月10日 (周六) 21:35\n  邮箱: sneakyg33k@aol.com\n  文件名: test.eml\n  > WPS Office\n  > 找稻壳模板\n  > S011 S011(4)\n  > test.eml\n  > test.eml  1.96KB\n  > lunch next week\n  > Ann Dercover\n  > 2009年10月10日 (周六) 21:35\n  > 发至 sec558  详情\n  > Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann\n\n[图4 截图] WPS 打开的文档页面，显示一段约会文字 \"Meet me at the fountain near the rendezvous point...\"，并嵌入一张 Google 地图截图，标注地点为 Playa del Carmen, Mexico。\n  文档正文: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  Google 地图标题: Playa del Carmen\n  评分: ★★★★☆  36 reviews - more info »\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  > 找稻壳模板\n  > test.eml\n  > test1.eml\n  > sec...\n  > Times New Roman\n  > 小四\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Galaxia del Carmen\n  > Misión del Carmen\n  > Mundo Habitat\n  > More... | Map | Satellite | Terrain\n  > Playa del Carmen\n\nAnn 的电邮地址：<sneakyg33k@aol.com>\n\n对方的电邮地址：<mistersecretx@aol.com>\n\n正文内容：Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann ：携带物品为假护照（fake passport） 和泳衣（bathing suit）。\n\n附件名称：secretrendezvous.docx\n\n约会地点：Playa del Carmen（属于墨西哥）\n\n提取账号密码：\n\n[图5 截图] Wireshark 主界面，使用过滤器 smtp.req.command == \"AUTH\" 显示两条 SMTP AUTH LOGIN 报文，详情窗格展开 Frame 60 的 TCP/SMTP 头部，高亮显示明文命令 \"AUTH LOGIN\"。\n  Wireshark 标题: 逃逸事件.pcap - Wireshark\n  过滤器: smtp.req.command == \"AUTH\"\n  Frame 60 Source: 192.168.1.159\n  Frame 60 Destination: 64.12.102.142\n  Frame 60 Protocol: SMTP\n  Frame 60 Info: C: AUTH LOGIN\n  Frame 120 Source: 192.168.1.159\n  Frame 120 Destination: 64.12.102.142\n  Frame 120 Info: C: AUTH LOGIN\n  Sequence number: 17 (relative sequence number)\n  Acknowledgement number: 332 (relative ack number)\n  Header length: 20 bytes\n  Flags: 0x18 (PSH, ACK)\n  Window size: 63909\n  Checksum: 0x1ea3 [validation disabled]\n  SMTP Command: AUTH LOGIN\n  SMTP Request parameter: LOGIN\n  状态栏包信息: Command (smtp.req.command), 4 bytes; Packets: 572 Displayed: 2\n  文件名: 逃逸事件.pcap\n  SMTP: AUTH LOGIN\n  > 逃逸事件.pcap - Wireshark\n  > File Edit View Go Capture Analyze Statistics Telephony Tools Help\n  > Filter: smtp.req.command == \"AUTH\"\n  > No.   Time        Source           Destination       Protocol Info\n  > 60   83.109678   192.168.1.159   64.12.102.142     SMTP    C: AUTH LOGIN\n  > 120  243.193067  192.168.1.159   64.12.102.142     SMTP    C: AUTH LOGIN\n  > Sequence number: 17   (relative sequence number)\n  > [Next sequence number: 29   (relative sequence number)]\n  > Acknowledgement number: 332  (relative ack number)\n  > Header length: 20 bytes\n  > Flags: 0x18 (PSH, ACK)\n  > Window size: 63909\n\nBase64解码：\n\n[图6 截图] Base64 解码网页，将两段 Base64 串合并解码，下方输出区显示 \"sneakyg33k@aol.com558r00lz\"，源字符集 UTF-8。\n  工具标题: 从 Base64 格式解码\n  说明: 只需输入您的数据，然后按下解码按钮即可。\n  输入区: c25lYWt5ZzMza0Bhb2wuY29t\\nNTU4cjAwbHo=\n  输出区: sneakyg33k@aol.com558r00lz\n  字符集: UTF-8 格式\n  实时模式: 实时模式关闭\n  邮箱: sneakyg33k@aol.com\n  > 从 Base64 格式解码\n  > 只需输入您的数据，然后按下解码按钮即可。\n  > c25lYWt5ZzMza0Bhb2wuY29t\n  > NTU4cjAwbHo=\n  > 对于编码的二进制文件（如图像、文档等），请使用本页下方稍远的文件上传表单。\n  > UTF-8 格式\n  > 源字符集。\n  > 单独解码每一行（当您有多个条目时很有用）。\n  > 实时模式关闭\n  > 在您键入或粘贴时实时解码（仅支持 UTF-8 字符集）。\n  > 解码\n  > 将您的数据解码到下面的区域。\n\n[图7 截图] 网页版 Base64 解码工具页面，输入框中含两段 Base64 字符串并执行解码操作，下方输出区显示解码结果。\n  页面标题: 从 Base64 格式解码\n  副标题: 只需输入您的数据，然后按下解码按钮即可。\n  字符集: UTF-8 格式\n  实时模式: 实时模式关闭\n  按钮: 解码\n  邮箱: sneakyg33k@aol.com\n  > 从 Base64 格式解码\n  > 只需输入您的数据，然后按下解码按钮即可。\n  > c25lYWt5ZzMza0Bhb2wuY29t\n  > NTU4cjAwlHo=\n  > 对于编码的二进制文件（如图像、文档等），请使用本页下方稍远的文件上传表单。\n  > UTF-8 格式\n  > 源字符集。\n  > 单独解码每一行（当您有多个条目时很有用）。\n  > 实时模式关闭\n  > 在您键入或粘贴时实时解码（仅支持 UTF-8 字符集）。\n  > 解码\n  > sneakyg33k@aol.com558r00l2\n\n密码：558r00lz\n\n（4）提取附件信息并解析MD5码\n\n[图8 截图] Windows 命令提示符窗口，使用 certutil -hashfile 命令对 secretrendezvous.docx 计算 MD5 哈希。首次执行因文件被占用失败，第二次成功输出 MD5 值。\n  操作系统: Microsoft Windows [版本 10.0.22631.5335]\n  版权: (c) Microsoft Corporation。保留所有权利。\n  用户路径: C:\\Users\\43133\n  命令1: certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5\n  错误码: 0x80070020 (WIN32: 32 ERROR_SHARING_VIOLATION)\n  错误说明: CertUtil: 另一个程序正在使用此文件，进程无法访问。\n  MD5 哈希值: 9e423e11db88f01bbff81172839e1923\n  状态: CertUtil: -hashfile 命令成功完成。\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > Microsoft Windows [版本 10.0.22631.5335]\n  > (c) Microsoft Corporation。保留所有权利。\n  > C:\\Users\\43133>certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5\n  > CertUtil: -hashfile 失败: 0x80070020 (WIN32: 32 ERROR_SHARING_VIOLATION)\n  > CertUtil: 另一个程序正在使用此文件，进程无法访问。\n  > C:\\Users\\43133>certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5\n  > MD5 的 C:\\Users\\43133\\Downloads\\secretrendezvous.docx 哈希:\n  > 9e423e11db88f01bbff81172839e1923\n  > CertUtil: -hashfile 命令成功完成。\n\n附件MD5哈希值：9e423e11db88f01bbff81172839e1923\n\n图片的MD5哈希值：aadeace50997b1ba24b09ac2ef1940b7",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "识别 SMTP 协议流并重建邮件内容",
+      "answer_candidates": [
+        "识别 SMTP 协议流并重建邮件内容"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 3,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 4,
+      "text_answer": "提取附件信息并解析MD5码",
+      "answer_candidates": [
+        "提取附件信息并解析MD5码"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": []
+    },
+    {
+      "index": 6,
+      "text_answer": "9e423e11db88f01bbff81172839e1923",
+      "answer_candidates": []
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "aadeace50997b1ba24b09ac2ef1940b7",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 数据包详情窗格，显示 Frame 57 的 Ethernet II 与 Internet Protocol 头部信息，下方十六进制窗口中蓝色高亮显示明文 SMTP 命令 \"EHLO annlaptop\\r\\n\"。",
+      "fields": [
+        {
+          "name": "Frame",
+          "value": "57, 70 bytes on wire (560 bits), 70 bytes captured"
+        },
+        {
+          "name": "Ethernet Src",
+          "value": "Dell_4d:4f:ae (00:21:70:4d:4f:ae)"
+        },
+        {
+          "name": "Ethernet Dst",
+          "value": "Vmware_9b:ee:14 (00:0c:29:9b:ee:14)"
+        },
+        {
+          "name": "Type",
+          "value": "IP (0x0800)"
+        },
+        {
+          "name": "IP Src",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "IP Dst",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "IP Version",
+          "value": "4"
+        },
+        {
+          "name": "高亮明文",
+          "value": "EHLO annlaptop"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "EHLO"
+      ],
+      "raw_lines": [
+        "Frame 57: 70 bytes on wire (560 bits), 70 bytes captured (560 bits)",
+        "Ethernet II, Src: Dell_4d:4f:ae (00:21:70:4d:4f:ae), Dst: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "Destination: Vmware_9b:ee:14 (00:0c:29:9b:ee:14)",
+        "Source: Dell_4d:4f:ae (00:21:70:4d:4f:ae)",
+        "Type: IP (0x0800)",
+        "Internet Protocol, Src: 192.168.1.159 (192.168.1.159), Dst: 64.12.102.142 (64.12.102.142)",
+        "Version: 4",
+        "0010  00 38 00 7d 40 00 80 06  91 61 c0 a8 01 9f 40 0c    .8.}@.... .a...@.",
+        "0020  66 8e 04 0c 02 4b 91 c9  13 73 26 36 00 38 50 18    f....K.. .s&6.8P.",
+        "0030  fa a0 00 81 00 00 45 48  4c 4f 20 61 6e 6e 6c 61    .......EH LO annla",
+        "0040  70 74 0f 0a                                     ptop..",
+        "高亮内容: EHLO annlaptop"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_follow",
+      "visible_summary": "Wireshark Follow TCP Stream 窗口，显示客户端与 SMTP 服务器的完整对话，包含 EHLO、AUTH LOGIN、用户名/口令 Base64、邮件提交、邮件原文及 HTML 正文。",
+      "fields": [
+        {
+          "name": "Message-ID",
+          "value": "<000901ca49ae$89d698c0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<sec558@gmail.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "lunch next week"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:35:30 -0600"
+        },
+        {
+          "name": "X-Priority",
+          "value": "3"
+        },
+        {
+          "name": "X-Mailer",
+          "value": "Microsoft Outlook Express 6.00.2900.2180"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [
+        "AUTH LOGIN",
+        "DATA",
+        "EHLO",
+        "MAIL FROM",
+        "QUIT",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "250-STARTTLS",
+        "250-CHUNKING",
+        "250-BINARYMIME",
+        "250-X-AOL-FWD-BY-REF",
+        "250-X-AOL-DIV_TAG",
+        "250-X-AOL-OUTBOX-COPY",
+        "250 HELP",
+        "AUTH LOGIN",
+        "334 VXNlcm5hbWU6",
+        "c25lYWt5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4cjAwbHo="
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_save_eml",
+      "visible_summary": "邮箱客户端预览 test.eml 邮件，主题为 \"lunch next week\"，发件人 Ann Dercover (sneakyg33k) 至 sec558。",
+      "fields": [
+        {
+          "name": "文件名",
+          "value": "test.eml"
+        },
+        {
+          "name": "大小",
+          "value": "1.96KB"
+        },
+        {
+          "name": "主题",
+          "value": "lunch next week"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover"
+        },
+        {
+          "name": "发件邮箱",
+          "value": "sneakyg33k@aol.com"
+        },
+        {
+          "name": "收件人",
+          "value": "sec558"
+        },
+        {
+          "name": "日期",
+          "value": "2009年10月10日 (周六) 21:35"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "test.eml"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "WPS Office",
+        "找稻壳模板",
+        "S011 S011(4)",
+        "test.eml",
+        "test.eml  1.96KB",
+        "lunch next week",
+        "Ann Dercover",
+        "2009年10月10日 (周六) 21:35",
+        "发至 sec558  详情",
+        "Sorry-- I can't do lunch next week after all. Heading out of town. Another time! -Ann"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "docx_view",
+      "visible_summary": "WPS 打开的文档页面，显示一段约会文字 \"Meet me at the fountain near the rendezvous point...\"，并嵌入一张 Google 地图截图，标注地点为 Playa del Carmen, Mexico。",
+      "fields": [
+        {
+          "name": "文档正文",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "Google 地图标题",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "评分",
+          "value": "★★★★☆  36 reviews - more info »"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "找稻壳模板",
+        "test.eml",
+        "test1.eml",
+        "sec...",
+        "Times New Roman",
+        "小四",
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Galaxia del Carmen",
+        "Misión del Carmen",
+        "Mundo Habitat",
+        "More... | Map | Satellite | Terrain",
+        "Playa del Carmen"
+      ]
+    },
+    {
+      "figure": "图5",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 主界面，使用过滤器 smtp.req.command == \"AUTH\" 显示两条 SMTP AUTH LOGIN 报文，详情窗格展开 Frame 60 的 TCP/SMTP 头部，高亮显示明文命令 \"AUTH LOGIN\"。",
+      "fields": [
+        {
+          "name": "Wireshark 标题",
+          "value": "逃逸事件.pcap - Wireshark"
+        },
+        {
+          "name": "过滤器",
+          "value": "smtp.req.command == \"AUTH\""
+        },
+        {
+          "name": "Frame 60 Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "Frame 60 Destination",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "Frame 60 Protocol",
+          "value": "SMTP"
+        },
+        {
+          "name": "Frame 60 Info",
+          "value": "C: AUTH LOGIN"
+        },
+        {
+          "name": "Frame 120 Source",
+          "value": "192.168.1.159"
+        },
+        {
+          "name": "Frame 120 Destination",
+          "value": "64.12.102.142"
+        },
+        {
+          "name": "Frame 120 Info",
+          "value": "C: AUTH LOGIN"
+        },
+        {
+          "name": "Sequence number",
+          "value": "17 (relative sequence number)"
+        },
+        {
+          "name": "Acknowledgement number",
+          "value": "332 (relative ack number)"
+        },
+        {
+          "name": "Header length",
+          "value": "20 bytes"
+        },
+        {
+          "name": "Flags",
+          "value": "0x18 (PSH, ACK)"
+        },
+        {
+          "name": "Window size",
+          "value": "63909"
+        },
+        {
+          "name": "Checksum",
+          "value": "0x1ea3 [validation disabled]"
+        },
+        {
+          "name": "SMTP Command",
+          "value": "AUTH LOGIN"
+        },
+        {
+          "name": "SMTP Request parameter",
+          "value": "LOGIN"
+        },
+        {
+          "name": "状态栏包信息",
+          "value": "Command (smtp.req.command), 4 bytes; Packets: 572 Displayed: 2"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃逸事件.pcap"
+      ],
+      "smtp_commands": [
+        "AUTH LOGIN"
+      ],
+      "raw_lines": [
+        "逃逸事件.pcap - Wireshark",
+        "File Edit View Go Capture Analyze Statistics Telephony Tools Help",
+        "Filter: smtp.req.command == \"AUTH\"",
+        "No.   Time        Source           Destination       Protocol Info",
+        "60   83.109678   192.168.1.159   64.12.102.142     SMTP    C: AUTH LOGIN",
+        "120  243.193067  192.168.1.159   64.12.102.142     SMTP    C: AUTH LOGIN",
+        "Sequence number: 17   (relative sequence number)",
+        "[Next sequence number: 29   (relative sequence number)]",
+        "Acknowledgement number: 332  (relative ack number)",
+        "Header length: 20 bytes",
+        "Flags: 0x18 (PSH, ACK)",
+        "Window size: 63909"
+      ]
+    },
+    {
+      "figure": "图6",
+      "scene": "md5_tool",
+      "visible_summary": "Base64 解码网页，将两段 Base64 串合并解码，下方输出区显示 \"sneakyg33k@aol.com558r00lz\"，源字符集 UTF-8。",
+      "fields": [
+        {
+          "name": "工具标题",
+          "value": "从 Base64 格式解码"
+        },
+        {
+          "name": "说明",
+          "value": "只需输入您的数据，然后按下解码按钮即可。"
+        },
+        {
+          "name": "输入区",
+          "value": "c25lYWt5ZzMza0Bhb2wuY29t\\nNTU4cjAwbHo="
+        },
+        {
+          "name": "输出区",
+          "value": "sneakyg33k@aol.com558r00lz"
+        },
+        {
+          "name": "字符集",
+          "value": "UTF-8 格式"
+        },
+        {
+          "name": "实时模式",
+          "value": "实时模式关闭"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "从 Base64 格式解码",
+        "只需输入您的数据，然后按下解码按钮即可。",
+        "c25lYWt5ZzMza0Bhb2wuY29t",
+        "NTU4cjAwbHo=",
+        "对于编码的二进制文件（如图像、文档等），请使用本页下方稍远的文件上传表单。",
+        "UTF-8 格式",
+        "源字符集。",
+        "单独解码每一行（当您有多个条目时很有用）。",
+        "实时模式关闭",
+        "在您键入或粘贴时实时解码（仅支持 UTF-8 字符集）。",
+        "解码",
+        "将您的数据解码到下面的区域。"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "other",
+      "visible_summary": "网页版 Base64 解码工具页面，输入框中含两段 Base64 字符串并执行解码操作，下方输出区显示解码结果。",
+      "fields": [
+        {
+          "name": "页面标题",
+          "value": "从 Base64 格式解码"
+        },
+        {
+          "name": "副标题",
+          "value": "只需输入您的数据，然后按下解码按钮即可。"
+        },
+        {
+          "name": "字符集",
+          "value": "UTF-8 格式"
+        },
+        {
+          "name": "实时模式",
+          "value": "实时模式关闭"
+        },
+        {
+          "name": "按钮",
+          "value": "解码"
+        }
+      ],
+      "emails": [
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [],
+      "smtp_commands": [],
+      "raw_lines": [
+        "从 Base64 格式解码",
+        "只需输入您的数据，然后按下解码按钮即可。",
+        "c25lYWt5ZzMza0Bhb2wuY29t",
+        "NTU4cjAwlHo=",
+        "对于编码的二进制文件（如图像、文档等），请使用本页下方稍远的文件上传表单。",
+        "UTF-8 格式",
+        "源字符集。",
+        "单独解码每一行（当您有多个条目时很有用）。",
+        "实时模式关闭",
+        "在您键入或粘贴时实时解码（仅支持 UTF-8 字符集）。",
+        "解码",
+        "sneakyg33k@aol.com558r00l2"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "md5_tool",
+      "visible_summary": "Windows 命令提示符窗口，使用 certutil -hashfile 命令对 secretrendezvous.docx 计算 MD5 哈希。首次执行因文件被占用失败，第二次成功输出 MD5 值。",
+      "fields": [
+        {
+          "name": "操作系统",
+          "value": "Microsoft Windows [版本 10.0.22631.5335]"
+        },
+        {
+          "name": "版权",
+          "value": "(c) Microsoft Corporation。保留所有权利。"
+        },
+        {
+          "name": "用户路径",
+          "value": "C:\\Users\\43133"
+        },
+        {
+          "name": "命令1",
+          "value": "certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5"
+        },
+        {
+          "name": "错误码",
+          "value": "0x80070020 (WIN32: 32 ERROR_SHARING_VIOLATION)"
+        },
+        {
+          "name": "错误说明",
+          "value": "CertUtil: 另一个程序正在使用此文件，进程无法访问。"
+        },
+        {
+          "name": "MD5 哈希值",
+          "value": "9e423e11db88f01bbff81172839e1923"
+        },
+        {
+          "name": "状态",
+          "value": "CertUtil: -hashfile 命令成功完成。"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Microsoft Windows [版本 10.0.22631.5335]",
+        "(c) Microsoft Corporation。保留所有权利。",
+        "C:\\Users\\43133>certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5",
+        "CertUtil: -hashfile 失败: 0x80070020 (WIN32: 32 ERROR_SHARING_VIOLATION)",
+        "CertUtil: 另一个程序正在使用此文件，进程无法访问。",
+        "C:\\Users\\43133>certutil -hashfile C:\\Users\\43133\\Downloads\\secretrendezvous.docx MD5",
+        "MD5 的 C:\\Users\\43133\\Downloads\\secretrendezvous.docx 哈希:",
+        "9e423e11db88f01bbff81172839e1923",
+        "CertUtil: -hashfile 命令成功完成。"
+      ]
+    }
+  ]
+}

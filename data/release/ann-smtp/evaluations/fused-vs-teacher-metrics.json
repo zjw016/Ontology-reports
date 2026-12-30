@@ -1,0 +1,96 @@
+{
+  "method": "三智能体 fused-eval (screenshot rule)",
+  "eval_dir": "d:\\workspace\\lab-grading-tool-new\\output\\ana案件\\evaluations",
+  "teacher_dir": "d:\\workspace\\lab-grading-tool-new\\实验报告评分",
+  "metrics": {
+    "n": 74,
+    "spearman_rho": 0.6879,
+    "mae": 8.15,
+    "auto_mean": 85.56,
+    "teacher_mean": 82.08,
+    "pearson_r": 0.6334,
+    "rmse": 11.58,
+    "bias_auto_minus_teacher": 3.48,
+    "auto_std": 9.62,
+    "teacher_std": 14.25,
+    "within_5pt_rate": 0.432,
+    "within_10pt_rate": 0.689,
+    "max_abs_error": 41.88,
+    "missing_auto": [],
+    "missing_teacher": [],
+    "top5_overestimate": [
+      {
+        "name": "S043",
+        "teacher": 37.92,
+        "auto": 79.8,
+        "diff": 41.88,
+        "abs_diff": 41.88
+      },
+      {
+        "name": "S029",
+        "teacher": 32.08,
+        "auto": 71.5,
+        "diff": 39.42,
+        "abs_diff": 39.42
+      },
+      {
+        "name": "S065",
+        "teacher": 51.67,
+        "auto": 77.5,
+        "diff": 25.83,
+        "abs_diff": 25.83
+      },
+      {
+        "name": "S024",
+        "teacher": 52.5,
+        "auto": 75.7,
+        "diff": 23.2,
+        "abs_diff": 23.2
+      },
+      {
+        "name": "S030",
+        "teacher": 58.33,
+        "auto": 79.8,
+        "diff": 21.47,
+        "abs_diff": 21.47
+      }
+    ],
+    "top5_underestimate": [
+      {
+        "name": "S058",
+        "teacher": 87.5,
+        "auto": 71.5,
+        "diff": -16.0,
+        "abs_diff": 16.0
+      },
+      {
+        "name": "S057",
+        "teacher": 77.92,
+        "auto": 63.7,
+        "diff": -14.22,
+        "abs_diff": 14.22
+      },
+      {
+        "name": "S042",
+        "teacher": 97.08,
+        "auto": 83.5,
+        "diff": -13.58,
+        "abs_diff": 13.58
+      },
+      {
+        "name": "S034",
+        "teacher": 82.5,
+        "auto": 69.3,
+        "diff": -13.2,
+        "abs_diff": 13.2
+      },
+      {
+        "name": "S033",
+        "teacher": 100.0,
+        "auto": 87.6,
+        "diff": -12.4,
+        "abs_diff": 12.4
+      }
+    ]
+  }
+}

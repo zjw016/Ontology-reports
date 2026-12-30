@@ -1,0 +1,640 @@
+{
+  "schema": "lab-fused-report-text/1",
+  "student_id": "S005",
+  "student_name": "S005",
+  "modality": "text_only",
+  "note": "Body text only; original Word/PDF images are not redistributed.",
+  "body_text_only": "数字取证技术课程\n基于 Wireshark 的网络数据流逆向分析实验报告\n姓名    S005\n学号     S005\n2025年7月2日\n基于 Wireshark 的网络数据流逆向分析实验\n一、实验目的\n取证调查人员针对嫌疑人 Ann 进行网络监控，有一天突然发现其逃走了。\n幸运的是，调查人员已经获取了她在消失之前的所有网络通信数据流。初步分析表明：Ann 在逃离之前，可能与其爱人通信，并且在获得的网络数据流中可能有她逃离的相关证据。假定你是一名网络数据取证分析师，请利用 Wireshark分析该网络数据流，围绕以下问题展开调查，提取相关证据。\n（1）Ann 的电邮地址是什么？\n（2）Ann 邮箱口令是什么？\n（3）Ann 秘密爱人的电邮地址是什么？\n（4）Ann 告诉她爱人携带哪两个东西？\n（5）Ann 发送给她爱人的附件名称是什么？\n（6）Ann 发送给她爱人的附件的 md5 哈希值是什么？\n（7）他们约会地点在哪个国家、哪个城市？\n（8）嵌入在文档中的图片的 md5 哈希值是什么？\n二、实验环境/实验要求\n利用 Wireshark 打开“潜逃之谜.pcap 文件”\n网络数据流文件：潜逃之谜.pcap 文件\n（1）分析步骤必须清楚、详细，且有中间过程（截图）；\n（2）撰写实验报告；\n（3）注意：有多个邮件哦！\n（4）成绩评定依据分析步骤及邮件数量及内容。\n三、实验任务\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）分析每个包信息，识别与 SMTP 协议相关的协议包，并在实验报告中记录 SMTP 协议相关的数据包；\n（3）利用 Wireshark 的流分析功能，重建 Email 流内容，记录相关证据：右键点击 SMTP 相关报文，弹出菜单，点击“流跟踪”功能，弹出邮件流信息，另存为“.eml”格式文件；\n（4）利用 Outlook 等工具打开转储的 eml 格式文件，提取文件和邮件内容；\n（5）完成邮件信息重建，并回答上述问题。\n四、实验过程\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n（2）追踪MAIL FROM 命令，从第一封邮件中,找到Ann的邮箱地址为sneakyg33k@aol.com\n（3）查找 AUTH LOGIN 命令，在334 UGFzc3dvcmQ6的下一包找到Ann的邮箱密码，使用Base64方式解码得到密码为558r00lz。\n（4）查找 RCPT TO命令，找到Ann的第一个通信对象的邮箱为sec558@gmail.com\n（5）保存为eml文件\n（6）用WPS打开eml文件，得到第一封邮件的内容\n对第二封邮件重复上面的操作，得知Ann的情人的邮箱账号为mistersecretx@aol.com，Ann提醒情人带上假护照和泳装，发送的附件名称为secretrendezvous.docx。\n打开附件，根据文件中的信息推测，Ann与情人在墨西哥金塔纳罗奥州（Quintana Roo）尤卡坦半岛（Yucatán Peninsula）东岸的卡门海滩的喷泉旁边的约会地点，她会带上所有现金。\n通过工具计算附件MD5哈希值，得到9e423e11db88f01bbff81172839e1923\n另存附件中的图片，计算哈希值，得到aadeace50997b1ba24b09ac2ef1940b7",
+  "fused_document_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面显示 逃跑事件.pcap 的初始分组列表，未应用显示过滤器，可见 Syslog、ARP、NTP、NBNS、BROWSER 等协议流量，第 1 帧被选中。下方详情面板解析为 Syslog 消息（KERN.WARNING firewall blocked）。\n  No.: 1\n  Time: 0.000000\n  Source: 192.168.1.10\n  Destination: 192.168.1.30\n  Protocol: Syslog\n  Length: 230\n  Info: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=1...\n  过滤器栏: 应用显示过滤器 ... <Ctrl-/ >\n  窗口标题: 逃跑事件.pcap\n  状态栏: 分组: 572  配置: Default\n  文件名: 逃跑事件.pcap\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=1...\n  > 2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 VMware_c0:89:a6 VMware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP Version 4, broadcast\n  > 10 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...\n  > 11 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 12 49.065300 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...\n  > 29 57.557095 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:50 gateway kernel: [46793.404070] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  > Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: VMware_c0:89:a6 (00:0c:29:c0:89:a6)\n\n（2）追踪MAIL FROM 命令，从第一封邮件中,找到Ann的邮箱地址为sneakyg33k@aol.com\n\n[图2 截图] Wireshark 中使用过滤栏输入 smtp.req.command == \"MAIL\" 并执行查找结果显示窗口，下方分组列表显示 SMTP/TCP 会话，包括 AUTH LOGIN、MAIL FROM、RCPT TO 及服务器 250 OK 响应；第 87 字节的 MAIL FROM 包被选中。下方十六进制面板显示对应帧字节流。\n  过滤器栏: smtp.req.command == \"MAIL\"\n  查找范围: 分组列表\n  搜索字段: 显示过滤器\n  查找: 查找\n  Options: 宽窄\n  勾选项: Backwards(已勾)\n  Destination: 192.168.1.159 / 64.12.102.142\n  Protocol: SMTP / TCP\n  Length: 72 / 80 / 54 / 85 / 87 等\n  Info: S: 334 / C: User: / [ACK] / S: 334 / C: Pass: / 235 AUTHENTICATION SUCCESSFUL / C: MAIL FROM: / S: 250 OK / C: RCPT TO: / S: 250 OK / C: DATA\n  Window: 63842\n  Calculated window size: 63842\n  Window size scaling factor: -2 (no window s\n  Checksum: 0x8eb6 [unverified]\n  Checksum Status: Unverified\n  Urgent Pointer: 0\n  状态栏: Simple Mail Transfer Protocol (smtp), 33 byte(s)  分组: 572  配置: Default\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃跑事件.pcap\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 334, AUTH LOGIN, DATA, MAIL FROM, RCPT TO\n  > 72 S: 334 VXN1cm5hbWU6\n  > 80 C: User: c251YWt5ZzMza0Bhb2wuY29t\n  > 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0\n  > 72 S: 334 UGFzc3dvcmQ6\n  > 68 C: Pass: NTU4cjAwbHo=\n  > 54 587 → 1036 [ACK] Seq=368 Ack=69 Win=64240 Len=0\n  > 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 54 587 → 1036 [ACK] Seq=399 Ack=102 Win=64240 Len=0\n  > 62 S: 250 OK\n  > 83 C: RCPT TO: <sec558@gmail.com>\n  > 62 S: 250 OK\n\n（3）查找 AUTH LOGIN 命令，在334 UGFzc3dvcmQ6的下一包找到Ann的邮箱密码，使用Base64方式解码得到密码为558r00lz。\n\n[图3 截图] 桌面并列显示 Wireshark \"追踪 TCP 流 (tcp.stream eq 0)\" 窗口中 SMTP 会话原文，右侧浏览器打开 toolhelper.cn Base64 编/解码页面，输入 NTU4cjAwbHo= 后解码得到明文 558r00lz，用于还原 SMTP AUTH LOGIN 密码。\n  窗口标题(左): Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃跑事件.pcap\n  窗口标题(右): Base64 编码/解码 - toolhelper.cn/EncodeDecode/Base64\n  Wireshark 底部: 整个对话 (2002 bytes)  显示为: ASCII  No delta times\n  Wireshark 客户端分组: 10\n  Wireshark 服务器分组: 10\n  Wireshark turn(s): 18\n  Base64 输入框: NTU4cjAwbHo=\n  字符编码: UTF-8\n  勾选: 解码过滤非 Base64 字符\n  Base64 输出框: 558r00lz\n  解码信息: 解码完毕, 原文字节数: 8, 解码后字节数: 8\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃跑事件.pcap\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 334 UGFzc3dvcmQ6, 334 VXN1cm5hbWU6, AUTH LOGIN, DATA, MAIL FROM, RCPT TO\n  > AUTH LOGIN\n  > 334 VXN1cm5hbWU6\n  > c251YWt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <sec558@gmail.com>\n  > 250 OK\n  > DATA\n  > Base64 编码/解码\n\n（4）查找 RCPT TO命令，找到Ann的第一个通信对象的邮箱为sec558@gmail.com\n\n[图4 截图] Wireshark \"追踪 TCP 流 (tcp.stream eq 0)\" 窗口显示完整 SMTP 会话原文，含 AUTH LOGIN、MAIL FROM、RCPT TO、DATA 流程以及邮件头字段 Message-ID、From、To、Subject、Date，下方可选中显示对话与查找控件。\n  窗口标题: Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃跑事件.pcap\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  底部: 分组 65, 10 客户端 分组, 10 服务器 分组, 18 turn(s).点击选择.\n  显示设置: 整个对话 (2002 bytes)  显示为: ASCII  No delta times\n  查找按钮: 查找下一个(N)\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃跑事件.pcap\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 334, 334 UGFzc3dvcmQ6, 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, AUTH LOGIN, DATA, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 334 VXN1cm5hbWU6\n  > c251YWt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <sec558@gmail.com>\n  > 250 OK\n  > DATA\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n\n（5）保存为eml文件\n\n[图5] （未转写）\n\n（6）用WPS打开eml文件，得到第一封邮件的内容\n\n[图6] （未转写）\n\n对第二封邮件重复上面的操作，得知Ann的情人的邮箱账号为mistersecretx@aol.com，Ann提醒情人带上假护照和泳装，发送的附件名称为secretrendezvous.docx。\n\n[图7 截图] WPS Office 中打开 222.eml 邮件文件，显示一封主题为 rendezvous 的来信，发件人 Ann Dercover，发给 mistersecretx，含 1 个 docx 附件。\n  文件名: 222.eml\n  文件大小: 275.47KB\n  主题: rendezvous\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx <mistersecretx@aol.com>\n  时间: 2009年10月10日（周六）21:38:10\n  附件数: 1\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: 222.eml, secretrendezvous.docx\n  > 222.eml\n  > 275.47KB\n  > 下载\n  > rendezvous\n  > Ann Dercover\n  > 2009年10月10日（周六）21:38\n  > 发至 mistersecretx 收起\n  > 发件人： Ann Dercover <sneakyg33k@aol.com>\n  > 收件人： mistersecretx <mistersecretx@aol.com>\n  > 主题： rendezvous\n  > 时间： 2009年10月10日（周六）21:38:10\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n打开附件，根据文件中的信息推测，Ann与情人在墨西哥金塔纳罗奥州（Quintana Roo）尤卡坦半岛（Yucatán Peninsula）东岸的卡门海滩的喷泉旁边的约会地点，她会带上所有现金。\n\n通过工具计算附件MD5哈希值，得到9e423e11db88f01bbff81172839e1923\n\n[图8 截图] WPS Office 中打开 secretrendezvous.docx 文档，正文含约会说明文字，下方为 Playa del Carmen 的 Google Maps 截图与酒店信息气泡。\n  软件: WPS Office\n  打开文件: secretrendezvous.docx\n  页码: 1/1\n  字数: 16\n  正文文字: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地图酒店名: Playa del Carmen\n  酒店评分: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图比例: 2000 m / 1 km\n  地图版权: ©2009 Google - Map data ©2009 INEGI\n  文件名: secretrendezvous.docx\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > 36 reviews - more info\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions | Search nearby\n  > Zoom here - Save to My Maps - Send Edit\n  > More... | Map | Satellite | Terrain\n  > 2000 m\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n[图9 截图] MD5 在线计算工具界面，对 secretrendezvous.docx 文件计算 MD5 哈希值，输出结果 9e423e11db88f01bbff81172839e1923。\n  选择文件: 选择文件\n  文件路径: C:\\fakepath\\secretrendezvous.docx\n  按钮: MD5计算\n  文件MD5值: 9e423e11db88f01bbff81172839e1923\n  计算耗时: 12ms\n  加载数据: 第1部分，总1部分\n  开始计算文件名: secretrendezvous.docx\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > 选择文件\n  > C:\\fakepath\\secretrendezvous.docx\n  > MD5计算\n  > 文件MD5值：\n  > 9e423e11db88f01bbff81172839e1923\n  > 执行过程：\n  > 计算耗时：12ms\n  > 计算成功，MD5值：9e423e11db88f01bbff81172839e1923\n  > 加载数据：第1部分，总1部分\n  > 开始计算，文件名:(secretrendezvous.docx)\n\n另存附件中的图片，计算哈希值，得到aadeace50997b1ba24b09ac2ef1940b7\n\n[图10 截图] MD5 在线计算工具界面，对 图片1.png 文件计算 MD5 哈希值，输出结果 aadeace50997b1ba24b09ac2ef1940b7。\n  选择文件: 选择文件\n  文件路径: C:\\fakepath\\图片1.png\n  按钮: MD5计算\n  文件MD5值: aadeace50997b1ba24b09ac2ef1940b7\n  计算耗时: 6ms\n  加载数据: 第1部分，总1部分\n  开始计算文件名: 图片1.png\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: 图片1.png\n  > 选择文件\n  > C:\\fakepath\\图片1.png\n  > MD5计算\n  > 文件MD5值：\n  > aadeace50997b1ba24b09ac2ef1940b7\n  > 执行过程：\n  > 计算耗时：6ms\n  > 计算成功，MD5值：aadeace50997b1ba24b09ac2ef1940b7\n  > 加载数据：第1部分，总1部分\n  > 开始计算，文件名:(图片1.png)",
+  "process_section_text": "四、实验过程\n\n（1）利用 Wireshark 打开“潜逃之谜.pcap 文件”；\n\n[图1 截图] Wireshark 主界面显示 逃跑事件.pcap 的初始分组列表，未应用显示过滤器，可见 Syslog、ARP、NTP、NBNS、BROWSER 等协议流量，第 1 帧被选中。下方详情面板解析为 Syslog 消息（KERN.WARNING firewall blocked）。\n  No.: 1\n  Time: 0.000000\n  Source: 192.168.1.10\n  Destination: 192.168.1.30\n  Protocol: Syslog\n  Length: 230\n  Info: KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=1...\n  过滤器栏: 应用显示过滤器 ... <Ctrl-/ >\n  窗口标题: 逃跑事件.pcap\n  状态栏: 分组: 572  配置: Default\n  文件名: 逃跑事件.pcap\n  > 1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=1...\n  > 2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 Who has 192.168.1.159? Tell 192.168.1.2\n  > 3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae\n  > 4 4.998170 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10\n  > 5 4.998409 VMware_c0:89:a6 VMware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6\n  > 6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP Version 4, broadcast\n  > 10 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...\n  > 11 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>\n  > 12 49.065300 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...\n  > 29 57.557095 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:50 gateway kernel: [46793.404070] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...\n  > Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)\n  > Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: VMware_c0:89:a6 (00:0c:29:c0:89:a6)\n\n（2）追踪MAIL FROM 命令，从第一封邮件中,找到Ann的邮箱地址为sneakyg33k@aol.com\n\n[图2 截图] Wireshark 中使用过滤栏输入 smtp.req.command == \"MAIL\" 并执行查找结果显示窗口，下方分组列表显示 SMTP/TCP 会话，包括 AUTH LOGIN、MAIL FROM、RCPT TO 及服务器 250 OK 响应；第 87 字节的 MAIL FROM 包被选中。下方十六进制面板显示对应帧字节流。\n  过滤器栏: smtp.req.command == \"MAIL\"\n  查找范围: 分组列表\n  搜索字段: 显示过滤器\n  查找: 查找\n  Options: 宽窄\n  勾选项: Backwards(已勾)\n  Destination: 192.168.1.159 / 64.12.102.142\n  Protocol: SMTP / TCP\n  Length: 72 / 80 / 54 / 85 / 87 等\n  Info: S: 334 / C: User: / [ACK] / S: 334 / C: Pass: / 235 AUTHENTICATION SUCCESSFUL / C: MAIL FROM: / S: 250 OK / C: RCPT TO: / S: 250 OK / C: DATA\n  Window: 63842\n  Calculated window size: 63842\n  Window size scaling factor: -2 (no window s\n  Checksum: 0x8eb6 [unverified]\n  Checksum Status: Unverified\n  Urgent Pointer: 0\n  状态栏: Simple Mail Transfer Protocol (smtp), 33 byte(s)  分组: 572  配置: Default\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃跑事件.pcap\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 334, AUTH LOGIN, DATA, MAIL FROM, RCPT TO\n  > 72 S: 334 VXN1cm5hbWU6\n  > 80 C: User: c251YWt5ZzMza0Bhb2wuY29t\n  > 54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0\n  > 72 S: 334 UGFzc3dvcmQ6\n  > 68 C: Pass: NTU4cjAwbHo=\n  > 54 587 → 1036 [ACK] Seq=368 Ack=69 Win=64240 Len=0\n  > 85 S: 235 AUTHENTICATION SUCCESSFUL\n  > 87 C: MAIL FROM: <sneakyg33k@aol.com>\n  > 54 587 → 1036 [ACK] Seq=399 Ack=102 Win=64240 Len=0\n  > 62 S: 250 OK\n  > 83 C: RCPT TO: <sec558@gmail.com>\n  > 62 S: 250 OK\n\n（3）查找 AUTH LOGIN 命令，在334 UGFzc3dvcmQ6的下一包找到Ann的邮箱密码，使用Base64方式解码得到密码为558r00lz。\n\n[图3 截图] 桌面并列显示 Wireshark \"追踪 TCP 流 (tcp.stream eq 0)\" 窗口中 SMTP 会话原文，右侧浏览器打开 toolhelper.cn Base64 编/解码页面，输入 NTU4cjAwbHo= 后解码得到明文 558r00lz，用于还原 SMTP AUTH LOGIN 密码。\n  窗口标题(左): Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃跑事件.pcap\n  窗口标题(右): Base64 编码/解码 - toolhelper.cn/EncodeDecode/Base64\n  Wireshark 底部: 整个对话 (2002 bytes)  显示为: ASCII  No delta times\n  Wireshark 客户端分组: 10\n  Wireshark 服务器分组: 10\n  Wireshark turn(s): 18\n  Base64 输入框: NTU4cjAwbHo=\n  字符编码: UTF-8\n  勾选: 解码过滤非 Base64 字符\n  Base64 输出框: 558r00lz\n  解码信息: 解码完毕, 原文字节数: 8, 解码后字节数: 8\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃跑事件.pcap\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 334 UGFzc3dvcmQ6, 334 VXN1cm5hbWU6, AUTH LOGIN, DATA, MAIL FROM, RCPT TO\n  > AUTH LOGIN\n  > 334 VXN1cm5hbWU6\n  > c251YWt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <sec558@gmail.com>\n  > 250 OK\n  > DATA\n  > Base64 编码/解码\n\n（4）查找 RCPT TO命令，找到Ann的第一个通信对象的邮箱为sec558@gmail.com\n\n[图4 截图] Wireshark \"追踪 TCP 流 (tcp.stream eq 0)\" 窗口显示完整 SMTP 会话原文，含 AUTH LOGIN、MAIL FROM、RCPT TO、DATA 流程以及邮件头字段 Message-ID、From、To、Subject、Date，下方可选中显示对话与查找控件。\n  窗口标题: Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃跑事件.pcap\n  Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n  From: \"Ann Dercover\" <sneakyg33k@aol.com>\n  To: <sec558@gmail.com>\n  Subject: lunch next week\n  Date: Sat, 10 Oct 2009 07:35:30 -0600\n  底部: 分组 65, 10 客户端 分组, 10 服务器 分组, 18 turn(s).点击选择.\n  显示设置: 整个对话 (2002 bytes)  显示为: ASCII  No delta times\n  查找按钮: 查找下一个(N)\n  邮箱: sec558@gmail.com, sneakyg33k@aol.com\n  文件名: 逃跑事件.pcap\n  SMTP: 235 AUTHENTICATION SUCCESSFUL, 250 OK, 334, 334 UGFzc3dvcmQ6, 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF, AUTH LOGIN, DATA, MAIL FROM: <sneakyg33k@aol.com>, RCPT TO: <sec558@gmail.com>\n  > 334 VXN1cm5hbWU6\n  > c251YWt5ZzMza0Bhb2wuY29t\n  > 334 UGFzc3dvcmQ6\n  > NTU4cjAwbHo=\n  > 235 AUTHENTICATION SUCCESSFUL\n  > MAIL FROM: <sneakyg33k@aol.com>\n  > 250 OK\n  > RCPT TO: <sec558@gmail.com>\n  > 250 OK\n  > DATA\n  > 354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF\n  > Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>\n\n（5）保存为eml文件\n\n[图5] （未转写）\n\n（6）用WPS打开eml文件，得到第一封邮件的内容\n\n[图6] （未转写）\n\n对第二封邮件重复上面的操作，得知Ann的情人的邮箱账号为mistersecretx@aol.com，Ann提醒情人带上假护照和泳装，发送的附件名称为secretrendezvous.docx。\n\n[图7 截图] WPS Office 中打开 222.eml 邮件文件，显示一封主题为 rendezvous 的来信，发件人 Ann Dercover，发给 mistersecretx，含 1 个 docx 附件。\n  文件名: 222.eml\n  文件大小: 275.47KB\n  主题: rendezvous\n  发件人: Ann Dercover <sneakyg33k@aol.com>\n  收件人: mistersecretx <mistersecretx@aol.com>\n  时间: 2009年10月10日（周六）21:38:10\n  附件数: 1\n  邮箱: mistersecretx@aol.com, sneakyg33k@aol.com\n  文件名: 222.eml, secretrendezvous.docx\n  > 222.eml\n  > 275.47KB\n  > 下载\n  > rendezvous\n  > Ann Dercover\n  > 2009年10月10日（周六）21:38\n  > 发至 mistersecretx 收起\n  > 发件人： Ann Dercover <sneakyg33k@aol.com>\n  > 收件人： mistersecretx <mistersecretx@aol.com>\n  > 主题： rendezvous\n  > 时间： 2009年10月10日（周六）21:38:10\n  > Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann\n\n打开附件，根据文件中的信息推测，Ann与情人在墨西哥金塔纳罗奥州（Quintana Roo）尤卡坦半岛（Yucatán Peninsula）东岸的卡门海滩的喷泉旁边的约会地点，她会带上所有现金。\n\n通过工具计算附件MD5哈希值，得到9e423e11db88f01bbff81172839e1923\n\n[图8 截图] WPS Office 中打开 secretrendezvous.docx 文档，正文含约会说明文字，下方为 Playa del Carmen 的 Google Maps 截图与酒店信息气泡。\n  软件: WPS Office\n  打开文件: secretrendezvous.docx\n  页码: 1/1\n  字数: 16\n  正文文字: Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  地图酒店名: Playa del Carmen\n  酒店评分: 36 reviews\n  地址: 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico\n  电话: 01 984 873 4000\n  地图比例: 2000 m / 1 km\n  地图版权: ©2009 Google - Map data ©2009 INEGI\n  文件名: secretrendezvous.docx\n  > Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.\n  > Playa del Carmen\n  > 36 reviews - more info\n  > 1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida\n  > Playa del Carmen, 77780, Mexico\n  > 01 984 873 4000\n  > Get directions | Search nearby\n  > Zoom here - Save to My Maps - Send Edit\n  > More... | Map | Satellite | Terrain\n  > 2000 m\n  > 1 km\n  > ©2009 Google - Map data ©2009 INEGI - Terms of Use\n\n[图9 截图] MD5 在线计算工具界面，对 secretrendezvous.docx 文件计算 MD5 哈希值，输出结果 9e423e11db88f01bbff81172839e1923。\n  选择文件: 选择文件\n  文件路径: C:\\fakepath\\secretrendezvous.docx\n  按钮: MD5计算\n  文件MD5值: 9e423e11db88f01bbff81172839e1923\n  计算耗时: 12ms\n  加载数据: 第1部分，总1部分\n  开始计算文件名: secretrendezvous.docx\n  MD5: 9e423e11db88f01bbff81172839e1923\n  文件名: secretrendezvous.docx\n  > 选择文件\n  > C:\\fakepath\\secretrendezvous.docx\n  > MD5计算\n  > 文件MD5值：\n  > 9e423e11db88f01bbff81172839e1923\n  > 执行过程：\n  > 计算耗时：12ms\n  > 计算成功，MD5值：9e423e11db88f01bbff81172839e1923\n  > 加载数据：第1部分，总1部分\n  > 开始计算，文件名:(secretrendezvous.docx)\n\n另存附件中的图片，计算哈希值，得到aadeace50997b1ba24b09ac2ef1940b7\n\n[图10 截图] MD5 在线计算工具界面，对 图片1.png 文件计算 MD5 哈希值，输出结果 aadeace50997b1ba24b09ac2ef1940b7。\n  选择文件: 选择文件\n  文件路径: C:\\fakepath\\图片1.png\n  按钮: MD5计算\n  文件MD5值: aadeace50997b1ba24b09ac2ef1940b7\n  计算耗时: 6ms\n  加载数据: 第1部分，总1部分\n  开始计算文件名: 图片1.png\n  MD5: aadeace50997b1ba24b09ac2ef1940b7\n  文件名: 图片1.png\n  > 选择文件\n  > C:\\fakepath\\图片1.png\n  > MD5计算\n  > 文件MD5值：\n  > aadeace50997b1ba24b09ac2ef1940b7\n  > 执行过程：\n  > 计算耗时：6ms\n  > 计算成功，MD5值：aadeace50997b1ba24b09ac2ef1940b7\n  > 加载数据：第1部分，总1部分\n  > 开始计算，文件名:(图片1.png)",
+  "questions": [
+    {
+      "index": 1,
+      "text_answer": "利用 Wireshark 打开“潜逃之谜.pcap 文件”；",
+      "answer_candidates": [
+        "利用 Wireshark 打开“潜逃之谜.pcap 文件”；"
+      ]
+    },
+    {
+      "index": 2,
+      "text_answer": "",
+      "answer_candidates": [
+        "追踪MAIL FROM 命令，从第一封邮件中,找到Ann的邮箱地址为sneakyg33k@aol.com"
+      ]
+    },
+    {
+      "index": 3,
+      "text_answer": "查找 AUTH LOGIN 命令，在334 UGFzc3dvcmQ6的下一包找到Ann的邮箱密码，使用Base64方式解码得到密码为558r00lz。",
+      "answer_candidates": [
+        "查找 AUTH LOGIN 命令，在334 UGFzc3dvcmQ6的下一包找到Ann的邮箱密码，使用Base64方式解码得到密码为558r00lz。"
+      ]
+    },
+    {
+      "index": 4,
+      "text_answer": "",
+      "answer_candidates": [
+        "查找 RCPT TO命令，找到Ann的第一个通信对象的邮箱为sec558@gmail.com"
+      ]
+    },
+    {
+      "index": 5,
+      "text_answer": "secretrendezvous.docx",
+      "answer_candidates": [
+        "保存为eml文件"
+      ]
+    },
+    {
+      "index": 6,
+      "text_answer": "",
+      "answer_candidates": [
+        "用WPS打开eml文件，得到第一封邮件的内容"
+      ]
+    },
+    {
+      "index": 7,
+      "text_answer": "",
+      "answer_candidates": []
+    },
+    {
+      "index": 8,
+      "text_answer": "",
+      "answer_candidates": []
+    }
+  ],
+  "question_sections": {},
+  "extraction_method": "fused_body_plus_transcripts",
+  "figure_transcripts_text": [
+    {
+      "figure": "图1",
+      "scene": "wireshark_list",
+      "visible_summary": "Wireshark 主界面显示 逃跑事件.pcap 的初始分组列表，未应用显示过滤器，可见 Syslog、ARP、NTP、NBNS、BROWSER 等协议流量，第 1 帧被选中。下方详情面板解析为 Syslog 消息（KERN.WARNING firewall blocked）。",
+      "fields": [
+        {
+          "name": "No.",
+          "value": "1"
+        },
+        {
+          "name": "Time",
+          "value": "0.000000"
+        },
+        {
+          "name": "Source",
+          "value": "192.168.1.10"
+        },
+        {
+          "name": "Destination",
+          "value": "192.168.1.30"
+        },
+        {
+          "name": "Protocol",
+          "value": "Syslog"
+        },
+        {
+          "name": "Length",
+          "value": "230"
+        },
+        {
+          "name": "Info",
+          "value": "KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=1..."
+        },
+        {
+          "name": "过滤器栏",
+          "value": "应用显示过滤器 ... <Ctrl-/ >"
+        },
+        {
+          "name": "窗口标题",
+          "value": "逃跑事件.pcap"
+        },
+        {
+          "name": "状态栏",
+          "value": "分组: 572  配置: Default"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "逃跑事件.pcap"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "1 0.000000 192.168.1.10 192.168.1.30 Syslog 230 KERN.WARNING: Oct 10 12:33:53 gateway kernel: [46735.878849] FIREWALL:BLOCKEDIN=eth2 OUT= MAC= SRC=10.1.1.10 DST=1...",
+        "2 3.494968 VMware_c0:00:02 Dell_4d:4f:ae ARP 42 Who has 192.168.1.159? Tell 192.168.1.2",
+        "3 3.495261 Dell_4d:4f:ae VMware_c0:00:02 ARP 42 192.168.1.159 is at 00:21:70:4d:4f:ae",
+        "4 4.998170 VMware_9b:ee:14 VMware_c0:89:a6 ARP 42 Who has 192.168.1.30? Tell 192.168.1.10",
+        "5 4.998409 VMware_c0:89:a6 VMware_9b:ee:14 ARP 42 192.168.1.30 is at 00:0c:29:c0:89:a6",
+        "6 32.995335 192.168.1.10 192.168.1.255 NTP 90 NTP Version 4, broadcast",
+        "10 49.059280 192.168.1.10 192.168.1.30 Syslog 280 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.911050] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...",
+        "11 49.064404 192.168.1.159 192.168.1.255 NBNS 92 Name query NB WORKGROUP<1b>",
+        "12 49.065300 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:42 gateway kernel: [46784.917306] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...",
+        "29 57.557095 192.168.1.10 192.168.1.30 Syslog 278 KERN.WARNING: Oct 10 12:34:50 gateway kernel: [46793.404070] FIREWALL:BLOCKEDIN=eth3 OUT= MAC=ff:ff:ff:ff:ff:ff:00...",
+        "Frame 1: 230 bytes on wire (1840 bits), 230 bytes captured (1840 bits)",
+        "Ethernet II, Src: VMware_9b:ee:14 (00:0c:29:9b:ee:14), Dst: VMware_c0:89:a6 (00:0c:29:c0:89:a6)"
+      ]
+    },
+    {
+      "figure": "图2",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark 中使用过滤栏输入 smtp.req.command == \"MAIL\" 并执行查找结果显示窗口，下方分组列表显示 SMTP/TCP 会话，包括 AUTH LOGIN、MAIL FROM、RCPT TO 及服务器 250 OK 响应；第 87 字节的 MAIL FROM 包被选中。下方十六进制面板显示对应帧字节流。",
+      "fields": [
+        {
+          "name": "过滤器栏",
+          "value": "smtp.req.command == \"MAIL\""
+        },
+        {
+          "name": "查找范围",
+          "value": "分组列表"
+        },
+        {
+          "name": "搜索字段",
+          "value": "显示过滤器"
+        },
+        {
+          "name": "查找",
+          "value": "查找"
+        },
+        {
+          "name": "Options",
+          "value": "宽窄"
+        },
+        {
+          "name": "勾选项",
+          "value": "Backwards(已勾)"
+        },
+        {
+          "name": "Destination",
+          "value": "192.168.1.159 / 64.12.102.142"
+        },
+        {
+          "name": "Protocol",
+          "value": "SMTP / TCP"
+        },
+        {
+          "name": "Length",
+          "value": "72 / 80 / 54 / 85 / 87 等"
+        },
+        {
+          "name": "Info",
+          "value": "S: 334 / C: User: / [ACK] / S: 334 / C: Pass: / 235 AUTHENTICATION SUCCESSFUL / C: MAIL FROM: / S: 250 OK / C: RCPT TO: / S: 250 OK / C: DATA"
+        },
+        {
+          "name": "Window",
+          "value": "63842"
+        },
+        {
+          "name": "Calculated window size",
+          "value": "63842"
+        },
+        {
+          "name": "Window size scaling factor",
+          "value": "-2 (no window s"
+        },
+        {
+          "name": "Checksum",
+          "value": "0x8eb6 [unverified]"
+        },
+        {
+          "name": "Checksum Status",
+          "value": "Unverified"
+        },
+        {
+          "name": "Urgent Pointer",
+          "value": "0"
+        },
+        {
+          "name": "状态栏",
+          "value": "Simple Mail Transfer Protocol (smtp), 33 byte(s)  分组: 572  配置: Default"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "逃跑事件.pcap"
+      ],
+      "smtp_commands": [
+        "235 AUTHENTICATION SUCCESSFUL",
+        "250 OK",
+        "334",
+        "AUTH LOGIN",
+        "DATA",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "72 S: 334 VXN1cm5hbWU6",
+        "80 C: User: c251YWt5ZzMza0Bhb2wuY29t",
+        "54 587 → 1036 [ACK] Seq=350 Ack=55 Win=64240 Len=0",
+        "72 S: 334 UGFzc3dvcmQ6",
+        "68 C: Pass: NTU4cjAwbHo=",
+        "54 587 → 1036 [ACK] Seq=368 Ack=69 Win=64240 Len=0",
+        "85 S: 235 AUTHENTICATION SUCCESSFUL",
+        "87 C: MAIL FROM: <sneakyg33k@aol.com>",
+        "54 587 → 1036 [ACK] Seq=399 Ack=102 Win=64240 Len=0",
+        "62 S: 250 OK",
+        "83 C: RCPT TO: <sec558@gmail.com>",
+        "62 S: 250 OK"
+      ]
+    },
+    {
+      "figure": "图3",
+      "scene": "wireshark_follow",
+      "visible_summary": "桌面并列显示 Wireshark \"追踪 TCP 流 (tcp.stream eq 0)\" 窗口中 SMTP 会话原文，右侧浏览器打开 toolhelper.cn Base64 编/解码页面，输入 NTU4cjAwbHo= 后解码得到明文 558r00lz，用于还原 SMTP AUTH LOGIN 密码。",
+      "fields": [
+        {
+          "name": "窗口标题(左)",
+          "value": "Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃跑事件.pcap"
+        },
+        {
+          "name": "窗口标题(右)",
+          "value": "Base64 编码/解码 - toolhelper.cn/EncodeDecode/Base64"
+        },
+        {
+          "name": "Wireshark 底部",
+          "value": "整个对话 (2002 bytes)  显示为: ASCII  No delta times"
+        },
+        {
+          "name": "Wireshark 客户端分组",
+          "value": "10"
+        },
+        {
+          "name": "Wireshark 服务器分组",
+          "value": "10"
+        },
+        {
+          "name": "Wireshark turn(s)",
+          "value": "18"
+        },
+        {
+          "name": "Base64 输入框",
+          "value": "NTU4cjAwbHo="
+        },
+        {
+          "name": "字符编码",
+          "value": "UTF-8"
+        },
+        {
+          "name": "勾选",
+          "value": "解码过滤非 Base64 字符"
+        },
+        {
+          "name": "Base64 输出框",
+          "value": "558r00lz"
+        },
+        {
+          "name": "解码信息",
+          "value": "解码完毕, 原文字节数: 8, 解码后字节数: 8"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "逃跑事件.pcap"
+      ],
+      "smtp_commands": [
+        "235 AUTHENTICATION SUCCESSFUL",
+        "250 OK",
+        "334 UGFzc3dvcmQ6",
+        "334 VXN1cm5hbWU6",
+        "AUTH LOGIN",
+        "DATA",
+        "MAIL FROM",
+        "RCPT TO"
+      ],
+      "raw_lines": [
+        "AUTH LOGIN",
+        "334 VXN1cm5hbWU6",
+        "c251YWt5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4cjAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "250 OK",
+        "RCPT TO: <sec558@gmail.com>",
+        "250 OK",
+        "DATA",
+        "Base64 编码/解码"
+      ]
+    },
+    {
+      "figure": "图4",
+      "scene": "wireshark_smtp",
+      "visible_summary": "Wireshark \"追踪 TCP 流 (tcp.stream eq 0)\" 窗口显示完整 SMTP 会话原文，含 AUTH LOGIN、MAIL FROM、RCPT TO、DATA 流程以及邮件头字段 Message-ID、From、To、Subject、Date，下方可选中显示对话与查找控件。",
+      "fields": [
+        {
+          "name": "窗口标题",
+          "value": "Wireshark · 追踪 TCP 流 (tcp.stream eq 0) · 逃跑事件.pcap"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<000901ca49ae$89d698c0$9f01a8c0@annlaptop>"
+        },
+        {
+          "name": "From",
+          "value": "\"Ann Dercover\" <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "To",
+          "value": "<sec558@gmail.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "lunch next week"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 10 Oct 2009 07:35:30 -0600"
+        },
+        {
+          "name": "底部",
+          "value": "分组 65, 10 客户端 分组, 10 服务器 分组, 18 turn(s).点击选择."
+        },
+        {
+          "name": "显示设置",
+          "value": "整个对话 (2002 bytes)  显示为: ASCII  No delta times"
+        },
+        {
+          "name": "查找按钮",
+          "value": "查找下一个(N)"
+        }
+      ],
+      "emails": [
+        "sec558@gmail.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "逃跑事件.pcap"
+      ],
+      "smtp_commands": [
+        "235 AUTHENTICATION SUCCESSFUL",
+        "250 OK",
+        "334",
+        "334 UGFzc3dvcmQ6",
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "AUTH LOGIN",
+        "DATA",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "RCPT TO: <sec558@gmail.com>"
+      ],
+      "raw_lines": [
+        "334 VXN1cm5hbWU6",
+        "c251YWt5ZzMza0Bhb2wuY29t",
+        "334 UGFzc3dvcmQ6",
+        "NTU4cjAwbHo=",
+        "235 AUTHENTICATION SUCCESSFUL",
+        "MAIL FROM: <sneakyg33k@aol.com>",
+        "250 OK",
+        "RCPT TO: <sec558@gmail.com>",
+        "250 OK",
+        "DATA",
+        "354 START MAIL INPUT, END WITH \".\" ON A LINE BY ITSELF",
+        "Message-ID: <000901ca49ae$89d698c0$9f01a8c0@annlaptop>"
+      ]
+    },
+    {
+      "figure": "图7",
+      "scene": "wireshark_save_eml",
+      "visible_summary": "WPS Office 中打开 222.eml 邮件文件，显示一封主题为 rendezvous 的来信，发件人 Ann Dercover，发给 mistersecretx，含 1 个 docx 附件。",
+      "fields": [
+        {
+          "name": "文件名",
+          "value": "222.eml"
+        },
+        {
+          "name": "文件大小",
+          "value": "275.47KB"
+        },
+        {
+          "name": "主题",
+          "value": "rendezvous"
+        },
+        {
+          "name": "发件人",
+          "value": "Ann Dercover <sneakyg33k@aol.com>"
+        },
+        {
+          "name": "收件人",
+          "value": "mistersecretx <mistersecretx@aol.com>"
+        },
+        {
+          "name": "时间",
+          "value": "2009年10月10日（周六）21:38:10"
+        },
+        {
+          "name": "附件数",
+          "value": "1"
+        }
+      ],
+      "emails": [
+        "mistersecretx@aol.com",
+        "sneakyg33k@aol.com"
+      ],
+      "md5": [],
+      "filenames": [
+        "222.eml",
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "222.eml",
+        "275.47KB",
+        "下载",
+        "rendezvous",
+        "Ann Dercover",
+        "2009年10月10日（周六）21:38",
+        "发至 mistersecretx 收起",
+        "发件人： Ann Dercover <sneakyg33k@aol.com>",
+        "收件人： mistersecretx <mistersecretx@aol.com>",
+        "主题： rendezvous",
+        "时间： 2009年10月10日（周六）21:38:10",
+        "Hi sweetheart! Bring your fake passport and a bathing suit. Address attached. love, Ann"
+      ]
+    },
+    {
+      "figure": "图8",
+      "scene": "docx_view",
+      "visible_summary": "WPS Office 中打开 secretrendezvous.docx 文档，正文含约会说明文字，下方为 Playa del Carmen 的 Google Maps 截图与酒店信息气泡。",
+      "fields": [
+        {
+          "name": "软件",
+          "value": "WPS Office"
+        },
+        {
+          "name": "打开文件",
+          "value": "secretrendezvous.docx"
+        },
+        {
+          "name": "页码",
+          "value": "1/1"
+        },
+        {
+          "name": "字数",
+          "value": "16"
+        },
+        {
+          "name": "正文文字",
+          "value": "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash."
+        },
+        {
+          "name": "地图酒店名",
+          "value": "Playa del Carmen"
+        },
+        {
+          "name": "酒店评分",
+          "value": "36 reviews"
+        },
+        {
+          "name": "地址",
+          "value": "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida, Playa del Carmen, 77780, Mexico"
+        },
+        {
+          "name": "电话",
+          "value": "01 984 873 4000"
+        },
+        {
+          "name": "地图比例",
+          "value": "2000 m / 1 km"
+        },
+        {
+          "name": "地图版权",
+          "value": "©2009 Google - Map data ©2009 INEGI"
+        }
+      ],
+      "emails": [],
+      "md5": [],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "Meet me at the fountain near the rendezvous point. Address below. I'm bringing all the cash.",
+        "Playa del Carmen",
+        "36 reviews - more info",
+        "1 Av. Constituyentes 1 Calle 10 x la 5ta Avenida",
+        "Playa del Carmen, 77780, Mexico",
+        "01 984 873 4000",
+        "Get directions | Search nearby",
+        "Zoom here - Save to My Maps - Send Edit",
+        "More... | Map | Satellite | Terrain",
+        "2000 m",
+        "1 km",
+        "©2009 Google - Map data ©2009 INEGI - Terms of Use"
+      ]
+    },
+    {
+      "figure": "图9",
+      "scene": "md5_tool",
+      "visible_summary": "MD5 在线计算工具界面，对 secretrendezvous.docx 文件计算 MD5 哈希值，输出结果 9e423e11db88f01bbff81172839e1923。",
+      "fields": [
+        {
+          "name": "选择文件",
+          "value": "选择文件"
+        },
+        {
+          "name": "文件路径",
+          "value": "C:\\fakepath\\secretrendezvous.docx"
+        },
+        {
+          "name": "按钮",
+          "value": "MD5计算"
+        },
+        {
+          "name": "文件MD5值",
+          "value": "9e423e11db88f01bbff81172839e1923"
+        },
+        {
+          "name": "计算耗时",
+          "value": "12ms"
+        },
+        {
+          "name": "加载数据",
+          "value": "第1部分，总1部分"
+        },
+        {
+          "name": "开始计算文件名",
+          "value": "secretrendezvous.docx"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "9e423e11db88f01bbff81172839e1923"
+      ],
+      "filenames": [
+        "secretrendezvous.docx"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "选择文件",
+        "C:\\fakepath\\secretrendezvous.docx",
+        "MD5计算",
+        "文件MD5值：",
+        "9e423e11db88f01bbff81172839e1923",
+        "执行过程：",
+        "计算耗时：12ms",
+        "计算成功，MD5值：9e423e11db88f01bbff81172839e1923",
+        "加载数据：第1部分，总1部分",
+        "开始计算，文件名:(secretrendezvous.docx)"
+      ]
+    },
+    {
+      "figure": "图10",
+      "scene": "md5_tool",
+      "visible_summary": "MD5 在线计算工具界面，对 图片1.png 文件计算 MD5 哈希值，输出结果 aadeace50997b1ba24b09ac2ef1940b7。",
+      "fields": [
+        {
+          "name": "选择文件",
+          "value": "选择文件"
+        },
+        {
+          "name": "文件路径",
+          "value": "C:\\fakepath\\图片1.png"
+        },
+        {
+          "name": "按钮",
+          "value": "MD5计算"
+        },
+        {
+          "name": "文件MD5值",
+          "value": "aadeace50997b1ba24b09ac2ef1940b7"
+        },
+        {
+          "name": "计算耗时",
+          "value": "6ms"
+        },
+        {
+          "name": "加载数据",
+          "value": "第1部分，总1部分"
+        },
+        {
+          "name": "开始计算文件名",
+          "value": "图片1.png"
+        }
+      ],
+      "emails": [],
+      "md5": [
+        "aadeace50997b1ba24b09ac2ef1940b7"
+      ],
+      "filenames": [
+        "图片1.png"
+      ],
+      "smtp_commands": [],
+      "raw_lines": [
+        "选择文件",
+        "C:\\fakepath\\图片1.png",
+        "MD5计算",
+        "文件MD5值：",
+        "aadeace50997b1ba24b09ac2ef1940b7",
+        "执行过程：",
+        "计算耗时：6ms",
+        "计算成功，MD5值：aadeace50997b1ba24b09ac2ef1940b7",
+        "加载数据：第1部分，总1部分",
+        "开始计算，文件名:(图片1.png)"
+      ]
+    }
+  ]
+}
